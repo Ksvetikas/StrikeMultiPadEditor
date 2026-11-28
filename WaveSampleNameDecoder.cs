@@ -182,8 +182,11 @@ public static class WaveSampleNameDecoder
         int namePosition = FindBytes(data, Encoding.ASCII.GetBytes(fileName));
         if (namePosition < 0) throw new InvalidDataException($"{fileName} was not found in the backup.");
 
-        int headerPosition = namePosition - 0xE0;
-        if (headerPosition < 0 || !Matches(data, headerPosition, Encoding.ASCII.GetBytes("FILEH")))
+        // The NAME field marker is at FILEH +0xE0; the filename text begins at +0xF0.
+        int headerPosition = namePosition - 0xF0;
+        if (headerPosition < 0 ||
+            !Matches(data, headerPosition, Encoding.ASCII.GetBytes("FILEH")) ||
+            !Matches(data, headerPosition + 0xE0, Encoding.ASCII.GetBytes("NAME")))
             throw new InvalidDataException($"The FILEH header for {fileName} was not found.");
 
         int payloadLength = ReadUInt32LE(data, headerPosition + FileLengthOffset);
