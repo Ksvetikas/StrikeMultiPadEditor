@@ -14,6 +14,9 @@ public sealed class LayerSampleNameMatch
     public int NameLength { get; init; }
 }
 
+// Legacy diagnostic scanner. Its matches are found in the embedded sample-name
+// catalogue, not in individual KITI layer blocks. Do not use it as an independent
+// "layer metadata" source when resolving sample references.
 public static class LayerSampleNameResolver
 {
     public static Dictionary<string, LayerSampleNameMatch> BuildLookup(string backupPath)
@@ -109,10 +112,10 @@ public static class LayerSampleNameResolver
             .ToList();
 
         var output = new StringBuilder();
-        output.AppendLine("STRIKE MULTIPAD LAYER REFERENCE TO SAMPLE NAME LOOKUP");
+        output.AppendLine("STRIKE MULTIPAD SAMPLE-NAME RECORD PATTERN SCAN");
         output.AppendLine($"Backup: {backupPath}");
-        output.AppendLine("Scanned assigned layer references from all kit records.");
-        output.AppendLine("Name records accept printable ASCII with optional trailing NUL padding.");
+        output.AppendLine("Scanned assigned references against the compact sample-name record pattern found in the backup.");
+        output.AppendLine("These matches are catalogue records, not independent per-layer metadata.");
         output.AppendLine();
         output.AppendLine($"DISTINCT ASSIGNED REFERENCES: {references.Count}");
         output.AppendLine($"REFERENCES WITH NAMES: {references.Count(reference => lookup.ContainsKey(reference))}");
