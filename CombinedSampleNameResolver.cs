@@ -81,6 +81,34 @@ public static class CombinedSampleNameResolver
         // KITI-to-factory-name translation above. This does not claim that
         // a kit's two-byte sample reference is a WAV filename or HAD ID.
         var embeddedMetadata = BackupSampleMetadataScanner.Scan(backupPath);
+
+        output.AppendLine("POSSIBLE CATALOGUE-NAME TO HAD/WAV MATCHES (TEXT MATCH ONLY)");
+        output.AppendLine("KITI REF | CATALOGUE NAME | HAD FILE | EMBEDDED NAME | WAV PATH");
+        output.AppendLine("--------------------------------------------------------------------------------");
+        int nameCorrelationCount = 0;
+        foreach (string reference in references)
+        {
+            if (!catalogueLookup.TryGetValue(reference, out var catalogueMatch))
+                continue;
+
+            string normalizedCatalogueName = NormalizeSampleName(catalogueMatch.SampleName);
+            foreach (var item in embeddedMetadata.Where(x =>
+                         string.Equals(
+                             NormalizeSampleName(x.SampleName),
+                             normalizedCatalogueName,
+                             StringComparison.OrdinalIgnoreCase)))
+            {
+                output.AppendLine(
+                    $"{reference} | {catalogueMatch.SampleName} | " +
+                    $"{item.HadFileName} | {item.SampleName} | {item.SamplePath}");
+                nameCorrelationCount++;
+            }
+        }
+        if (nameCorrelationCount == 0)
+            output.AppendLine("[no matching names]");
+        output.AppendLine("NOTE: These are text-name correlations only, not proof of a binary KITI-reference-to-HAD link.");
+        output.AppendLine();
+
         output.AppendLine("EMBEDDED HAD / WAV DIRECTORY METADATA");
         output.AppendLine("HAD FILE | SAMPLE NAME TEXT | WAV PATH | HAD NAME OFFSET | WAV PATH OFFSET | MATCH COUNT | STATUS");
         output.AppendLine("------------------------------------------------------------------------------------------------");
@@ -99,5 +127,13 @@ public static class CombinedSampleNameResolver
         output.AppendLine();
         output.AppendLine("END OF COMBINED SAMPLE NAME LOOKUP");
         return output.ToString();
+    }
+
+    private static string NormalizeSampleName(string name)
+    {
+        string normalized = name.Trim();
+        if (normalized.EndsWith(".wav", StringComparison.OrdinalIgnoreCase))
+            normalized = normalized[..^4];
+        return normalized;
     }
 }
