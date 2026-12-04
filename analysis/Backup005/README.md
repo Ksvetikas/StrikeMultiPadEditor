@@ -25,6 +25,10 @@ There are 1,584 KITI signature matches in kit payloads: 12 KITC entries × 16 ma
 - The little-endian 32-bit value at `FILEH + 0x10` is used as the next-entry offset for the first 96 entries.
 - Entry payload begins at `FILEH + 0x180` in the entries inspected.
 - The first 70 entries have 10,240-byte spans; later entry spans vary.
+- The kit payload region within each of the first 70 entries is 9,856 bytes.
+- The KITI records occupy 9,824 bytes (`0x2660`) in both layouts: 16 × `0x180` for KITC, or 24 × `0x180` beginning at `+0x260` for KITH.
+- The remaining 32 bytes at the end of each kit payload region are now retained separately as unclassified trailing bytes. Their meaning is not established.
+- The application kit reader now follows the `FILEH + 0x10` next-entry pointer instead of assuming every backup entry is 10,240 bytes.
 - The final next-entry pointer is 18 bytes beyond physical EOF; physical EOF is used as the final inventory boundary.
 - Eleven embedded RIFF/WAVE payloads were extracted using their RIFF-declared lengths.
 - The extracted audio inventory identifies all 11 payloads as PCM, stereo, 44.1 kHz, 16-bit.
