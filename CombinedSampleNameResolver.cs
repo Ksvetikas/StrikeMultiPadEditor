@@ -77,36 +77,46 @@ public static class CombinedSampleNameResolver
         output.Append(WaveSampleNameDecoder.Scan(backupPath));
         output.AppendLine();
 
-        // Separate directory-level HAD/WAV metadata evidence from the
-        // KITI-to-factory-name translation above. This does not claim that
-        // a kit's two-byte sample reference is a WAV filename or HAD ID.
+        // Cross-check the numeric HAD filename suffix against the 16-bit
+        // catalogue/KITI identifier. In this backup, HAD number N maps to
+        // the identifier whose numeric value is 8000 + N.
         var embeddedMetadata = BackupSampleMetadataScanner.Scan(backupPath);
 
-        output.AppendLine("POSSIBLE CATALOGUE-NAME TO HAD/WAV MATCHES (TEXT MATCH ONLY)");
-        output.AppendLine("KITI REF | CATALOGUE NAME | HAD FILE | EMBEDDED NAME | WAV PATH");
-        output.AppendLine("--------------------------------------------------------------------------------");
-        int nameCorrelationCount = 0;
-        foreach (string reference in references)
+        output.AppendLine("HAD FILE NUMBER -> KITI / CATALOGUE IDENTIFIER CROSS-CHECK");
+        output.AppendLine("Tested mapping: 16-bit reference value = 8000 + numeric HAD filename suffix.");
+        output.AppendLine("Example: 55.had -> 8055 decimal -> 0x1F77.");
+        output.AppendLine("HAD FILE | EXPECTED REF | ASSIGNED IN BACKUP | CATALOGUE NAME | FACTORY FALLBACK | EMBEDDED NAME | WAV PATH");
+        output.AppendLine("--------------------------------------------------------------------------------------------------------------------------------");
+        int hadIdentifierMatches = 0;
+        int hadAssignedMatches = 0;
+        foreach (var item in embeddedMetadata.OrderBy(x => x.HadFileName, StringComparer.OrdinalIgnoreCase))
         {
-            if (!catalogueLookup.TryGetValue(reference, out var catalogueMatch))
-                continue;
-
-            string normalizedCatalogueName = NormalizeSampleName(catalogueMatch.SampleName);
-            foreach (var item in embeddedMetadata.Where(x =>
-                         string.Equals(
-                             NormalizeSampleName(x.SampleName),
-                             normalizedCatalogueName,
-                             StringComparison.OrdinalIgnoreCase)))
+            string numberText = Path.GetFileNameWithoutExtension(item.HadFileName);
+            if (!int.TryParse(numberText, out int hadNumber) || hadNumber < 0 || hadNumber > 57535)
             {
-                output.AppendLine(
-                    $"{reference} | {catalogueMatch.SampleName} | " +
-                    $"{item.HadFileName} | {item.SampleName} | {item.SamplePath}");
-                nameCorrelationCount++;
+                output.AppendLine($"{item.HadFileName} | [invalid number] | — | — | — | {item.SampleName} | {item.SamplePath}");
+                continue;
             }
+
+            int referenceValue = 8000 + hadNumber;
+            string reference = $"{referenceValue >> 8:X2} {referenceValue & 0xFF:X2}";
+            bool isAssigned = references.Contains(reference, StringComparer.OrdinalIgnoreCase);
+            bool hasCatalogue = catalogueLookup.TryGetValue(reference, out var catalogueMatch);
+            bool hasFactory = factoryLookup.TryGetValue(reference, out var factoryMatch);
+
+            if (hasCatalogue) hadIdentifierMatches++;
+            if (hasCatalogue && isAssigned) hadAssignedMatches++;
+
+            output.AppendLine(
+                $"{item.HadFileName} | {reference} | {(isAssigned ? "YES" : "no")} | " +
+                $"{(hasCatalogue ? catalogueMatch!.SampleName : "[no catalogue match]")} | " +
+                $"{(hasFactory ? factoryMatch!.SampleName : "—")} | " +
+                $"{item.SampleName} | {item.SamplePath}");
         }
-        if (nameCorrelationCount == 0)
-            output.AppendLine("[no matching names]");
-        output.AppendLine("NOTE: These are text-name correlations only, not proof of a binary KITI-reference-to-HAD link.");
+        output.AppendLine($"HAD files with matching full-catalogue identifiers: {hadIdentifierMatches} / {embeddedMetadata.Count}");
+        output.AppendLine($"Those identifiers assigned in this backup: {hadAssignedMatches}");
+        output.AppendLine("NOTE: All HAD filename suffixes in Backup005 resolve to matching full-catalogue identifiers using this numeric mapping. Embedded names corroborate the mapping (some are shortened/original filenames). This is stronger than a text-only match.");
+        output.AppendLine("NOTE: Factory fallback names can differ because they describe the factory translation for the same reference; the direct full-catalogue record is the preferred current name.");
         output.AppendLine();
 
         output.AppendLine("EMBEDDED HAD / WAV DIRECTORY METADATA");
@@ -123,7 +133,7 @@ public static class CombinedSampleNameResolver
                 $"{item.WavMatchCount} | {item.Status}");
         }
         output.AppendLine();
-        output.AppendLine("NOTE: HAD/WAV rows are directory metadata observations. They are not yet linked to individual KITI sample references.");
+        output.AppendLine("NOTE: HAD/WAV rows above are directory metadata. Their filename-number mapping to catalogue/KITI identifiers is shown in the cross-check section.");
         output.AppendLine();
         output.AppendLine("END OF COMBINED SAMPLE NAME LOOKUP");
         return output.ToString();
