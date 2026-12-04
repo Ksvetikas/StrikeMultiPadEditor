@@ -11,6 +11,7 @@ public sealed class KitFile
     public string FileName { get; init; } = "";
     public int RecordOffset { get; init; }
     public byte[] Data { get; init; } = [];
+    public byte[] RecordPadding { get; init; } = [];
     public string RecordType => KitType;
 
     public bool IsEmpty =>
@@ -28,9 +29,10 @@ public static class BackupKitExtractor
 {
     private const int RecordSize = 10240;
     private const int PayloadOffset = 0x180;
-    // The first 70 BKF entries are 10,240 bytes: 0x180-byte FILEH header
-    // plus a 0x2680-byte payload. Preserve the final 0x20 bytes after KITI.
-    private const int KitSize = RecordSize - PayloadOffset;
+    // KIT payload length declared by the backup is 9,824 bytes (0x2660).
+    // Keep the remaining 0x20 bytes of each fixed-size entry separate.
+    private const int KitSize = 0x2660;
+    private const int PaddingSize = RecordSize - PayloadOffset - KitSize;
 
     public static List<KitFile> ReadKits(string backupPath)
     {
@@ -67,6 +69,14 @@ public static class BackupKitExtractor
             byte[] data = new byte[KitSize];
             Array.Copy(backup, dataOffset, data, 0, KitSize);
 
+            byte[] recordPadding = new byte[PaddingSize];
+            Array.Copy(
+                backup,
+                dataOffset + KitSize,
+                recordPadding,
+                0,
+                PaddingSize);
+
             string kitName = type == "KITH"
     		? $"Empty Slot {kitRecords:D3}"
     		: ReadKitName(data);
@@ -78,7 +88,8 @@ public static class BackupKitExtractor
 	    {
     		FileName = $"{kitName}.kit",
     		RecordOffset = offset,
-    		Data = data
+    		Data = data,
+            RecordPadding = recordPadding
 	    });
         }
 
