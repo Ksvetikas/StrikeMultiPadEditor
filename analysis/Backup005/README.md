@@ -59,10 +59,11 @@ The full local analysis ZIP also contains the 11 extracted WAV files and a detai
 ## Current sample-metadata work
 
 - The application sample-metadata scanner now walks the BKF directory using the `FILEH + 0x10` next-entry pointer.
-- It identifies HAD files from their FILEH filename fields and searches each RIFF/WAV directory entry independently for its PATH metadata.
-- It associates HAD and WAV metadata by their numeric filename/path basename and reports the number of WAV matches, rather than silently treating duplicate matches as unique.
-- The sample-reference report now includes this HAD/WAV directory evidence separately from the KITI-to-factory-name lookup.
-- The HAD/WAV association is not yet a demonstrated link from a KITI two-byte sample reference to a particular embedded WAV. The nearby printable text preceding a PATH marker is retained as a candidate name, not a proven name field.
+- It identifies HAD files from their FILEH filename fields and reads the embedded sample-name text and WAV PATH marker from each HAD entry's INTH payload.
+- In Backup005, all 11 HAD entries contain one matching path (for example, `48.had` contains `Bomfunk_MC_s_-_F` and `\\080\\48.wav`; `55.had` contains `Verse` and `\\080\\55.wav`).
+- The earlier scanner incorrectly searched the RIFF/WAV entries for these PATH markers. It now searches inside the HAD entry, where the metadata actually resides.
+- The sample-reference report includes this HAD/WAV directory evidence separately from the KITI-to-factory-name lookup.
+- This confirms the HAD-to-WAV directory metadata pair, but does not yet demonstrate a link from a KITI two-byte sample reference to a particular embedded WAV. The printable text immediately preceding the PATH marker is reported as embedded name text; its exact field semantics remain to be confirmed.
 
 ## Next steps
 
