@@ -22,7 +22,6 @@ public partial class MainWindow : Window
 
     private readonly ICollectionView _kitView;
     private string? _currentBackupPath;
-    private Dictionary<string, LayerSampleNameMatch> _sampleNameLookup = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, WaveSampleNameMatch> _catalogueSampleNameLookup = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, WaveSampleNameMatch> _factorySampleNameLookup = new(StringComparer.OrdinalIgnoreCase);
 
@@ -86,7 +85,6 @@ public partial class MainWindow : Window
             var loadedKits =
                 BackupKitExtractor.ReadKits(dialog.FileName);
 
-            _sampleNameLookup = LayerSampleNameResolver.BuildLookup(dialog.FileName);
             _catalogueSampleNameLookup = WaveSampleNameDecoder.BuildCatalogueLookup(dialog.FileName);
             _factorySampleNameLookup = WaveSampleNameDecoder.BuildLookup(dialog.FileName);
 
@@ -152,21 +150,14 @@ public partial class MainWindow : Window
 
         foreach (CandidateLayer layer in CandidateLayerDecoder.Decode(kit))
         {
-            if (_sampleNameLookup.TryGetValue(
+            if (_catalogueSampleNameLookup.TryGetValue(
                     layer.SampleReference,
-                    out LayerSampleNameMatch? match))
+                    out WaveSampleNameMatch? catalogueMatch))
             {
-                // Layer metadata is the primary source for references
-                // found in the kit's assigned layer blocks.
-                layer.SampleName = match.SampleName;
-                layer.SampleNameSource = "Layer metadata";
-            }
-            else if (_catalogueSampleNameLookup.TryGetValue(
-                         layer.SampleReference,
-                         out WaveSampleNameMatch? catalogueMatch))
-            {
+                // These identifiers and names are direct records in
+                // wave_list_sort_name.lst, not independent layer metadata.
                 layer.SampleName = catalogueMatch.SampleName;
-                layer.SampleNameSource = "Full factory catalogue";
+                layer.SampleNameSource = "Full sample catalogue";
             }
             else if (_factorySampleNameLookup.TryGetValue(
                          layer.SampleReference,
