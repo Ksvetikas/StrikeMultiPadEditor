@@ -58,12 +58,14 @@ The full local analysis ZIP also contains the 11 extracted WAV files and a detai
 
 ## Current sample-metadata work
 
-- The application sample-metadata scanner now walks the BKF directory using the `FILEH + 0x10` next-entry pointer.
+- The application sample-metadata scanner walks the BKF directory using the `FILEH + 0x10` next-entry pointer.
 - It identifies HAD files from their FILEH filename fields and reads the embedded sample-name text and WAV PATH marker from each HAD entry's INTH payload.
-- In Backup005, all 11 HAD entries contain one matching path (for example, `48.had` contains `Bomfunk_MC_s_-_F` and `\\080\\48.wav`; `55.had` contains `Verse` and `\\080\\55.wav`).
+- In Backup005, all 11 HAD entries contain one matching path. For example, `48.had` contains `Bomfunk_MC_s_-_F` and `\\080\\48.wav`; `55.had` contains `Verse` and `\\080\\55.wav`.
 - The earlier scanner incorrectly searched the RIFF/WAV entries for these PATH markers. It now searches inside the HAD entry, where the metadata actually resides.
-- The sample-reference report includes this HAD/WAV directory evidence separately from the KITI-to-factory-name lookup.
-- This confirms the HAD-to-WAV directory metadata pair, but does not yet demonstrate a link from a KITI two-byte sample reference to a particular embedded WAV. The printable text immediately preceding the PATH marker is reported as embedded name text; its exact field semantics remain to be confirmed.
+- The sample-reference report keeps this HAD/WAV directory evidence separate from the KITI-to-catalogue lookup.
+- The current assigned-reference result is 17 distinct references: 15 direct full-catalogue identifiers, 2 factory-translation fallbacks (`1F 83` and `1F 9C`), and 0 unresolved.
+- The previous whole-backup name-pattern scan matched the same 15 names inside `wave_list_sort_name.lst`; these are catalogue records, not independent per-layer metadata. The application now classifies them as full sample-catalogue matches.
+- The HAD-to-WAV directory pairs are confirmed, but a direct link from a KITI two-byte sample reference to a particular HAD/WAV record is not yet established.
 
 ## Next steps
 
