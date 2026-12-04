@@ -71,7 +71,7 @@ The full local analysis ZIP also contains the 11 extracted WAV files and a detai
 
 ## Next steps
 
-1. Run the updated sample-reference report against Backup005 and inspect all 11 HAD/WAV pairs and offsets.
-2. Compare the embedded WAV metadata and HAD contents with the KITI references; establish whether any actual reference-to-WAV link exists.
-3. Establish which KITI regions correspond to actual pad/layer slots.
+1. Build and run the updated Windows application against `Backup005.bkf`; verify the corrected source counts, all 11 HAD/WAV rows, and the two text-name correlations.
+2. Establish whether the two candidate name correlations (`Verse` and `TRAIMO~1`) can be proven as direct KITI-reference-to-HAD links from the binary structure.
+3. Establish which KITI regions correspond to actual pad/layer slots, keeping the logical KITI record count distinct from the hardware's physical controls.
 4. Validate candidate parameter IDs through controlled backup comparisons.
