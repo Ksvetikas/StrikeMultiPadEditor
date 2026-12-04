@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
+using System.IO.Compression;
 using System.Text;
 using System.Windows;
 using System.Windows.Data;
@@ -665,34 +666,111 @@ public partial class MainWindow : Window
         {
             MessageBox.Show(
                 "Open a backup file first.",
-                "Layer Sample Name Lookup");
-
-            return;
-        }
-
-        try
-        {
-            string results =
-                CombinedSampleNameResolver.Scan(_currentBackupPath);
-
-            System.Windows.Clipboard.SetText(results);
-
-            MessageBox.Show(
-                "Layer-reference and factory sample-name lookup results copied to the clipboard.",
                 "Sample Reference Results",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
 
+            return;
+        }
+
+        var dialog = new SaveFileDialog
+        {
+            Title = "Save Sample Reference Results",
+            Filter = "ZIP archive (*.zip)|*.zip",
+            DefaultExt = ".zip",
+            AddExtension = true,
+            FileName = Path.GetFileNameWithoutExtension(_currentBackupPath) +
+                       "_SampleReferenceResults.zip"
+        };
+
+        if (dialog.ShowDialog() != true)
+            return;
+
+        try
+        {
+            StatusText.Text = "Scanning sample references and building ZIP report...";
+
+            string results =
+                CombinedSampleNameResolver.Scan(_currentBackupPath);
+
+            using (var fileStream = new FileStream(
+                       dialog.FileName,
+                       FileMode.Create,
+                       FileAccess.ReadWrite,
+                       FileShare.None))
+            using (var archive = new ZipArchive(
+                       fileStream,
+                       ZipArchiveMode.Create,
+                       leaveOpen: false))
+            {
+                var reportEntry = archive.CreateEntry(
+                    "SampleReferenceResults.txt",
+                    CompressionLevel.Optimal);
+
+                using (var entryStream = reportEntry.Open())
+                using (var writer = new StreamWriter(
+                           entryStream,
+                           new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)))
+                {
+                    writer.WriteLine("ALESIS STRIKE MULTIPAD - SAMPLE REFERENCE RESULTS");
+                    writer.WriteLine($"Source backup: {Path.GetFileName(_currentBackupPath)}");
+                    writer.WriteLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+                    writer.WriteLine("This report contains analysis results only; it does not include the original backup.");
+                    writer.WriteLine();
+                    writer.Write(results);
+                }
+
+                var notesEntry = archive.CreateEntry(
+                    "README.txt",
+                    CompressionLevel.Optimal);
+
+                using (var entryStream = notesEntry.Open())
+                using (var writer = new StreamWriter(entryStream, Encoding.UTF8))
+                {
+                    writer.WriteLine("Strike MultiPad sample reference analysis");
+                    writer.WriteLine();
+                    writer.WriteLine("Open SampleReferenceResults.txt to read the complete report.");
+                    writer.WriteLine();
+                    writer.WriteLine("The report separates factory sample-name lookup from embedded HAD/WAV directory metadata.");
+                    writer.WriteLine("A HAD/WAV directory match is not, by itself, proof that a KITI layer reference points to that WAV file.");
+                    writer.WriteLine();
+                    writer.WriteLine($"Original backup filename: {Path.GetFileName(_currentBackupPath)}");
+                }
+            }
+
+            // Preserve the existing convenient clipboard workflow too.
+            try
+            {
+                System.Windows.Clipboard.SetText(results);
+            }
+            catch
+            {
+                // A clipboard failure should not invalidate the ZIP report.
+            }
+
+            var info = new FileInfo(dialog.FileName);
             StatusText.Text =
-                "Layer and factory sample-name lookup completed. Results copied.";
+                $"Sample reference ZIP created: {info.Length:N0} bytes";
+
+            MessageBox.Show(
+                "The sample reference report has been saved as a ZIP file.\n\n" +
+                $"File:\n{dialog.FileName}\n\n" +
+                $"ZIP size: {info.Length:N0} bytes\n\n" +
+                "The ZIP contains SampleReferenceResults.txt and a README.txt. " +
+                "The report was also copied to the clipboard.",
+                "Sample Reference Results",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             MessageBox.Show(
-                ex.Message,
-                "Sample Reference Search Error",
+                $"Could not create the sample reference ZIP report:\n\n{ex.Message}",
+                "Sample Reference Results Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
+
+            StatusText.Text = "Sample reference report export failed.";
         }
     }
 
