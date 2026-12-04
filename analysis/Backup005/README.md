@@ -66,6 +66,8 @@ The full local analysis ZIP also contains the 11 extracted WAV files and a detai
 - The current assigned-reference result is 17 distinct references: 15 direct full-catalogue identifiers, 2 factory-translation fallbacks (`1F 83` and `1F 9C`), and 0 unresolved.
 - The previous whole-backup name-pattern scan matched the same 15 names inside `wave_list_sort_name.lst`; these are catalogue records, not independent per-layer metadata. The application now classifies them as full sample-catalogue matches.
 - The HAD-to-WAV directory pairs are confirmed, but a direct link from a KITI two-byte sample reference to a particular HAD/WAV record is not yet established.
+- Text-name comparison finds two candidate correlations: KITI reference `1F 77` / catalogue name `Verse` matches `55.had` / `\\080\\55.wav`; `1F 8B` / `TRAIMO~1` matches `75.had` / `\\080\\75.wav`. These are name matches, not proof of a direct binary reference link.
+- The combined report now prints these name-only correlations separately from the HAD/WAV inventory and the KITI-to-catalogue lookup.
 
 ## Next steps
 
