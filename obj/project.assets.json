@@ -81,11 +81,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\StrikeMultiPadEditor\\StrikeMultiPadEditor.csproj",
+      "projectUniqueName": "C:\\Users\\ASUS\\Documents\\StrikeMultiPadEditor\\StrikeMultiPadEditor.csproj",
       "projectName": "StrikeMultiPadEditor",
-      "projectPath": "E:\\StrikeMultiPadEditor\\StrikeMultiPadEditor.csproj",
+      "projectPath": "C:\\Users\\ASUS\\Documents\\StrikeMultiPadEditor\\StrikeMultiPadEditor.csproj",
       "packagesPath": "C:\\Users\\ASUS\\.nuget\\packages\\",
-      "outputPath": "E:\\StrikeMultiPadEditor\\obj\\",
+      "outputPath": "C:\\Users\\ASUS\\Documents\\StrikeMultiPadEditor\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\ASUS\\AppData\\Roaming\\NuGet\\NuGet.Config"

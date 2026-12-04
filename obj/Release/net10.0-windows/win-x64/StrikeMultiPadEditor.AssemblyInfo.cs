@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StrikeMultiPadEditor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+026e7f55a3c7bddbcdd2c3f143f9530594542a5b")]
 [assembly: System.Reflection.AssemblyProductAttribute("StrikeMultiPadEditor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StrikeMultiPadEditor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
