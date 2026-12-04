@@ -105,10 +105,13 @@ public static class StrikeParameterDecoder
 
         return id switch
         {
-            0x00 => "Layer volume (candidate)",
-            0x02 => "Pan (candidate)",
-            // Curve is documented as a Pad/Feel setting. The same ID in a
-            // Wave layer table is not enough to assign it that meaning.
+            0x00 => "Layer volume",
+            0x02 => "Layer pan",
+            0x19 => "Poly/Mono (candidate)",
+            0x1A => "Fade setting A (candidate)",
+            0x1B => "Fade setting B (candidate)",
+            0x1C => "Sample priority (candidate)",
+            // The remaining layer IDs are retained without assigning names.
             _ => "Unidentified layer parameter"
         };
     }
@@ -133,8 +136,12 @@ public static class StrikeParameterDecoder
 
         return id switch
         {
-            0x00 => "Volume candidate; range matches documented sample Volume (000–100)",
-            0x02 => "Pan candidate; value 15 matches center of documented L15–Center–R15 scale",
+            0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
+            0x02 => "Strong match to documented Sound > Mix > Pan (L15–Center–R15)",
+            0x19 => "Binary field matches the two Poly/Mono choices; code meanings are not established",
+            0x1A => "Range 0–100 matches Fade In/Out; which one is not established",
+            0x1B => "Range 0–100 matches Fade In/Out; which one is not established",
+            0x1C => "Range 0–2 matches Low/Medium/High priority; numeric order is not established",
             _ => "Unknown"
         };
     }
