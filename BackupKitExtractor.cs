@@ -28,7 +28,9 @@ public static class BackupKitExtractor
 {
     private const int RecordSize = 10240;
     private const int PayloadOffset = 0x180;
-    private const int KitSize = 9824;
+    // The first 70 BKF entries are 10,240 bytes: 0x180-byte FILEH header
+    // plus a 0x2680-byte payload. Preserve the final 0x20 bytes after KITI.
+    private const int KitSize = RecordSize - PayloadOffset;
 
     public static List<KitFile> ReadKits(string backupPath)
     {
