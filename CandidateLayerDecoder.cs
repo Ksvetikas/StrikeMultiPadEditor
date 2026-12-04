@@ -41,7 +41,7 @@ public sealed class CandidateLayer
           FirstFourBytes[1] == 0xFF);
 
     public string AssignmentStatus =>
-        IsAssigned ? "Assigned?" : "Unassigned?";
+        IsAssigned ? "Assigned" : "Unassigned";
 
     public int VelocityLow =>
         FirstFourBytes.Length >= 4 ? FirstFourBytes[2] : 0;
