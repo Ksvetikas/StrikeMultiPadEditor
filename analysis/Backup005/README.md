@@ -62,12 +62,13 @@ The full local analysis ZIP also contains the 11 extracted WAV files and a detai
 - It identifies HAD files from their FILEH filename fields and reads the embedded sample-name text and WAV PATH marker from each HAD entry's INTH payload.
 - In Backup005, all 11 HAD entries contain one matching path. For example, `48.had` contains `Bomfunk_MC_s_-_F` and `\\080\\48.wav`; `55.had` contains `Verse` and `\\080\\55.wav`.
 - The earlier scanner incorrectly searched the RIFF/WAV entries for these PATH markers. It now searches inside the HAD entry, where the metadata actually resides.
-- The sample-reference report keeps this HAD/WAV directory evidence separate from the KITI-to-catalogue lookup.
 - The current assigned-reference result is 17 distinct references: 15 direct full-catalogue identifiers, 2 factory-translation fallbacks (`1F 83` and `1F 9C`), and 0 unresolved.
 - The previous whole-backup name-pattern scan matched the same 15 names inside `wave_list_sort_name.lst`; these are catalogue records, not independent per-layer metadata. The application now classifies them as full sample-catalogue matches.
-- The HAD-to-WAV directory pairs are confirmed, but a direct link from a KITI two-byte sample reference to a particular HAD/WAV record is not yet established.
-- Text-name comparison finds two candidate correlations: KITI reference `1F 77` / catalogue name `Verse` matches `55.had` / `\\080\\55.wav`; `1F 8B` / `TRAIMO~1` matches `75.had` / `\\080\\75.wav`. These are name matches, not proof of a direct binary reference link.
-- The combined report now prints these name-only correlations separately from the HAD/WAV inventory and the KITI-to-catalogue lookup.
+- **New numeric mapping discovered in Backup005:** for every HAD file number `N`, the 16-bit catalogue/KITI identifier equals decimal `8000 + N`. Equivalently, the identifier is `0x1F40 + N`. All 11 HAD suffixes produce a direct identifier present in `wave_list_sort_name.lst`.
+- The mapping is corroborated by the embedded name text and WAV path for all 11 records. Examples: `55.had` -> decimal 8055 -> identifier `1F77` -> catalogue name `Verse` -> `\\080\\55.wav`; `75.had` -> decimal 8075 -> identifier `1F8B` -> catalogue name `TRAIMO~1` -> `\\080\\75.wav`.
+- The two references actually assigned in this backup that map to HAD files are `1F77` (Verse) and `1F8B` (TRAIMO~1). The other nine HAD records also have matching catalogue identifiers, but are not assigned in the 17 distinct references in this backup.
+- Nine of the 11 derived identifiers also occur in the factory translation table; two (`1FA0`, `1FA1`) do not. Factory translation names can differ from the current full-catalogue/HAD sample names, so the direct catalogue identifier is the preferred lookup.
+- The combined report now prints a numeric HAD-to-catalogue/KITI cross-check, including whether each derived reference is assigned in this backup, rather than describing the relationship as name-only correlation.
 
 ## Next steps
 
