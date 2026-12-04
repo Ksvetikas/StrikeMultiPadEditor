@@ -56,10 +56,17 @@ These are verified examples in this backup, not proof that every reference follo
 
 The full local analysis ZIP also contains the 11 extracted WAV files and a detailed KITI-reference inventory. It is approximately 120 MB and is not included in this repository commit. The 700 KB detailed KITI CSV is also retained in the local analysis ZIP rather than duplicated here.
 
+## Current sample-metadata work
+
+- The application sample-metadata scanner now walks the BKF directory using the `FILEH + 0x10` next-entry pointer.
+- It identifies HAD files from their FILEH filename fields and searches each RIFF/WAV directory entry independently for its PATH metadata.
+- It associates HAD and WAV metadata by their numeric filename/path basename and reports the number of WAV matches, rather than silently treating duplicate matches as unique.
+- The sample-reference report now includes this HAD/WAV directory evidence separately from the KITI-to-factory-name lookup.
+- The HAD/WAV association is not yet a demonstrated link from a KITI two-byte sample reference to a particular embedded WAV. The nearby printable text preceding a PATH marker is retained as a candidate name, not a proven name field.
+
 ## Next steps
 
-1. Implement a directory reader based on the `FILEH + 0x10` next-entry pointer.
-2. Resolve all KITI references against WLTH/SLTH metadata and report unresolved/duplicate references.
+1. Run the updated sample-reference report against Backup005 and inspect all 11 HAD/WAV pairs and offsets.
+2. Compare the embedded WAV metadata and HAD contents with the KITI references; establish whether any actual reference-to-WAV link exists.
 3. Establish which KITI regions correspond to actual pad/layer slots.
-4. Map embedded audio entries to sample metadata.
-5. Validate candidate parameter IDs through controlled backup comparisons.
+4. Validate candidate parameter IDs through controlled backup comparisons.
