@@ -16,6 +16,7 @@ public sealed class StrikeParameter
     public byte Metadata1 { get; init; }
     public byte Metadata2 { get; init; }
     public int RelativeOffset { get; init; }
+    public bool IsKiti { get; init; }
     public string RawHex => $"{Id:X2} {Value:X2} {Metadata1:X2} {Metadata2:X2}";
     public string Meaning { get; init; } = "Unidentified parameter";
     public string Confidence { get; init; } = "Unknown";
@@ -24,10 +25,10 @@ public sealed class StrikeParameter
     {
         get
         {
-            if (Id == 0x08)
-                return $"{Value} (MIDI note)";
-            if (Id == 0x09)
-                return $"{Value} ({StrikeParameterDecoder.GetVelocityCurveName(Value)})";
+            if (IsKiti && Id == 0x08)
+                return $"{Value} (MIDI note output)";
+            if (IsKiti && Id == 0x09)
+                return $"{Value} ({StrikeParameterDecoder.GetVelocityCurveName(Value)} candidate)";
             return Value.ToString();
         }
     }
@@ -75,6 +76,7 @@ public static class StrikeParameterDecoder
                 Metadata1 = data[offset + 2],
                 Metadata2 = data[offset + 3],
                 RelativeOffset = offset - (isKiti ? tableOffset - KitiParameterOffset : tableOffset - LayerParameterOffset),
+                IsKiti = isKiti,
                 Meaning = GetMeaning(id, isKiti),
                 Confidence = GetConfidence(id, isKiti)
             });
@@ -89,12 +91,13 @@ public static class StrikeParameterDecoder
         {
             return id switch
             {
-                0x00 => "Kit volume (candidate)",
+                0x00 => "Kit Level",
                 0x02 => "Pan (candidate)",
-                0x08 => "MIDI note",
+                0x08 => "MIDI Note Output",
+                0x09 => "Curve (candidate)",
                 0x10 => "Fixed Level (candidate)",
-                0x11 => "Sensitivity (candidate)",
-                0x12 => "Threshold (candidate)",
+                0x11 => "Sensitivity",
+                0x12 => "Threshold",
                 0x16 => "Kit FX Level (candidate)",
                 _ => "Unidentified KITI parameter"
             };
@@ -104,26 +107,36 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Layer volume (candidate)",
             0x02 => "Pan (candidate)",
-            0x09 => "Velocity curve (candidate)",
+            // Curve is documented as a Pad/Feel setting. The same ID in a
+            // Wave layer table is not enough to assign it that meaning.
             _ => "Unidentified layer parameter"
         };
     }
 
     private static string GetConfidence(byte id, bool isKiti)
     {
-        if (isKiti && id == 0x08)
-            return "Confirmed structural field; MIDI-note interpretation";
-        if (isKiti && id is 0x11 or 0x12)
-            return "Strong match to documented control range; verify against hardware";
-        if (isKiti && id is 0x10 or 0x16)
-            return "Range/name match; candidate";
-        if (isKiti && id is 0x00 or 0x02)
-            return "Strong candidate from observed range/default";
-        if (!isKiti && id == 0x09)
-            return "Curve-code candidate; six code labels need device confirmation";
-        if (!isKiti && id is 0x00 or 0x02)
-            return "Strong candidate from observed range/default";
-        return "Unknown";
+        if (isKiti)
+        {
+            return id switch
+            {
+                0x00 => "Matches documented Kit Level range and default (0–100; default 90)",
+                0x02 => "Pan candidate; value 15 matches center of the documented L15–Center–R15 scale",
+                0x08 => "Matches documented per-control MIDI Note Output field (000–127)",
+                0x09 => "Six values match the documented Curve options; numeric code ordering remains a candidate",
+                0x10 => "Observed 0/90 values fit documented Off/001–127 Fixed Level settings",
+                0x11 => "Observed values fit documented Sensitivity range (01–32)",
+                0x12 => "Observed values fit documented Threshold range (00–32; default 04)",
+                0x16 => "Range matches documented Kit FX Level (000–127); field mapping remains a candidate",
+                _ => "Unknown"
+            };
+        }
+
+        return id switch
+        {
+            0x00 => "Volume candidate; range matches documented sample Volume (000–100)",
+            0x02 => "Pan candidate; value 15 matches center of documented L15–Center–R15 scale",
+            _ => "Unknown"
+        };
     }
 
     public static string GetVelocityCurveName(byte value)
