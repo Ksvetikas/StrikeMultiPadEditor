@@ -68,6 +68,27 @@ public static class CombinedSampleNameResolver
         output.AppendLine();
         output.Append(WaveSampleNameDecoder.Scan(backupPath));
         output.AppendLine();
+
+        // Separate directory-level HAD/WAV metadata evidence from the
+        // KITI-to-factory-name translation above. This does not claim that
+        // a kit's two-byte sample reference is a WAV filename or HAD ID.
+        var embeddedMetadata = BackupSampleMetadataScanner.Scan(backupPath);
+        output.AppendLine("EMBEDDED HAD / WAV DIRECTORY METADATA");
+        output.AppendLine("HAD FILE | SAMPLE NAME TEXT | WAV PATH | HAD NAME OFFSET | WAV PATH OFFSET | MATCH COUNT | STATUS");
+        output.AppendLine("------------------------------------------------------------------------------------------------");
+        foreach (var item in embeddedMetadata)
+        {
+            output.AppendLine(
+                $"{item.HadFileName} | " +
+                $"{(string.IsNullOrWhiteSpace(item.SampleName) ? "[no nearby name text]" : item.SampleName)} | " +
+                $"{(string.IsNullOrWhiteSpace(item.SamplePath) ? "[no WAV path]" : item.SamplePath)} | " +
+                $"0x{item.HadMetadataOffset:X8} | " +
+                $"{(item.SampleMetadataOffset == 0 ? "—" : $"0x{item.SampleMetadataOffset:X8}")} | " +
+                $"{item.WavMatchCount} | {item.Status}");
+        }
+        output.AppendLine();
+        output.AppendLine("NOTE: HAD/WAV rows are directory metadata observations. They are not yet linked to individual KITI sample references.");
+        output.AppendLine();
         output.AppendLine("END OF COMBINED SAMPLE NAME LOOKUP");
         return output.ToString();
     }
