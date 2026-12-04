@@ -400,6 +400,29 @@ public partial class MainWindow : Window
             output.AppendLine();
         }
 
+        if (KitGrid.SelectedItem is KitFile selectedKit)
+        {
+            output.AppendLine("KIT ENTRY TRAILING BYTES (outside the 16 KITI records):");
+            output.AppendLine($"Kit: {selectedKit.FileName}");
+            output.AppendLine($"Record offset: 0x{selectedKit.RecordOffset:X8}");
+            output.AppendLine($"Trailing byte count: {selectedKit.TrailingBytes.Length}");
+
+            for (int i = 0; i < selectedKit.TrailingBytes.Length; i += 16)
+            {
+                int count = Math.Min(16, selectedKit.TrailingBytes.Length - i);
+                byte[] row = new byte[count];
+                Array.Copy(selectedKit.TrailingBytes, i, row, 0, count);
+
+                string hex = BitConverter.ToString(row).Replace("-", " ");
+                string ascii = new string(row.Select(b =>
+                    b >= 32 && b <= 126 ? (char)b : '.').ToArray());
+
+                output.AppendLine($"+0x{i:X2}: {hex}  {ascii}");
+            }
+
+            output.AppendLine();
+        }
+
         try
         {
             System.Windows.Clipboard.SetText(output.ToString());
