@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,26 +13,36 @@ public sealed class BackupSampleMetadata
     public string SamplePath { get; init; } = "";
     public long HadMetadataOffset { get; init; }
     public long SampleMetadataOffset { get; init; }
+    public int WavMatchCount { get; init; }
 
     public string Status =>
-        string.IsNullOrWhiteSpace(SampleName) ||
-        string.IsNullOrWhiteSpace(SamplePath)
-            ? "No WAV metadata match"
-            : "WAV metadata found";
+        WavMatchCount > 1
+            ? "Ambiguous WAV metadata matches"
+            : WavMatchCount == 1 &&
+              !string.IsNullOrWhiteSpace(SamplePath)
+                ? "WAV metadata found"
+                : "No WAV metadata match";
 }
 
 public static class BackupSampleMetadataScanner
 {
-    private static readonly byte[] NameMarker =
-        Encoding.ASCII.GetBytes("NAME");
+    private const int FirstEntryOffset = 0x40;
+    private const int HeaderSize = 0x180;
+    private const int NextEntryFieldOffset = 0x10;
+    private const int FileNameOffset = 0xF0;
+    private const int FileNameLength = 32;
 
     private static readonly byte[] PathMarker =
         Encoding.ASCII.GetBytes("PATH");
 
-    private sealed class HadRecord
+    private sealed class DirectoryEntry
     {
+        public int HeaderOffset { get; init; }
+        public int EntryEnd { get; init; }
+        public int PayloadOffset { get; init; }
+        public int PayloadLength { get; init; }
+        public string Type { get; init; } = "";
         public string FileName { get; init; } = "";
-        public long Offset { get; init; }
     }
 
     private sealed class WavRecord
@@ -50,116 +59,145 @@ public static class BackupSampleMetadataScanner
                 "Backup file not found.", backupPath);
 
         byte[] data = File.ReadAllBytes(backupPath);
+        List<DirectoryEntry> entries = ReadDirectory(data);
 
-        var hadRecords = FindHadRecords(data);
-        var wavRecords = FindWavRecords(data);
+        var hadEntries = entries
+            .Where(x => x.FileName.EndsWith(
+                ".had", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        var wavRecords = new List<WavRecord>();
+
+        foreach (DirectoryEntry entry in entries.Where(x =>
+                     x.Type == "RIFF" ||
+                     x.FileName.EndsWith(".wav", StringComparison.OrdinalIgnoreCase)))
+        {
+            wavRecords.AddRange(FindWavRecords(data, entry));
+        }
 
         var wavByNumber = wavRecords
-            .GroupBy(x => GetFileNumber(x.SamplePath))
+            .GroupBy(x => GetFileNumber(x.SamplePath), StringComparer.OrdinalIgnoreCase)
             .Where(x => !string.IsNullOrWhiteSpace(x.Key))
             .ToDictionary(
                 x => x.Key,
-                x => x.First(),
+                x => x.OrderBy(item => item.Offset).ToList(),
                 StringComparer.OrdinalIgnoreCase);
 
         var results = new List<BackupSampleMetadata>();
 
-        foreach (var had in hadRecords.OrderBy(x => x.Offset))
+        foreach (DirectoryEntry had in hadEntries.OrderBy(x => x.HeaderOffset))
         {
             string number = GetFileNumber(had.FileName);
-
-            wavByNumber.TryGetValue(number, out var wav);
+            wavByNumber.TryGetValue(number, out List<WavRecord>? matches);
+            WavRecord? wav = matches?.FirstOrDefault();
 
             results.Add(new BackupSampleMetadata
             {
                 HadFileName = had.FileName,
-                HadMetadataOffset = had.Offset,
+                HadMetadataOffset = had.HeaderOffset + FileNameOffset,
                 SampleName = wav?.SampleName ?? "",
                 SamplePath = wav?.SamplePath ?? "",
-                SampleMetadataOffset = wav?.Offset ?? 0
+                SampleMetadataOffset = wav?.Offset ?? 0,
+                WavMatchCount = matches?.Count ?? 0
             });
         }
 
         return results;
     }
 
-    private static List<HadRecord> FindHadRecords(byte[] data)
+    private static List<DirectoryEntry> ReadDirectory(byte[] data)
     {
-        var results = new List<HadRecord>();
-        var seen = new HashSet<string>(
-            StringComparer.OrdinalIgnoreCase);
+        var entries = new List<DirectoryEntry>();
+        int offset = FirstEntryOffset;
 
-        for (int i = 0; i <= data.Length - 4; i++)
+        while (offset < data.Length)
         {
-            if (!Matches(data, i, ".had"))
-                continue;
-
-            // The filename must belong to a nearby NAME metadata record.
-            int searchStart = Math.Max(0, i - 64);
-
-            if (FindSequence(data, NameMarker, searchStart, i) < 0)
-                continue;
-
-            string fileName = ReadPreviousAsciiString(data, i);
-
-            if (!fileName.EndsWith(
-                ".had",
-                StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            string key = fileName + "|" + i;
-
-            if (!seen.Add(key))
-                continue;
-
-            results.Add(new HadRecord
+            if (offset + HeaderSize > data.Length ||
+                !Matches(data, offset, Encoding.ASCII.GetBytes("FILEH")))
             {
-                FileName = fileName,
-                Offset = FindSequence(data, NameMarker, searchStart, i)
+                throw new InvalidDataException(
+                    $"Invalid FILEH directory entry at 0x{offset:X8}.");
+            }
+
+            uint next = ReadUInt32(data, offset + NextEntryFieldOffset);
+            if (next <= offset)
+                throw new InvalidDataException(
+                    $"Invalid next-entry pointer at 0x{offset:X8}.");
+
+            if (next > (ulong)data.Length + 64UL)
+                throw new InvalidDataException(
+                    $"Next-entry pointer 0x{next:X8} exceeds backup bounds.");
+
+            int end = (int)Math.Min((ulong)next, (ulong)data.Length);
+            int payloadOffset = offset + HeaderSize;
+
+            if (end < payloadOffset + 4)
+                throw new InvalidDataException(
+                    $"Entry at 0x{offset:X8} has an incomplete payload.");
+
+            string type = Encoding.ASCII.GetString(
+                data, payloadOffset, 4);
+
+            entries.Add(new DirectoryEntry
+            {
+                HeaderOffset = offset,
+                EntryEnd = end,
+                PayloadOffset = payloadOffset,
+                PayloadLength = end - payloadOffset,
+                Type = type,
+                FileName = ReadFixedAscii(
+                    data, offset + FileNameOffset, FileNameLength)
             });
+
+            if (next >= data.Length)
+                break;
+
+            offset = checked((int)next);
         }
 
-        return results;
+        return entries;
     }
 
-    private static List<WavRecord> FindWavRecords(byte[] data)
+    private static List<WavRecord> FindWavRecords(
+        byte[] data,
+        DirectoryEntry entry)
     {
         var results = new List<WavRecord>();
+        int start = entry.HeaderOffset;
+        int end = entry.EntryEnd;
 
-        for (int i = 0; i <= data.Length - 4; i++)
+        for (int i = start; i <= end - PathMarker.Length; i++)
         {
             if (!Matches(data, i, PathMarker))
                 continue;
 
-            string samplePath = ReadPathAfterMarker(data, i);
-
-            if (!samplePath.EndsWith(
-                ".wav",
-                StringComparison.OrdinalIgnoreCase))
+            string path = ReadPathAfterMarker(data, i, end);
+            if (!path.EndsWith(".wav", StringComparison.OrdinalIgnoreCase))
                 continue;
-
-            string sampleName = ReadPreviousPrintableRun(data, i);
 
             results.Add(new WavRecord
             {
-                SampleName = sampleName,
-                SamplePath = samplePath,
+                SampleName = ReadPreviousPrintableRun(data, i, start),
+                SamplePath = path,
                 Offset = i
             });
         }
 
         return results
             .GroupBy(x => x.SamplePath, StringComparer.OrdinalIgnoreCase)
-            .Select(x => x.First())
+            .Select(x => x.OrderBy(item => item.Offset).First())
             .ToList();
     }
 
-    private static string ReadPathAfterMarker(byte[] data, int markerOffset)
+    private static string ReadPathAfterMarker(
+        byte[] data,
+        int markerOffset,
+        int entryEnd)
     {
         int start = -1;
-        int searchEnd = Math.Min(data.Length, markerOffset + 32);
+        int searchEnd = Math.Min(entryEnd, markerOffset + 32);
 
-        for (int i = markerOffset + 4; i < searchEnd; i++)
+        for (int i = markerOffset + PathMarker.Length; i < searchEnd; i++)
         {
             if (data[i] == (byte)'\\' || data[i] == (byte)'/')
             {
@@ -172,36 +210,33 @@ public static class BackupSampleMetadataScanner
             return "";
 
         int end = start;
-
-        while (end < data.Length &&
+        while (end < entryEnd &&
                data[end] >= 32 &&
                data[end] <= 126)
         {
             end++;
         }
 
-        return Encoding.ASCII.GetString(
-            data, start, end - start);
+        return Encoding.ASCII.GetString(data, start, end - start);
     }
 
     private static string ReadPreviousPrintableRun(
         byte[] data,
-        int position)
+        int position,
+        int lowerBound)
     {
         int end = position - 1;
-
-        while (end >= 0 &&
+        while (end >= lowerBound &&
                (data[end] < 32 || data[end] > 126))
         {
             end--;
         }
 
-        if (end < 0)
+        if (end < lowerBound)
             return "";
 
         int start = end;
-
-        while (start >= 0 &&
+        while (start >= lowerBound &&
                data[start] >= 32 &&
                data[start] <= 126)
         {
@@ -209,52 +244,44 @@ public static class BackupSampleMetadataScanner
         }
 
         return Encoding.ASCII.GetString(
-            data, start + 1, end - start);
+            data, start + 1, end - start).Trim();
     }
 
-    private static string ReadPreviousAsciiString(
+    private static string ReadFixedAscii(
         byte[] data,
-        int position)
+        int offset,
+        int length)
     {
-        int end = position + 3;
-
-        while (end >= 0 &&
-               (data[end] < 32 || data[end] > 126))
-        {
-            end--;
-        }
-
-        if (end < 0)
+        if (offset < 0 || offset + length > data.Length)
             return "";
 
-        int start = end;
+        string value = Encoding.ASCII.GetString(data, offset, length);
+        int nul = value.IndexOf('\0');
+        if (nul >= 0)
+            value = value[..nul];
 
-        while (start >= 0 &&
-               data[start] >= 32 &&
-               data[start] <= 126)
-        {
-            start--;
-        }
+        return value.Trim();
+    }
 
-        return Encoding.ASCII.GetString(
-            data, start + 1, end - start);
+    private static uint ReadUInt32(byte[] data, int offset)
+    {
+        if (offset < 0 || offset + 4 > data.Length)
+            throw new InvalidDataException(
+                $"Cannot read directory pointer at 0x{offset:X8}.");
+
+        return (uint)(
+            data[offset] |
+            (data[offset + 1] << 8) |
+            (data[offset + 2] << 16) |
+            (data[offset + 3] << 24));
     }
 
     private static string GetFileNumber(string path)
     {
-        string name = Path.GetFileNameWithoutExtension(
-            path.Replace('\\', Path.DirectorySeparatorChar));
+        string normalized = path.Replace('\\', Path.DirectorySeparatorChar)
+            .Replace('/', Path.DirectorySeparatorChar);
 
-        return name.Trim();
-    }
-
-    private static bool Matches(
-        byte[] data,
-        int offset,
-        string value)
-    {
-        byte[] bytes = Encoding.ASCII.GetBytes(value);
-        return Matches(data, offset, bytes);
+        return Path.GetFileNameWithoutExtension(normalized).Trim();
     }
 
     private static bool Matches(
@@ -272,22 +299,5 @@ public static class BackupSampleMetadataScanner
         }
 
         return true;
-    }
-
-    private static int FindSequence(
-        byte[] data,
-        byte[] pattern,
-        int start,
-        int end)
-    {
-        int limit = Math.Min(end, data.Length - pattern.Length);
-
-        for (int i = Math.Max(0, start); i <= limit; i++)
-        {
-            if (Matches(data, i, pattern))
-                return i;
-        }
-
-        return -1;
     }
 }
