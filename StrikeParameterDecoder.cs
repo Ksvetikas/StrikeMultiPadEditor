@@ -125,7 +125,7 @@ public static class StrikeParameterDecoder
                 0x00 => "Matches documented Kit Level range and default (0–100; default 90)",
                 0x02 => "Pan candidate; value 15 matches center of the documented L15–Center–R15 scale",
                 0x08 => "Matches documented per-control MIDI Note Output field (000–127)",
-                0x09 => "Six values match the documented Curve options; numeric code ordering remains a candidate",
+                0x09 => "The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified",
                 0x10 => "Observed 0/90 values fit documented Off/001–127 Fixed Level settings",
                 0x11 => "Observed values fit documented Sensitivity range (01–32)",
                 0x12 => "Observed values fit documented Threshold range (00–32; default 04)",
