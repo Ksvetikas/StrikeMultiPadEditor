@@ -139,11 +139,4 @@ public static class CombinedSampleNameResolver
         return output.ToString();
     }
 
-    private static string NormalizeSampleName(string name)
-    {
-        string normalized = name.Trim();
-        if (normalized.EndsWith(".wav", StringComparison.OrdinalIgnoreCase))
-            normalized = normalized[..^4];
-        return normalized;
-    }
 }
