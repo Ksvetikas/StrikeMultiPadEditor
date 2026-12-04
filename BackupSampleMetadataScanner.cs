@@ -66,30 +66,22 @@ public static class BackupSampleMetadataScanner
                 ".had", StringComparison.OrdinalIgnoreCase))
             .ToList();
 
-        var wavRecords = new List<WavRecord>();
-
-        foreach (DirectoryEntry entry in entries.Where(x =>
-                     x.Type == "RIFF" ||
-                     x.FileName.EndsWith(".wav", StringComparison.OrdinalIgnoreCase)))
-        {
-            wavRecords.AddRange(FindWavRecords(data, entry));
-        }
-
-        var wavByNumber = wavRecords
-            .GroupBy(x => GetFileNumber(x.SamplePath), StringComparer.OrdinalIgnoreCase)
-            .Where(x => !string.IsNullOrWhiteSpace(x.Key))
-            .ToDictionary(
-                x => x.Key,
-                x => x.OrderBy(item => item.Offset).ToList(),
-                StringComparer.OrdinalIgnoreCase);
-
         var results = new List<BackupSampleMetadata>();
 
+        // The sample name and its WAV PATH are stored inside the HAD
+        // directory entry itself (INTH payload), not in the WAV/RIFF entry.
         foreach (DirectoryEntry had in hadEntries.OrderBy(x => x.HeaderOffset))
         {
             string number = GetFileNumber(had.FileName);
-            wavByNumber.TryGetValue(number, out List<WavRecord>? matches);
-            WavRecord? wav = matches?.FirstOrDefault();
+            List<WavRecord> matches = FindWavRecords(data, had)
+                .Where(x => string.Equals(
+                    GetFileNumber(x.SamplePath),
+                    number,
+                    StringComparison.OrdinalIgnoreCase))
+                .OrderBy(x => x.Offset)
+                .ToList();
+
+            WavRecord? wav = matches.FirstOrDefault();
 
             results.Add(new BackupSampleMetadata
             {
@@ -98,7 +90,7 @@ public static class BackupSampleMetadataScanner
                 SampleName = wav?.SampleName ?? "",
                 SamplePath = wav?.SamplePath ?? "",
                 SampleMetadataOffset = wav?.Offset ?? 0,
-                WavMatchCount = matches?.Count ?? 0
+                WavMatchCount = matches.Count
             });
         }
 
