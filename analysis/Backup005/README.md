@@ -107,3 +107,5 @@ the Playback Mode candidate. They belong to separate parameter tables.
 
 Manual source:
 https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+
+Additional observation: layer ID 09 code 5 occurs on both assigned waves of the single dual-assigned example in Backup005, making RoundRobin a candidate; this is not yet a confirmed enum mapping.
