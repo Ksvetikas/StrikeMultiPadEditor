@@ -122,19 +122,22 @@ public static class CombinedSampleNameResolver
         output.AppendLine("HAD AUDIO-DATA POINTERS -> WAV CHUNK VALIDATION");
         output.AppendLine("HAD +0x18 is tested against the WAV data-chunk payload offset; +0x20 against data-chunk size; +0x34 against data-chunk end offset.");
         output.AppendLine("HAD FIELD VALUES are read as big-endian 32-bit integers. WAV chunk fields are read as little-endian RIFF values.");
-        output.AppendLine("HAD | HAD +18 | WAV data offset | HAD +20 | WAV data size | HAD +34 | WAV data end | WAV format | duration | result");
-        output.AppendLine("--------------------------------------------------------------------------------------------------------------------------------");
+        output.AppendLine("HAD | HAD format (+14) | WAV format | HAD +18 | WAV data offset | HAD +20 | WAV data size | HAD +34 | WAV data end | duration | result");
+        output.AppendLine("------------------------------------------------------------------------------------------------------------------------------------------");
         int audioPointerMatches = 0;
+        int audioFormatMatches = 0;
         foreach (var item in embeddedMetadata.OrderBy(x => x.HadFileName, StringComparer.OrdinalIgnoreCase))
         {
             if (item.HadAudioPointersMatch) audioPointerMatches++;
+            if (item.HadFormatMatchesWav) audioFormatMatches++;
             output.AppendLine(
-                $"{item.HadFileName} | 0x{item.HadAudioDataOffset:X8} | " +
-                $"0x{item.WavAudioDataOffset:X8} | 0x{item.HadAudioDataSize:X8} | " +
-                $"0x{item.WavAudioDataSize:X8} | 0x{item.HadAudioDataEndOffset:X8} | " +
-                $"0x{item.WavAudioDataEndOffset:X8} | {item.WavFormatText} | " +
+                $"{item.HadFileName} | {item.HadFormatText} | {item.WavFormatText} | " +
+                $"0x{item.HadAudioDataOffset:X8} | 0x{item.WavAudioDataOffset:X8} | " +
+                $"0x{item.HadAudioDataSize:X8} | 0x{item.WavAudioDataSize:X8} | " +
+                $"0x{item.HadAudioDataEndOffset:X8} | 0x{item.WavAudioDataEndOffset:X8} | " +
                 $"{item.DurationSeconds:F3}s | {item.AudioDataStatus}");
         }
+        output.AppendLine($"HAD/WAV audio format descriptors matching: {audioFormatMatches} / {embeddedMetadata.Count}");
         output.AppendLine($"HAD/WAV audio pointer triples matching: {audioPointerMatches} / {embeddedMetadata.Count}");
         output.AppendLine("NOTE: This validates the audio-data region described by the HAD record against the paired WAV file. It does not by itself prove a kit layer uses that sample.");
         output.AppendLine();
