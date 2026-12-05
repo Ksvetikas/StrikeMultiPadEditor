@@ -14,6 +14,33 @@ public sealed class BackupSampleMetadata
     public long HadMetadataOffset { get; init; }
     public long SampleMetadataOffset { get; init; }
     public int WavMatchCount { get; init; }
+    public uint HadAudioDataOffset { get; init; }
+    public uint HadAudioDataSize { get; init; }
+    public uint HadAudioDataEndOffset { get; init; }
+    public bool WavHeaderFound { get; init; }
+    public uint WavAudioDataOffset { get; init; }
+    public uint WavAudioDataSize { get; init; }
+    public uint WavAudioDataEndOffset { get; init; }
+    public uint WavSampleRate { get; init; }
+    public uint WavByteRate { get; init; }
+    public ushort WavChannels { get; init; }
+    public ushort WavBitsPerSample { get; init; }
+    public ushort WavFormatCode { get; init; }
+    public string WavFormatText => WavHeaderFound
+        ? $"format {WavFormatCode}, {WavChannels} channel(s), {WavSampleRate} Hz, {WavBitsPerSample}-bit"
+        : "WAV format not decoded";
+    public double DurationSeconds => WavByteRate == 0
+        ? 0
+        : (double)WavAudioDataSize / WavByteRate;
+    public bool HadAudioPointersMatch => WavHeaderFound &&
+        HadAudioDataOffset == WavAudioDataOffset &&
+        HadAudioDataSize == WavAudioDataSize &&
+        HadAudioDataEndOffset == WavAudioDataEndOffset;
+    public string AudioDataStatus => !WavHeaderFound
+        ? "WAV audio header not found"
+        : HadAudioPointersMatch
+            ? "HAD audio-data pointers match WAV"
+            : "HAD/WAV audio-data mismatch";
 
     public string Status =>
         WavMatchCount > 1
@@ -52,6 +79,18 @@ public static class BackupSampleMetadataScanner
         public long Offset { get; init; }
     }
 
+    private sealed class WavMetadata
+    {
+        public uint DataOffset { get; init; }
+        public uint DataSize { get; init; }
+        public uint DataEndOffset { get; init; }
+        public uint SampleRate { get; init; }
+        public uint ByteRate { get; init; }
+        public ushort Channels { get; init; }
+        public ushort BitsPerSample { get; init; }
+        public ushort FormatCode { get; init; }
+    }
+
     public static List<BackupSampleMetadata> Scan(string backupPath)
     {
         if (!File.Exists(backupPath))
@@ -82,6 +121,17 @@ public static class BackupSampleMetadataScanner
                 .ToList();
 
             WavRecord? wav = matches.FirstOrDefault();
+            string wavFileName = GetLeafFileName(wav?.SamplePath ?? "");
+            DirectoryEntry? wavEntry = entries.FirstOrDefault(x =>
+                x.Type == "RIFF" && string.Equals(
+                    x.FileName, wavFileName, StringComparison.OrdinalIgnoreCase));
+            WavMetadata? wavMetadata = wavEntry == null
+                ? null
+                : ReadWavMetadata(data, wavEntry);
+
+            uint hadDataOffset = ReadUInt32BigEndian(data, had.PayloadOffset + 0x18);
+            uint hadDataSize = ReadUInt32BigEndian(data, had.PayloadOffset + 0x20);
+            uint hadDataEnd = ReadUInt32BigEndian(data, had.PayloadOffset + 0x34);
 
             results.Add(new BackupSampleMetadata
             {
@@ -90,7 +140,19 @@ public static class BackupSampleMetadataScanner
                 SampleName = wav?.SampleName ?? "",
                 SamplePath = wav?.SamplePath ?? "",
                 SampleMetadataOffset = wav?.Offset ?? 0,
-                WavMatchCount = matches.Count
+                WavMatchCount = matches.Count,
+                HadAudioDataOffset = hadDataOffset,
+                HadAudioDataSize = hadDataSize,
+                HadAudioDataEndOffset = hadDataEnd,
+                WavHeaderFound = wavMetadata != null,
+                WavAudioDataOffset = wavMetadata?.DataOffset ?? 0,
+                WavAudioDataSize = wavMetadata?.DataSize ?? 0,
+                WavAudioDataEndOffset = wavMetadata?.DataEndOffset ?? 0,
+                WavSampleRate = wavMetadata?.SampleRate ?? 0,
+                WavByteRate = wavMetadata?.ByteRate ?? 0,
+                WavChannels = wavMetadata?.Channels ?? 0,
+                WavBitsPerSample = wavMetadata?.BitsPerSample ?? 0,
+                WavFormatCode = wavMetadata?.FormatCode ?? 0
             });
         }
 
@@ -253,6 +315,94 @@ public static class BackupSampleMetadataScanner
             value = value[..nul];
 
         return value.Trim();
+    }
+
+
+    private static WavMetadata? ReadWavMetadata(
+        byte[] data,
+        DirectoryEntry entry)
+    {
+        int start = entry.PayloadOffset;
+        int end = start + entry.PayloadLength;
+        if (start < 0 || end > data.Length || end - start < 12 ||
+            !Matches(data, start, Encoding.ASCII.GetBytes("RIFF")) ||
+            !Matches(data, start + 8, Encoding.ASCII.GetBytes("WAVE")))
+            return null;
+
+        uint dataOffset = 0;
+        uint dataSize = 0;
+        uint sampleRate = 0;
+        uint byteRate = 0;
+        ushort channels = 0;
+        ushort bitsPerSample = 0;
+        ushort formatCode = 0;
+        bool foundData = false;
+
+        int cursor = start + 12;
+        while (cursor + 8 <= end)
+        {
+            string chunkId = Encoding.ASCII.GetString(data, cursor, 4);
+            uint chunkSize = ReadUInt32(data, cursor + 4);
+            long chunkDataStart = (long)cursor + 8;
+            long chunkDataEnd = chunkDataStart + chunkSize;
+            if (chunkDataEnd > end)
+                break;
+
+            if (chunkId == "fmt " && chunkSize >= 16)
+            {
+                int f = checked((int)chunkDataStart);
+                formatCode = ReadUInt16LittleEndian(data, f);
+                channels = ReadUInt16LittleEndian(data, f + 2);
+                sampleRate = ReadUInt32(data, f + 4);
+                byteRate = ReadUInt32(data, f + 8);
+                bitsPerSample = ReadUInt16LittleEndian(data, f + 14);
+            }
+            else if (chunkId == "data")
+            {
+                dataOffset = checked((uint)(chunkDataStart - start));
+                dataSize = chunkSize;
+                foundData = true;
+            }
+
+            long next = chunkDataEnd + (chunkSize & 1);
+            if (next > end || next <= cursor)
+                break;
+            cursor = checked((int)next);
+        }
+
+        if (!foundData)
+            return null;
+
+        return new WavMetadata
+        {
+            DataOffset = dataOffset,
+            DataSize = dataSize,
+            DataEndOffset = checked(dataOffset + dataSize),
+            SampleRate = sampleRate,
+            ByteRate = byteRate,
+            Channels = channels,
+            BitsPerSample = bitsPerSample,
+            FormatCode = formatCode
+        };
+    }
+
+    private static string GetLeafFileName(string path)
+    {
+        int separator = Math.Max(path.LastIndexOf('/'), path.LastIndexOf('\\'));
+        return separator >= 0 ? path[(separator + 1)..] : path;
+    }
+
+    private static ushort ReadUInt16LittleEndian(byte[] data, int offset)
+    {
+        return (ushort)(data[offset] | (data[offset + 1] << 8));
+    }
+
+    private static uint ReadUInt32BigEndian(byte[] data, int offset)
+    {
+        if (offset < 0 || offset + 4 > data.Length)
+            throw new InvalidDataException($"Cannot read big-endian value at 0x{offset:X8}.");
+        return (uint)((data[offset] << 24) | (data[offset + 1] << 16) |
+                      (data[offset + 2] << 8) | data[offset + 3]);
     }
 
     private static uint ReadUInt32(byte[] data, int offset)
