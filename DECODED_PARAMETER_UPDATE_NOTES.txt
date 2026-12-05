@@ -13,20 +13,24 @@ KITI POSITION PARAMETERS
 ------------------------
 - ID 00: Kit Level. Strong match: all 1,584 records store 90 with metadata
   00 64, matching the manual's 0-100 range and default 90.
-- ID 02: Pan candidate. All records store 15 with metadata 00 1F; exact
-  relationship to the Sound Mix Pan control is not proven.
+- ID 02: Pan candidate. All records store 15 with metadata 00 1F. This is
+  consistent with a centered pan control, but the encoding is not proven.
 - ID 08: MIDI Note Output. Confirmed by the documented 000-127 range and
   the values stored for each KITI position.
 - ID 09: Curve candidate. All 1,584 records store 0; this matches the
   manual's Normal default, but other curve codes are not present here.
 - ID 10: Fixed Level candidate. Values are 0 in 1,575 records and 90 in
-  nine; these fit Off and a valid fixed velocity.
+  nine. All nine nonzero values are at KITC position 0 in the nine named
+  non-empty KITC kits (Lenny Kravitz and SONGS 1.0–8.0). This fits Off
+  and a fixed velocity, but the binary ID is not confirmed.
 - ID 11: Sensitivity candidate. Values fit the documented 01-32 range;
   all records carry metadata 01 20.
 - ID 12: Threshold candidate. Values are 4 in 1,582 records and 0 in two;
-  this fits the documented 00-32 range and default 04.
-- ID 16: Kit FX Level candidate. Value range/metadata fit the documented
-  000-127 setting, but the field mapping remains a candidate.
+  both zero values are CUSTOM DRUMS positions 3 and 4.
+- ID 16: Kit FX Level candidate. Values are 40 in 1,581 records and 0 in
+  three; metadata is 00 7F throughout. The three exceptions are CUSTOM
+  DRUMS positions 3 and 7 and Empty KITC position 7. The field mapping
+  remains a candidate.
 
 LAYER PARAMETERS
 ----------------
@@ -34,23 +38,38 @@ The layer parameter table is a separate ID namespace from the KITI position
 parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
 
 - ID 00: Layer Volume. Strong match to the manual's 000-100 range.
-- ID 02: Layer Pan. Strong match to the manual's L15-Center-R15 control;
-  stored value 15 appears to be the centered/default code, but the exact
-  encoding has not been fully established.
+- ID 02: Layer Pan candidate only. All 3,168 records store 15 with
+  metadata 00 20. This may be a centered/default pan value, but there is
+  no variation in this backup to prove the control mapping.
 - ID 09: Playback Mode candidate. Backup005 contains values 0, 1, 2 and 5
   across 3,168 layer records (3,148 / 17 / 1 / 2 occurrences respectively).
   The manual lists four Playback Mode choices: OneShot, Alter, Loop and
   RoundRobin. The four observed codes and four documented choices are a
   promising match. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate for code 5. The numeric mapping of the remaining codes is NOT established.
-- ID 19: Poly/Mono candidate. Observed values are 0 and 1, matching the
-  manual's two choices; which code means Poly and which means Mono is
-  unknown.
-- IDs 1A and 1B: Fade In / Fade Out pair candidate. Both carry metadata
-  00 64, matching the manual's Off / 1-100% range. Their order is unknown.
-- ID 1C: Priority candidate. Metadata 00 02 matches the three documented
-  choices Low, Medium and High; numeric code mapping is unknown.
+- ID 19: Poly/Mono is only a weak candidate. Values are 0 and 1, but all
+  47 zero values occur in one Empty KITH template; all 17 assigned layers
+  store 1. This could be a template/configuration difference rather than
+  a user-facing Poly/Mono setting.
+- IDs 1A and 1B: Fade In / Fade Out pair is a weak candidate based only
+  on metadata 00 64 matching a 0–100 range. All 3,168 values for both IDs
+  are zero, so neither the control mapping nor their order is established.
+- ID 1C: Priority is a weak candidate based only on metadata 00 02
+  matching a three-choice range. All 3,168 values are zero, so the role
+  and numeric code mapping are not established.
 - IDs 10 and 18 remain unidentified. Their values are constant in this
   backup and are not assigned names.
+
+KITI header flags at +0x18/+0x19 also vary in only four observed patterns:
+00 00, 00 03, 01 00 and 03 03. The nonzero patterns occur on ten KITC
+records: CUSTOM DRUMS position 4 (00 03), Lenny Kravitz position 0
+(01 00), and position 0 of SONGS 1.0–8.0 (03 03). These bytes appear to
+be bitfields, but their meaning is unknown.
+
+KITI descriptor bytes at +0x10..+0x17 show a position-dependent pattern:
+KITH positions 0–10 use A=10 03 01 00 / B=08 01 01 00; positions
+11–23 use A=B=08 01 00 00. KITC positions 1–2 follow the first pattern,
+positions 3–15 the second, while position 0 varies by kit. This is a
+repeatable structural distinction, but its semantic meaning is unknown.
 
 The manual describes the controls and their ranges, but does not publish
 binary parameter IDs or enum encodings. These ID associations are therefore
