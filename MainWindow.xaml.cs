@@ -481,10 +481,10 @@ public partial class MainWindow : Window
                 $"Layer data saved: {Path.GetFileName(reportPath)}";
 
             MessageBox.Show(
-                "The complete layer data has been saved as a text file.\\n\\n" +
-                $"Folder:\\n{outputDirectory}\\n\\n" +
-                $"File: {Path.GetFileName(reportPath)}\\n" +
-                $"Size: {reportInfo.Length:N0} bytes\\n\\n" +
+                "The complete layer data has been saved as a text file.\n\n" +
+                $"Folder:\n{outputDirectory}\n\n" +
+                $"File: {Path.GetFileName(reportPath)}\n" +
+                $"Size: {reportInfo.Length:N0} bytes\n\n" +
                 (clipboardCopied
                     ? "The same report was also copied to the clipboard."
                     : "The report was saved; clipboard copying was unavailable."),
@@ -495,7 +495,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             MessageBox.Show(
-                $"Could not save the layer data report:\\n\\n{ex.Message}",
+                $"Could not save the layer data report:\n\n{ex.Message}",
                 "Copy All Layer Data Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
