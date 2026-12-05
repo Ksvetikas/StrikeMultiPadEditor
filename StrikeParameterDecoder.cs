@@ -28,7 +28,9 @@ public sealed class StrikeParameter
             if (IsKiti && Id == 0x08)
                 return $"{Value} (MIDI note output)";
             if (IsKiti && Id == 0x09)
-                return $"{Value} ({StrikeParameterDecoder.GetVelocityCurveName(Value)} candidate)";
+                return Value == 0
+                    ? "0 (Normal curve candidate)"
+                    : $"{Value} (curve code; mapping unverified)";
             if (!IsKiti && Id == 0x09)
                 return Value == 5
                     ? "5 (RoundRobin candidate)"
@@ -100,8 +102,8 @@ public static class StrikeParameterDecoder
                 0x08 => "MIDI Note Output",
                 0x09 => "Curve (candidate)",
                 0x10 => "Fixed Level (candidate)",
-                0x11 => "Sensitivity",
-                0x12 => "Threshold",
+                0x11 => "Sensitivity (candidate)",
+                0x12 => "Threshold (candidate)",
                 0x16 => "Kit FX Level (candidate)",
                 _ => "Unidentified KITI parameter"
             };
@@ -131,10 +133,10 @@ public static class StrikeParameterDecoder
                 0x02 => "Pan candidate; value 15 matches center of the documented L15–Center–R15 scale",
                 0x08 => "Matches documented per-control MIDI Note Output field (000–127)",
                 0x09 => "The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified",
-                0x10 => "Observed 0/90 values fit documented Off/001–127 Fixed Level settings",
-                0x11 => "Observed values fit documented Sensitivity range (01–32)",
-                0x12 => "Observed values fit documented Threshold range (00–32; default 04)",
-                0x16 => "Range matches documented Kit FX Level (000–127); field mapping remains a candidate",
+                0x10 => "Fixed Level candidate: 1,575 records store 0 and nine store 90; all nine nonzero records are KITC position 0 in the nine named non-empty KITC kits. This fits Off or a fixed velocity, but the binary ID is not confirmed",
+                0x11 => "Sensitivity candidate: values fit the documented 01–32 range and metadata is 01 20 throughout. All 58 KITH templates use the same MIDI-note-specific defaults; KITC mostly preserves them and CUSTOM DRUMS overrides selected positions",
+                0x12 => "Threshold candidate: 1,582 records store the documented default 4; the only two zero values are CUSTOM DRUMS positions 3 and 4",
+                0x16 => "Kit FX Level candidate: 1,581 records store 40 and three store 0; metadata is 00 7F. The three exceptions include two CUSTOM DRUMS positions and one Empty KITC position",
                 _ => "Unknown"
             };
         }
@@ -142,12 +144,12 @@ public static class StrikeParameterDecoder
         return id switch
         {
             0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
-            0x02 => "Strong match to documented Sound > Mix > Pan (L15–Center–R15)",
-            0x09 => "Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown",
-            0x19 => "Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established",
-            0x1A => "Metadata range 0–100 matches Fade In/Out; which ID is which is not established",
-            0x1B => "Metadata range 0–100 matches Fade In/Out; which ID is which is not established",
-            0x1C => "Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established",
+            0x02 => "Pan candidate; all 3,168 layer records store 15 with metadata 00 20. The value is near the middle of the field, but the exact encoding is not proven",
+            0x09 => "Playback Mode candidate: codes 0, 1, 2 and 5 occur. Code 1 is repeated in the first position of SONGS templates; code 2 occurs on Lenny Kravitz position 0; code 5 occurs on both assigned full-range layers at CUSTOM DRUMS position 5. Code 5 could be RoundRobin, but no enum mapping is confirmed",
+            0x19 => "Poly/Mono candidate only: values are 0 or 1, but all 47 zero values occur in one Empty KITH template and all 17 assigned layers have value 1. This distribution may reflect a template state rather than a user-facing Poly/Mono setting",
+            0x1A => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
+            0x1B => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
+            0x1C => "Priority candidate; metadata 00 02 matches a three-choice range, but all values are zero and the role/code mapping is unproven",
             _ => "Unknown"
         };
     }
