@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 
@@ -135,7 +136,7 @@ public static class CombinedSampleNameResolver
                 $"0x{item.HadAudioDataOffset:X8} | 0x{item.WavAudioDataOffset:X8} | " +
                 $"0x{item.HadAudioDataSize:X8} | 0x{item.WavAudioDataSize:X8} | " +
                 $"0x{item.HadAudioDataEndOffset:X8} | 0x{item.WavAudioDataEndOffset:X8} | " +
-                $"{item.DurationSeconds:F3}s | {item.AudioDataStatus}");
+                $"{item.DurationSeconds.ToString("F3", CultureInfo.InvariantCulture)}s | {item.AudioDataStatus}");
         }
         output.AppendLine($"HAD/WAV audio format descriptors matching: {audioFormatMatches} / {embeddedMetadata.Count}");
         output.AppendLine($"HAD/WAV audio pointer triples matching: {audioPointerMatches} / {embeddedMetadata.Count}");
