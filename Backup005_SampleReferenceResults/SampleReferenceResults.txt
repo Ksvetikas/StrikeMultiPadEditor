@@ -1,6 +1,6 @@
 ﻿ALESIS STRIKE MULTIPAD - SAMPLE REFERENCE RESULTS
 Source backup: Backup005.bkf
-Generated: 2026-12-04 12:58:48
+Generated: 2026-12-05 21:01:45
 This report contains analysis results only; it does not include the original backup.
 
 STRIKE MULTIPAD COMBINED LAYER REFERENCE -> SAMPLE NAME LOOKUP
@@ -145,12 +145,26 @@ KITI REF | SAMPLE INDEX | FACTORY SAMPLE NAME | TRANSLATION OFFSET | NAME RECORD
 
 END OF FACTORY SAMPLE NAME LOOKUP
 
-POSSIBLE CATALOGUE-NAME TO HAD/WAV MATCHES (TEXT MATCH ONLY)
-KITI REF | CATALOGUE NAME | HAD FILE | EMBEDDED NAME | WAV PATH
---------------------------------------------------------------------------------
-1F 77 | Verse | 55.had | Verse | \080\55.wav
-1F 8B | TRAIMO~1 | 75.had | TRAIMO~1.WAV | \080\75.wav
-NOTE: These are text-name correlations only, not proof of a binary KITI-reference-to-HAD link.
+HAD FILE NUMBER -> KITI / CATALOGUE IDENTIFIER CROSS-CHECK
+Tested mapping: 16-bit reference value = 8000 + numeric HAD filename suffix.
+Example: 55.had -> 8055 decimal -> 0x1F77.
+HAD FILE | EXPECTED REF | ASSIGNED IN BACKUP | CATALOGUE NAME | FACTORY FALLBACK | EMBEDDED NAME | WAV PATH
+--------------------------------------------------------------------------------------------------------------------------------
+48.had | 1F 70 | no | Bomfunk_MC_s_-_Freestyler_(DemoLat.com) | 808Rimshot | Bomfunk_MC_s_-_F | \080\48.wav
+50.had | 1F 72 | no | monsta sample | 13Fuse OT 4b | monsta sample | \080\50.wav
+53.had | 1F 75 | no | Chorus | 13Fuse QS 4b | Chorus | \080\53.wav
+54.had | 1F 76 | no | Guitar | 13Fuse QT 3b | Guitar | \080\54.wav
+55.had | 1F 77 | YES | Verse | 13Fuse QT 4b | Verse | \080\55.wav
+70.had | 1F 86 | no | boom-geomorphism-cinematic-trailer-sound-effects-123876 | 18 TimpG1 a | 7boom-geomorphism | \080\70.wav
+73.had | 1F 89 | no | HIT-LO~1 | 26 RKing b | HIT-LO~1.WAV | \080\73.wav
+74.had | 1F 8A | no | impactor-zc-219542 | 70sProgSnare Head a | impactor-zc-2195 | \080\74.wav
+75.had | 1F 8B | YES | TRAIMO~1 | 70sProgSnare Head b | TRAIMO~1.WAV | \080\75.wav
+96.had | 1F A0 | no | Click - Follow The Light - Dirty Loops | — | &Click - Follow T | \080\96.wav
+97.had | 1F A1 | no | Follow The Light - Dirty Loops | — | Follow The Light | \080\97.wav
+HAD files with matching full-catalogue identifiers: 11 / 11
+Those identifiers assigned in this backup: 2
+NOTE: All HAD filename suffixes in Backup005 resolve to matching full-catalogue identifiers using this numeric mapping. Embedded names corroborate the mapping (some are shortened/original filenames). This is stronger than a text-only match.
+NOTE: Factory fallback names can differ because they describe the factory translation for the same reference; the direct full-catalogue record is the preferred current name.
 
 EMBEDDED HAD / WAV DIRECTORY METADATA
 HAD FILE | SAMPLE NAME TEXT | WAV PATH | HAD NAME OFFSET | WAV PATH OFFSET | MATCH COUNT | STATUS
@@ -167,6 +181,6 @@ HAD FILE | SAMPLE NAME TEXT | WAV PATH | HAD NAME OFFSET | WAV PATH OFFSET | MAT
 96.had | &Click - Follow T | \080\96.wav | 0x002004E0 | 0x002005C8 | 1 | WAV metadata found
 97.had | Follow The Light | \080\97.wav | 0x00200760 | 0x00200848 | 1 | WAV metadata found
 
-NOTE: HAD/WAV rows are directory metadata observations. They are not yet linked to individual KITI sample references.
+NOTE: HAD/WAV rows above are directory metadata. Their filename-number mapping to catalogue/KITI identifiers is shown in the cross-check section.
 
 END OF COMBINED SAMPLE NAME LOOKUP
