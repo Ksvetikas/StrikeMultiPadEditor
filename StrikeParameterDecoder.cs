@@ -107,6 +107,7 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Layer volume",
             0x02 => "Layer pan",
+            0x09 => "Playback Mode (candidate)",
             0x19 => "Poly/Mono (candidate)",
             0x1A => "Fade setting A (candidate)",
             0x1B => "Fade setting B (candidate)",
@@ -138,10 +139,11 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
             0x02 => "Strong match to documented Sound > Mix > Pan (L15–Center–R15)",
-            0x19 => "Binary field matches the two Poly/Mono choices; code meanings are not established",
-            0x1A => "Range 0–100 matches Fade In/Out; which one is not established",
-            0x1B => "Range 0–100 matches Fade In/Out; which one is not established",
-            0x1C => "Range 0–2 matches Low/Medium/High priority; numeric order is not established",
+            0x09 => "Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices, but the numeric code mapping is not established",
+            0x19 => "Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established",
+            0x1A => "Metadata range 0–100 matches Fade In/Out; which ID is which is not established",
+            0x1B => "Metadata range 0–100 matches Fade In/Out; which ID is which is not established",
+            0x1C => "Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established",
             _ => "Unknown"
         };
     }
