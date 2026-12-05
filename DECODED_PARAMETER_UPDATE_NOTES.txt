@@ -41,7 +41,7 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
   across 3,168 layer records (3,148 / 17 / 1 / 2 occurrences respectively).
   The manual lists four Playback Mode choices: OneShot, Alter, Loop and
   RoundRobin. The four observed codes and four documented choices are a
-  promising match, but the numeric code-to-mode mapping is NOT established.
+  promising match. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate for code 5. The numeric mapping of the remaining codes is NOT established.
 - ID 19: Poly/Mono candidate. Observed values are 0 and 1, matching the
   manual's two choices; which code means Poly and which means Mono is
   unknown.
