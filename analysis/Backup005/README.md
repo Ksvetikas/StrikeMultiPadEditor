@@ -76,3 +76,34 @@ The full local analysis ZIP also contains the 11 extracted WAV files and a detai
 2. Establish whether the two candidate name correlations (`Verse` and `TRAIMO~1`) can be proven as direct KITI-reference-to-HAD links from the binary structure.
 3. Establish which KITI regions correspond to actual pad/layer slots, keeping the logical KITI record count distinct from the hardware's physical controls.
 4. Validate candidate parameter IDs through controlled backup comparisons.
+
+
+## Parameter cross-reference progress
+
+The official Alesis Strike MultiPad User Guide was checked against the
+parameter distributions extracted from all 1,584 KITI records and 3,168
+layer parameter tables in Backup005.
+
+- KITI ID 00 matches Kit Level: value 90 and metadata 00 64 in all 1,584
+  records, matching the documented 0-100 range and default 90.
+- KITI IDs 09, 10, 11 and 12 are consistent with Curve, Fixed Level,
+  Sensitivity and Threshold respectively. The observed values match the
+  documented defaults/ranges, but the manual does not publish binary IDs.
+- Layer ID 09 is a Playback Mode candidate: its four observed codes are
+  0, 1, 2 and 5, while the manual lists four Playback Mode choices
+  (OneShot, Alter, Loop, RoundRobin). The code-to-mode mapping remains
+  unknown.
+- Layer ID 19 is a Poly/Mono candidate: it stores two values, 0 and 1,
+  matching the manual's two choices. Which value means which remains unknown.
+- Layer IDs 1A and 1B form a Fade In/Fade Out candidate pair; both have
+  metadata 00 64, matching the documented Off/1-100% range. Their order
+  is not established.
+- Layer ID 1C is a Priority candidate; metadata 00 02 matches the three
+  documented Low/Medium/High choices. Numeric code mapping is unknown.
+- Layer IDs 10 and 18 remain unidentified.
+
+Important distinction: KITI ID 09 is the Curve candidate; layer ID 09 is
+the Playback Mode candidate. They belong to separate parameter tables.
+
+Manual source:
+https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
