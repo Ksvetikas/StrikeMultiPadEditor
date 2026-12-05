@@ -29,6 +29,10 @@ public sealed class StrikeParameter
                 return $"{Value} (MIDI note output)";
             if (IsKiti && Id == 0x09)
                 return $"{Value} ({StrikeParameterDecoder.GetVelocityCurveName(Value)} candidate)";
+            if (!IsKiti && Id == 0x09)
+                return Value == 5
+                    ? "5 (RoundRobin candidate)"
+                    : $"{Value} (Playback Mode code; mapping unknown)";
             return Value.ToString();
         }
     }
@@ -139,7 +143,7 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
             0x02 => "Strong match to documented Sound > Mix > Pan (L15–Center–R15)",
-            0x09 => "Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices, but the numeric code mapping is not established",
+            0x09 => "Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown",
             0x19 => "Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established",
             0x1A => "Metadata range 0–100 matches Fade In/Out; which ID is which is not established",
             0x1B => "Metadata range 0–100 matches Fade In/Out; which ID is which is not established",
