@@ -1,6 +1,6 @@
 ﻿ALESIS STRIKE MULTIPAD - SAMPLE REFERENCE RESULTS
 Source backup: Backup005.bkf
-Generated: 2026-12-05 21:01:45
+Generated: 2026-12-05 21:14:07
 This report contains analysis results only; it does not include the original backup.
 
 STRIKE MULTIPAD COMBINED LAYER REFERENCE -> SAMPLE NAME LOOKUP
@@ -165,6 +165,26 @@ HAD files with matching full-catalogue identifiers: 11 / 11
 Those identifiers assigned in this backup: 2
 NOTE: All HAD filename suffixes in Backup005 resolve to matching full-catalogue identifiers using this numeric mapping. Embedded names corroborate the mapping (some are shortened/original filenames). This is stronger than a text-only match.
 NOTE: Factory fallback names can differ because they describe the factory translation for the same reference; the direct full-catalogue record is the preferred current name.
+
+HAD AUDIO-DATA POINTERS -> WAV CHUNK VALIDATION
+HAD +0x18 is tested against the WAV data-chunk payload offset; +0x20 against data-chunk size; +0x34 against data-chunk end offset.
+HAD FIELD VALUES are read as big-endian 32-bit integers. WAV chunk fields are read as little-endian RIFF values.
+HAD | HAD format (+14) | WAV format | HAD +18 | WAV data offset | HAD +20 | WAV data size | HAD +34 | WAV data end | duration | result
+------------------------------------------------------------------------------------------------------------------------------------------
+48.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x0337A520 | 0x0337A520 | 0x0337A56E | 0x0337A56E | 306,000s | HAD audio-data pointers match WAV
+50.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001DAB1C | 0x001DAB1C | 0x001DAB48 | 0x001DAB48 | 11,022s | HAD audio-data pointers match WAV
+53.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x0010269C | 0x0010269C | 0x001026C8 | 0x001026C8 | 6,000s | HAD audio-data pointers match WAV
+54.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001026A0 | 0x001026A0 | 0x001026CC | 0x001026CC | 6,000s | HAD audio-data pointers match WAV
+55.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001026A0 | 0x001026A0 | 0x001026CC | 0x001026CC | 6,000s | HAD audio-data pointers match WAV
+70.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x002AD49C | 0x002AD49C | 0x002AD4EA | 0x002AD4EA | 15,912s | HAD audio-data pointers match WAV
+73.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x000AFBA0 | 0x000AFBA0 | 0x000AFBEE | 0x000AFBEE | 4,080s | HAD audio-data pointers match WAV
+74.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x00130E00 | 0x00130E00 | 0x00130E4E | 0x00130E4E | 7,079s | HAD audio-data pointers match WAV
+75.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x000DE3D0 | 0x000DE3D0 | 0x000DE41E | 0x000DE41E | 5,160s | HAD audio-data pointers match WAV
+96.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x02918820 | 0x02918820 | 0x0291884C | 0x0291884C | 244,286s | HAD audio-data pointers match WAV
+97.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x0291A000 | 0x0291A000 | 0x0291A04E | 0x0291A04E | 244,320s | HAD audio-data pointers match WAV
+HAD/WAV audio format descriptors matching: 11 / 11
+HAD/WAV audio pointer triples matching: 11 / 11
+NOTE: This validates the audio-data region described by the HAD record against the paired WAV file. It does not by itself prove a kit layer uses that sample.
 
 EMBEDDED HAD / WAV DIRECTORY METADATA
 HAD FILE | SAMPLE NAME TEXT | WAV PATH | HAD NAME OFFSET | WAV PATH OFFSET | MATCH COUNT | STATUS
