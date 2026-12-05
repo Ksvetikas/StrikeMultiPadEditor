@@ -14,6 +14,14 @@ public sealed class BackupSampleMetadata
     public long HadMetadataOffset { get; init; }
     public long SampleMetadataOffset { get; init; }
     public int WavMatchCount { get; init; }
+    public byte HadBitsPerSample { get; init; }
+    public byte HadChannels { get; init; }
+    public ushort HadSampleRate { get; init; }
+    public string HadFormatText => $"{HadChannels} channel(s), {HadSampleRate} Hz, {HadBitsPerSample}-bit";
+    public bool HadFormatMatchesWav => WavHeaderFound &&
+        HadBitsPerSample == WavBitsPerSample &&
+        HadChannels == WavChannels &&
+        HadSampleRate == WavSampleRate;
     public uint HadAudioDataOffset { get; init; }
     public uint HadAudioDataSize { get; init; }
     public uint HadAudioDataEndOffset { get; init; }
@@ -142,6 +150,9 @@ public static class BackupSampleMetadataScanner
                 SamplePath = wav?.SamplePath ?? "",
                 SampleMetadataOffset = wav?.Offset ?? 0,
                 WavMatchCount = matches.Count,
+                HadBitsPerSample = data[had.PayloadOffset + 0x14],
+                HadChannels = data[had.PayloadOffset + 0x15],
+                HadSampleRate = ReadUInt16BigEndian(data, had.PayloadOffset + 0x16),
                 HadAudioDataOffset = hadDataOffset,
                 HadAudioDataSize = hadDataSize,
                 HadAudioDataEndOffset = hadDataEnd,
@@ -396,6 +407,13 @@ public static class BackupSampleMetadataScanner
     private static ushort ReadUInt16LittleEndian(byte[] data, int offset)
     {
         return (ushort)(data[offset] | (data[offset + 1] << 8));
+    }
+
+    private static ushort ReadUInt16BigEndian(byte[] data, int offset)
+    {
+        if (offset < 0 || offset + 2 > data.Length)
+            throw new InvalidDataException($"Cannot read big-endian value at 0x{offset:X8}.");
+        return (ushort)((data[offset] << 8) | data[offset + 1]);
     }
 
     private static uint ReadUInt32BigEndian(byte[] data, int offset)
