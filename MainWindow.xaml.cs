@@ -664,69 +664,55 @@ public partial class MainWindow : Window
             return;
         }
 
-        var dialog = new SaveFileDialog
-        {
-            Title = "Save Sample Reference Results",
-            Filter = "ZIP archive (*.zip)|*.zip",
-            DefaultExt = ".zip",
-            AddExtension = true,
-            FileName = Path.GetFileNameWithoutExtension(_currentBackupPath) +
-                       "_SampleReferenceResults.zip"
-        };
-
-        if (dialog.ShowDialog() != true)
-            return;
-
         try
         {
-            StatusText.Text = "Scanning sample references and building ZIP report...";
+            StatusText.Text = "Scanning sample references...";
 
             string results =
                 CombinedSampleNameResolver.Scan(_currentBackupPath);
 
-            using (var fileStream = new FileStream(
-                       dialog.FileName,
-                       FileMode.Create,
-                       FileAccess.ReadWrite,
-                       FileShare.None))
-            using (var archive = new ZipArchive(
-                       fileStream,
-                       ZipArchiveMode.Create,
-                       leaveOpen: false))
+            string projectDirectory = FindProjectDirectory();
+            string outputDirectory = Path.Combine(
+                projectDirectory,
+                Path.GetFileNameWithoutExtension(_currentBackupPath) +
+                "_SampleReferenceResults");
+
+            Directory.CreateDirectory(outputDirectory);
+
+            string reportPath = Path.Combine(
+                outputDirectory,
+                "SampleReferenceResults.txt");
+            string readmePath = Path.Combine(
+                outputDirectory,
+                "README.txt");
+
+            using (var writer = new StreamWriter(
+                       reportPath,
+                       append: false,
+                       new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)))
             {
-                var reportEntry = archive.CreateEntry(
-                    "SampleReferenceResults.txt",
-                    CompressionLevel.Optimal);
+                writer.WriteLine("ALESIS STRIKE MULTIPAD - SAMPLE REFERENCE RESULTS");
+                writer.WriteLine($"Source backup: {Path.GetFileName(_currentBackupPath)}");
+                writer.WriteLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+                writer.WriteLine("This report contains analysis results only; it does not include the original backup.");
+                writer.WriteLine();
+                writer.Write(results);
+            }
 
-                using (var entryStream = reportEntry.Open())
-                using (var writer = new StreamWriter(
-                           entryStream,
-                           new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)))
-                {
-                    writer.WriteLine("ALESIS STRIKE MULTIPAD - SAMPLE REFERENCE RESULTS");
-                    writer.WriteLine($"Source backup: {Path.GetFileName(_currentBackupPath)}");
-                    writer.WriteLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-                    writer.WriteLine("This report contains analysis results only; it does not include the original backup.");
-                    writer.WriteLine();
-                    writer.Write(results);
-                }
-
-                var notesEntry = archive.CreateEntry(
-                    "README.txt",
-                    CompressionLevel.Optimal);
-
-                using (var entryStream = notesEntry.Open())
-                using (var writer = new StreamWriter(entryStream, Encoding.UTF8))
-                {
-                    writer.WriteLine("Strike MultiPad sample reference analysis");
-                    writer.WriteLine();
-                    writer.WriteLine("Open SampleReferenceResults.txt to read the complete report.");
-                    writer.WriteLine();
-                    writer.WriteLine("The report separates factory sample-name lookup from embedded HAD/WAV directory metadata.");
-                    writer.WriteLine("A HAD/WAV directory match is not, by itself, proof that a KITI layer reference points to that WAV file.");
-                    writer.WriteLine();
-                    writer.WriteLine($"Original backup filename: {Path.GetFileName(_currentBackupPath)}");
-                }
+            using (var writer = new StreamWriter(
+                       readmePath,
+                       append: false,
+                       new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)))
+            {
+                writer.WriteLine("Strike MultiPad sample reference analysis");
+                writer.WriteLine();
+                writer.WriteLine("Open SampleReferenceResults.txt to read the complete report.");
+                writer.WriteLine();
+                writer.WriteLine("The report separates factory sample-name lookup from embedded HAD/WAV directory metadata.");
+                writer.WriteLine("It compares HAD audio-format descriptors and audio-data offsets/lengths with the corresponding RIFF/WAV headers and data chunks.");
+                writer.WriteLine("A HAD/WAV directory match is not, by itself, proof that a KITI layer reference points to that WAV file.");
+                writer.WriteLine();
+                writer.WriteLine($"Original backup filename: {Path.GetFileName(_currentBackupPath)}");
             }
 
             // Preserve the existing convenient clipboard workflow too.
@@ -736,19 +722,20 @@ public partial class MainWindow : Window
             }
             catch
             {
-                // A clipboard failure should not invalidate the ZIP report.
+                // A clipboard failure should not invalidate the report files.
             }
 
-            var info = new FileInfo(dialog.FileName);
+            var reportInfo = new FileInfo(reportPath);
+            var readmeInfo = new FileInfo(readmePath);
             StatusText.Text =
-                $"Sample reference ZIP created: {info.Length:N0} bytes";
+                $"Sample reference files saved to {outputDirectory}";
 
             MessageBox.Show(
-                "The sample reference report has been saved as a ZIP file.\n\n" +
-                $"File:\n{dialog.FileName}\n\n" +
-                $"ZIP size: {info.Length:N0} bytes\n\n" +
-                "The ZIP contains SampleReferenceResults.txt and a README.txt. " +
-                "The report was also copied to the clipboard.",
+                "The sample reference results have been saved as normal files in the project directory.\n\n" +
+                $"Folder:\n{outputDirectory}\n\n" +
+                $"SampleReferenceResults.txt: {reportInfo.Length:N0} bytes\n" +
+                $"README.txt: {readmeInfo.Length:N0} bytes\n\n" +
+                "The report was also copied to the clipboard. You can commit the folder directly.",
                 "Sample Reference Results",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
@@ -756,13 +743,44 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             MessageBox.Show(
-                $"Could not create the sample reference ZIP report:\n\n{ex.Message}",
+                $"Could not create the sample reference result files:\n\n{ex.Message}",
                 "Sample Reference Results Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
 
             StatusText.Text = "Sample reference report export failed.";
         }
+    }
+
+    private static string FindProjectDirectory()
+    {
+        string[] startingDirectories =
+        [
+            AppContext.BaseDirectory,
+            Environment.CurrentDirectory
+        ];
+
+        foreach (string startingDirectory in startingDirectories)
+        {
+            DirectoryInfo? directory = new DirectoryInfo(startingDirectory);
+
+            while (directory != null)
+            {
+                if (Directory.GetFiles(
+                        directory.FullName,
+                        "*.csproj",
+                        SearchOption.TopDirectoryOnly).Length > 0)
+                {
+                    return directory.FullName;
+                }
+
+                directory = directory.Parent;
+            }
+        }
+
+        throw new DirectoryNotFoundException(
+            "Could not locate the StrikeMultiPadEditor project folder. " +
+            "Run the application from its project build, with the .csproj file available in a parent folder.");
     }
 
     // ---------------------------------------------------------
