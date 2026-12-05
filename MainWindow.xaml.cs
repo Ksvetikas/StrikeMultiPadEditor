@@ -328,13 +328,33 @@ public partial class MainWindow : Window
         object sender,
         RoutedEventArgs e)
     {
-        if (_candidateLayers.Count == 0)
+        if (KitGrid.SelectedItem is not KitFile selectedKit ||
+            _candidateLayers.Count == 0)
         {
-            StatusText.Text = "No layer data available.";
+            StatusText.Text = "Select a kit with layer data first.";
             return;
         }
 
-        var output = new System.Text.StringBuilder();
+        if (string.IsNullOrWhiteSpace(_currentBackupPath) ||
+            !File.Exists(_currentBackupPath))
+        {
+            MessageBox.Show(
+                "Open a backup file first.",
+                "Copy All Layer Data",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            return;
+        }
+
+        var output = new StringBuilder();
+
+        output.AppendLine("ALESIS STRIKE MULTIPAD - COMPLETE KIT LAYER DATA");
+        output.AppendLine($"Source backup: {Path.GetFileName(_currentBackupPath)}");
+        output.AppendLine($"Kit: {selectedKit.FileName}");
+        output.AppendLine($"Kit record offset: 0x{selectedKit.RecordOffset:X8}");
+        output.AppendLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        output.AppendLine($"KITI layer blocks: {_candidateLayers.Count}");
+        output.AppendLine();
 
         foreach (CandidateLayer layer in _candidateLayers)
         {
@@ -392,45 +412,98 @@ public partial class MainWindow : Window
             output.AppendLine();
         }
 
-        if (KitGrid.SelectedItem is KitFile selectedKit)
+        output.AppendLine("KIT ENTRY TRAILING BYTES (outside the KITI records):");
+        output.AppendLine($"Kit: {selectedKit.FileName}");
+        output.AppendLine($"Record offset: 0x{selectedKit.RecordOffset:X8}");
+        output.AppendLine($"Trailing byte count: {selectedKit.TrailingBytes.Length}");
+
+        for (int i = 0; i < selectedKit.TrailingBytes.Length; i += 16)
         {
-            output.AppendLine("KIT ENTRY TRAILING BYTES (outside the 16 KITI records):");
-            output.AppendLine($"Kit: {selectedKit.FileName}");
-            output.AppendLine($"Record offset: 0x{selectedKit.RecordOffset:X8}");
-            output.AppendLine($"Trailing byte count: {selectedKit.TrailingBytes.Length}");
+            int count = Math.Min(16, selectedKit.TrailingBytes.Length - i);
+            byte[] row = new byte[count];
+            Array.Copy(selectedKit.TrailingBytes, i, row, 0, count);
 
-            for (int i = 0; i < selectedKit.TrailingBytes.Length; i += 16)
-            {
-                int count = Math.Min(16, selectedKit.TrailingBytes.Length - i);
-                byte[] row = new byte[count];
-                Array.Copy(selectedKit.TrailingBytes, i, row, 0, count);
+            string hex = BitConverter.ToString(row).Replace("-", " ");
+            string ascii = new string(row.Select(b =>
+                b >= 32 && b <= 126 ? (char)b : '.').ToArray());
 
-                string hex = BitConverter.ToString(row).Replace("-", " ");
-                string ascii = new string(row.Select(b =>
-                    b >= 32 && b <= 126 ? (char)b : '.').ToArray());
-
-                output.AppendLine($"+0x{i:X2}: {hex}  {ascii}");
-            }
-
-            output.AppendLine();
+            output.AppendLine($"+0x{i:X2}: {hex}  {ascii}");
         }
+
+        output.AppendLine();
 
         try
         {
-            System.Windows.Clipboard.SetText(output.ToString());
+            // Keep all backup-derived result files together in the project.
+            string projectDirectory = FindProjectDirectory();
+            string outputDirectory = Path.Combine(
+                projectDirectory,
+                Path.GetFileNameWithoutExtension(_currentBackupPath) +
+                "_SampleReferenceResults");
+
+            Directory.CreateDirectory(outputDirectory);
+
+            string kitBaseName = Path.GetFileNameWithoutExtension(
+                selectedKit.FileName);
+
+            foreach (char invalidCharacter in Path.GetInvalidFileNameChars())
+                kitBaseName = kitBaseName.Replace(invalidCharacter, '_');
+
+            if (string.IsNullOrWhiteSpace(kitBaseName))
+                kitBaseName = "SelectedKit";
+
+            string reportPath = Path.Combine(
+                outputDirectory,
+                $"{kitBaseName}_AllLayerData.txt");
+
+            string reportText = output.ToString();
+
+            File.WriteAllText(
+                reportPath,
+                reportText,
+                new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+
+            bool clipboardCopied = false;
+
+            try
+            {
+                System.Windows.Clipboard.SetText(reportText);
+                clipboardCopied = true;
+            }
+            catch
+            {
+                // The text file is the primary output; clipboard is optional.
+            }
+
+            var reportInfo = new FileInfo(reportPath);
 
             StatusText.Text =
-                $"Copied {_candidateLayers.Count} complete layer blocks.";
+                $"Layer data saved: {Path.GetFileName(reportPath)}";
+
+            MessageBox.Show(
+                "The complete layer data has been saved as a text file.\\n\\n" +
+                $"Folder:\\n{outputDirectory}\\n\\n" +
+                $"File: {Path.GetFileName(reportPath)}\\n" +
+                $"Size: {reportInfo.Length:N0} bytes\\n\\n" +
+                (clipboardCopied
+                    ? "The same report was also copied to the clipboard."
+                    : "The report was saved; clipboard copying was unavailable."),
+                "Copy All Layer Data",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             MessageBox.Show(
-                ex.Message,
-                "Clipboard Error",
+                $"Could not save the layer data report:\\n\\n{ex.Message}",
+                "Copy All Layer Data Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
+
+            StatusText.Text = "Layer data report export failed.";
         }
     }
+
     private void CopySampleReferenceScan_Click(
         object sender,
         RoutedEventArgs e)
