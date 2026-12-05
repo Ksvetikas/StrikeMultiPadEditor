@@ -1,0 +1,1422 @@
+﻿ALESIS STRIKE MULTIPAD - COMPLETE KIT LAYER DATA
+Source backup: Backup005.bkf
+Kit: CUSTOM DRUMS.kit
+Kit record offset: 0x00000040
+Generated: 2026-12-05 21:29:46
+KITI layer blocks: 32
+
+KITI RECORD 1 - Layer A
+Record offset: 0x0E60
+Layer offset: 0x0EE0
+Sample reference: 1A D1
+Sample name: Zild21KCustom Bow b
+Sample name source: Full sample catalogue
+Velocity range: 0–99
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=46 (MIDI note output) | metadata=00 7F | raw=08 2E 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=24 | metadata=01 20 | raw=11 18 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=70 | metadata=00 64 | raw=00 46 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 1A D1 00 63 00 00 00 00 00 46 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 1 - Layer B
+Record offset: 0x0E60
+Layer offset: 0x0F40
+Sample reference: 1A CD
+Sample name: Zild20ZCustom Bell b
+Sample name source: Full sample catalogue
+Velocity range: 100–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=46 (MIDI note output) | metadata=00 7F | raw=08 2E 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=24 | metadata=01 20 | raw=11 18 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=70 | metadata=00 64 | raw=00 46 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 1A CD 64 7F 00 00 00 00 00 46 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 2 - Layer A
+Record offset: 0x0FE0
+Layer offset: 0x1060
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=43 (MIDI note output) | metadata=00 7F | raw=08 2B 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 2 - Layer B
+Record offset: 0x0FE0
+Layer offset: 0x10C0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=43 (MIDI note output) | metadata=00 7F | raw=08 2B 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 3 - Layer A
+Record offset: 0x1160
+Layer offset: 0x11E0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=42 (MIDI note output) | metadata=00 7F | raw=08 2A 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 3 - Layer B
+Record offset: 0x1160
+Layer offset: 0x1240
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=42 (MIDI note output) | metadata=00 7F | raw=08 2A 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 4 - Layer A
+Record offset: 0x12E0
+Layer offset: 0x1360
+Sample reference: 19 34
+Sample name: OrchSn Head a
+Sample name source: Full sample catalogue
+Velocity range: 0–75
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=37 (MIDI note output) | metadata=00 7F | raw=08 25 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=32 | metadata=01 20 | raw=11 20 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=0 | metadata=00 20 | raw=12 00 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=0 | metadata=00 7F | raw=16 00 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=40 | metadata=00 64 | raw=00 28 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 19 34 00 4B 00 00 00 00 00 28 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 4 - Layer B
+Record offset: 0x12E0
+Layer offset: 0x13C0
+Sample reference: 1B E0
+Sample name: Brass14Head b
+Sample name source: Full sample catalogue
+Velocity range: 76–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=37 (MIDI note output) | metadata=00 7F | raw=08 25 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=32 | metadata=01 20 | raw=11 20 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=0 | metadata=00 20 | raw=12 00 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=0 | metadata=00 7F | raw=16 00 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=70 | metadata=00 64 | raw=00 46 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 1B E0 4C 7F 00 00 00 00 00 46 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 5 - Layer A
+Record offset: 0x1460
+Layer offset: 0x14E0
+Sample reference: 1B DE
+Sample name: Brass14 2XStick b
+Sample name source: Full sample catalogue
+Velocity range: 0–60
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=37 (MIDI note output) | metadata=00 7F | raw=08 25 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=32 | metadata=01 20 | raw=11 20 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=0 | metadata=00 20 | raw=12 00 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=0 | metadata=00 64 | raw=00 00 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 1B DE 00 3C 00 00 00 00 00 00 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 5 - Layer B
+Record offset: 0x1460
+Layer offset: 0x1540
+Sample reference: 1B E2
+Sample name: Brass14RimShot b
+Sample name source: Full sample catalogue
+Velocity range: 101–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=37 (MIDI note output) | metadata=00 7F | raw=08 25 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=32 | metadata=01 20 | raw=11 20 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=0 | metadata=00 20 | raw=12 00 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 1B E2 65 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 6 - Layer A
+Record offset: 0x15E0
+Layer offset: 0x1660
+Sample reference: 01 F4
+Sample name: HHZ1 14OT a
+Sample name source: Full sample catalogue
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=38 (MIDI note output) | metadata=00 7F | raw=08 26 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=30 | metadata=01 20 | raw=11 1E 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=50 | metadata=00 64 | raw=00 32 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=5 (RoundRobin candidate) | metadata=00 05 | raw=09 05 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 01 F4 00 7F 00 00 00 00 00 32 00 64 02 0F 00 20
++0x10: 09 05 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 6 - Layer B
+Record offset: 0x15E0
+Layer offset: 0x16C0
+Sample reference: 01 BF
+Sample name: FunkHH SoftClsd 4
+Sample name source: Full sample catalogue
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=38 (MIDI note output) | metadata=00 7F | raw=08 26 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=30 | metadata=01 20 | raw=11 1E 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=70 | metadata=00 64 | raw=00 46 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=5 (RoundRobin candidate) | metadata=00 05 | raw=09 05 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 01 BF 00 7F 00 00 00 00 00 46 00 64 02 0F 00 20
++0x10: 09 05 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 7 - Layer A
+Record offset: 0x1760
+Layer offset: 0x17E0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=50 (MIDI note output) | metadata=00 7F | raw=08 32 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 7 - Layer B
+Record offset: 0x1760
+Layer offset: 0x1840
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=50 (MIDI note output) | metadata=00 7F | raw=08 32 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 8 - Layer A
+Record offset: 0x18E0
+Layer offset: 0x1960
+Sample reference: 03 73
+Sample name: Maple22 a
+Sample name source: Full sample catalogue
+Velocity range: 0–70
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=51 (MIDI note output) | metadata=00 7F | raw=08 33 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=32 | metadata=01 20 | raw=11 20 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=0 | metadata=00 7F | raw=16 00 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=100 | metadata=00 64 | raw=00 64 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 03 73 00 46 00 00 00 00 00 64 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 8 - Layer B
+Record offset: 0x18E0
+Layer offset: 0x19C0
+Sample reference: 03 74
+Sample name: Maple22 b
+Sample name source: Full sample catalogue
+Velocity range: 71–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=51 (MIDI note output) | metadata=00 7F | raw=08 33 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=32 | metadata=01 20 | raw=11 20 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=0 | metadata=00 7F | raw=16 00 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=100 | metadata=00 64 | raw=00 64 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 03 74 47 7F 00 00 00 00 00 64 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 9 - Layer A
+Record offset: 0x1A60
+Layer offset: 0x1AE0
+Sample reference: 01 B3
+Sample name: FunkHH HardClsd 4
+Sample name source: Full sample catalogue
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=43 (MIDI note output) | metadata=00 7F | raw=08 2B 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=70 | metadata=00 64 | raw=00 46 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: 01 B3 00 7F 00 00 00 00 00 46 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 9 - Layer B
+Record offset: 0x1A60
+Layer offset: 0x1B40
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=43 (MIDI note output) | metadata=00 7F | raw=08 2B 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=16 | metadata=01 20 | raw=11 10 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 10 - Layer A
+Record offset: 0x1BE0
+Layer offset: 0x1C60
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=124 (MIDI note output) | metadata=00 7F | raw=08 7C 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 10 - Layer B
+Record offset: 0x1BE0
+Layer offset: 0x1CC0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=124 (MIDI note output) | metadata=00 7F | raw=08 7C 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 11 - Layer A
+Record offset: 0x1D60
+Layer offset: 0x1DE0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=125 (MIDI note output) | metadata=00 7F | raw=08 7D 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 11 - Layer B
+Record offset: 0x1D60
+Layer offset: 0x1E40
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=125 (MIDI note output) | metadata=00 7F | raw=08 7D 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 12 - Layer A
+Record offset: 0x1EE0
+Layer offset: 0x1F60
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=126 (MIDI note output) | metadata=00 7F | raw=08 7E 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 12 - Layer B
+Record offset: 0x1EE0
+Layer offset: 0x1FC0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=126 (MIDI note output) | metadata=00 7F | raw=08 7E 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 13 - Layer A
+Record offset: 0x2060
+Layer offset: 0x20E0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=127 (MIDI note output) | metadata=00 7F | raw=08 7F 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 13 - Layer B
+Record offset: 0x2060
+Layer offset: 0x2140
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=127 (MIDI note output) | metadata=00 7F | raw=08 7F 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 14 - Layer A
+Record offset: 0x21E0
+Layer offset: 0x2260
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=53 (MIDI note output) | metadata=00 7F | raw=08 35 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 14 - Layer B
+Record offset: 0x21E0
+Layer offset: 0x22C0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=53 (MIDI note output) | metadata=00 7F | raw=08 35 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 15 - Layer A
+Record offset: 0x2360
+Layer offset: 0x23E0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=57 (MIDI note output) | metadata=00 7F | raw=08 39 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 15 - Layer B
+Record offset: 0x2360
+Layer offset: 0x2440
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=57 (MIDI note output) | metadata=00 7F | raw=08 39 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 16 - Layer A
+Record offset: 0x24E0
+Layer offset: 0x2560
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=53 (MIDI note output) | metadata=00 7F | raw=08 35 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KITI RECORD 16 - Layer B
+Record offset: 0x24E0
+Layer offset: 0x25C0
+Sample reference: Unassigned
+Sample name: Unassigned
+Sample name source: —
+Velocity range: 0–127
+Auxiliary bytes +04..+07: 00000000
+Auxiliary byte +05: 00
+
+KITI POSITION PARAMETERS:
+  ID 00 | Kit Level | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Matches documented Kit Level range and default (0–100; default 90)
+  ID 02 | Pan (candidate) | value=15 | metadata=00 1F | raw=02 0F 00 1F | confidence=Pan candidate; value 15 matches center of the documented L15–Center–R15 scale
+  ID 08 | MIDI Note Output | value=53 (MIDI note output) | metadata=00 7F | raw=08 35 00 7F | confidence=Matches documented per-control MIDI Note Output field (000–127)
+  ID 09 | Curve (candidate) | value=0 (Normal candidate) | metadata=00 04 | raw=09 00 00 04 | confidence=The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified
+  ID 0C | Unidentified KITI parameter | value=0 | metadata=00 10 | raw=0C 00 00 10 | confidence=Unknown
+  ID 0E | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=0E 28 00 10 | confidence=Unknown
+  ID 0F | Unidentified KITI parameter | value=0 | metadata=00 05 | raw=0F 00 00 05 | confidence=Unknown
+  ID 10 | Fixed Level (candidate) | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Observed 0/90 values fit documented Off/001–127 Fixed Level settings
+  ID 11 | Sensitivity | value=8 | metadata=01 20 | raw=11 08 01 20 | confidence=Observed values fit documented Sensitivity range (01–32)
+  ID 12 | Threshold | value=4 | metadata=00 20 | raw=12 04 00 20 | confidence=Observed values fit documented Threshold range (00–32; default 04)
+  ID 13 | Unidentified KITI parameter | value=0 | metadata=00 07 | raw=13 00 00 07 | confidence=Unknown
+  ID 14 | Unidentified KITI parameter | value=0 | metadata=00 0D | raw=14 00 00 0D | confidence=Unknown
+  ID 15 | Unidentified KITI parameter | value=0 | metadata=00 01 | raw=15 00 00 01 | confidence=Unknown
+  ID 16 | Kit FX Level (candidate) | value=40 | metadata=00 7F | raw=16 28 00 7F | confidence=Range matches documented Kit FX Level (000–127); field mapping remains a candidate
+  ID 17 | Unidentified KITI parameter | value=40 | metadata=00 10 | raw=17 28 00 10 | confidence=Unknown
+
+LAYER PARAMETERS:
+  ID 00 | Layer volume | value=90 | metadata=00 64 | raw=00 5A 00 64 | confidence=Strong match to documented Sound > Mix > Volume (000–100)
+  ID 02 | Layer pan | value=15 | metadata=00 20 | raw=02 0F 00 20 | confidence=Strong match to documented Sound > Mix > Pan (L15–Center–R15)
+  ID 09 | Playback Mode (candidate) | value=0 (Playback Mode code; mapping unknown) | metadata=00 05 | raw=09 00 00 05 | confidence=Observed codes are 0, 1, 2 and 5; the manual lists four Playback Mode choices. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate; the remaining code mapping is unknown
+  ID 10 | Unidentified layer parameter | value=0 | metadata=00 7F | raw=10 00 00 7F | confidence=Unknown
+  ID 18 | Unidentified layer parameter | value=0 | metadata=00 FF | raw=18 00 00 FF | confidence=Unknown
+  ID 19 | Poly/Mono (candidate) | value=1 | metadata=00 01 | raw=19 01 00 01 | confidence=Observed values 0 and 1 match the two Poly/Mono choices; which code means Poly or Mono is not established
+  ID 1A | Fade setting A (candidate) | value=0 | metadata=00 64 | raw=1A 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1B | Fade setting B (candidate) | value=0 | metadata=00 64 | raw=1B 00 00 64 | confidence=Metadata range 0–100 matches Fade In/Out; which ID is which is not established
+  ID 1C | Sample priority (candidate) | value=0 | metadata=00 02 | raw=1C 00 00 02 | confidence=Metadata range 0–2 matches Low/Medium/High priority; numeric code mapping is not established
++0x00: FF FF 00 7F 00 00 00 00 00 5A 00 64 02 0F 00 20
++0x10: 09 00 00 05 10 00 00 7F 18 00 00 FF 19 01 00 01
++0x20: 1A 00 00 64 1B 00 00 64 1C 00 00 02 FF 00 00 00
++0x30: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x40: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
++0x50: FF 00 00 00 FF 00 00 00 FF 00 00 00 FF 00 00 00
+
+KIT ENTRY TRAILING BYTES (outside the KITI records):
+Kit: CUSTOM DRUMS.kit
+Record offset: 0x00000040
+Trailing byte count: 32
++0x00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
++0x10: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+
