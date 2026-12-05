@@ -1,9 +1,6 @@
 STRIKE MULTIPAD EDITOR - PARAMETER DECODER UPDATE
 =================================================
 
-This source update adds direct parsing of the KITI position parameter table
-and the two layer parameter tables.
-
 Binary structure:
 - KITI position parameter table: KITI + 0x28, 22 entries x 4 bytes.
 - Layer parameter table: Layer + 0x08, 22 entries x 4 bytes.
@@ -12,34 +9,66 @@ Binary structure:
 - Metadata bytes are preserved verbatim. The decoder does NOT assume that
   every metadata pair represents a minimum and maximum.
 
-Named interpretations are deliberately qualified:
-- KITI 00: Kit volume candidate.
-- KITI 02: Pan candidate.
-- KITI 08: MIDI note.
-- KITI 10: Fixed Level candidate.
-- KITI 11: Sensitivity candidate.
-- KITI 12: Threshold candidate.
-- KITI 16: Kit FX Level candidate.
-- Layer 00: Layer volume candidate.
-- Layer 02: Pan candidate.
-- Layer 09: Velocity curve candidate; codes 0..5 are displayed as
-  Normal, Exp1, Exp2, Log1, Log2, Loud.
+KITI POSITION PARAMETERS
+------------------------
+- ID 00: Kit Level. Strong match: all 1,584 records store 90 with metadata
+  00 64, matching the manual's 0-100 range and default 90.
+- ID 02: Pan candidate. All records store 15 with metadata 00 1F; exact
+  relationship to the Sound Mix Pan control is not proven.
+- ID 08: MIDI Note Output. Confirmed by the documented 000-127 range and
+  the values stored for each KITI position.
+- ID 09: Curve candidate. All 1,584 records store 0; this matches the
+  manual's Normal default, but other curve codes are not present here.
+- ID 10: Fixed Level candidate. Values are 0 in 1,575 records and 90 in
+  nine; these fit Off and a valid fixed velocity.
+- ID 11: Sensitivity candidate. Values fit the documented 01-32 range;
+  all records carry metadata 01 20.
+- ID 12: Threshold candidate. Values are 4 in 1,582 records and 0 in two;
+  this fits the documented 00-32 range and default 04.
+- ID 16: Kit FX Level candidate. Value range/metadata fit the documented
+  000-127 setting, but the field mapping remains a candidate.
 
-The names for controls other than MIDI note are working identifications
-from observed byte ranges/defaults and manual terminology, not proof that
-every firmware version stores the control identically. Confirm against a
-hardware read/write test before enabling editing or writing changed values.
+LAYER PARAMETERS
+----------------
+The layer parameter table is a separate ID namespace from the KITI position
+parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
 
-The Copy All Layer Data diagnostic now includes:
-- Parent KITI parameter entries
-- Layer parameter entries
-- Sample reference and velocity boundaries
-- Auxiliary bytes +04..+07
-- Complete raw layer block
+- ID 00: Layer Volume. Strong match to the manual's 000-100 range.
+- ID 02: Layer Pan. Strong match to the manual's L15-Center-R15 control;
+  stored value 15 appears to be the centered/default code, but the exact
+  encoding has not been fully established.
+- ID 09: Playback Mode candidate. Backup005 contains values 0, 1, 2 and 5
+  across 3,168 layer records (3,148 / 17 / 1 / 2 occurrences respectively).
+  The manual lists four Playback Mode choices: OneShot, Alter, Loop and
+  RoundRobin. The four observed codes and four documented choices are a
+  promising match, but the numeric code-to-mode mapping is NOT established.
+- ID 19: Poly/Mono candidate. Observed values are 0 and 1, matching the
+  manual's two choices; which code means Poly and which means Mono is
+  unknown.
+- IDs 1A and 1B: Fade In / Fade Out pair candidate. Both carry metadata
+  00 64, matching the manual's Off / 1-100% range. Their order is unknown.
+- ID 1C: Priority candidate. Metadata 00 02 matches the three documented
+  choices Low, Medium and High; numeric code mapping is unknown.
+- IDs 10 and 18 remain unidentified. Their values are constant in this
+  backup and are not assigned names.
 
-The misleading old display of layer byte +09 as a standalone field was
-removed. Layer +09 is the value byte of parameter ID 00. The actual layer
-parameter ID 09 begins at Layer +0x10.
+The manual describes the controls and their ranges, but does not publish
+binary parameter IDs or enum encodings. These ID associations are therefore
+based on the Backup005 byte patterns plus matching documented controls and
+ranges. Keep uncertain labels marked as candidates until verified by
+controlled device edits and fresh backups.
+
+Manual reference:
+https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+Relevant sections: Kit Settings; Pad > Feel and Output; Sound > Mode and Mix.
+
+Diagnostic output:
+- Copy All Layer Data includes parent KITI parameter entries, layer parameter
+  entries, sample reference, velocity boundaries, auxiliary bytes +04..+07,
+  and the complete raw layer block.
+- The old display of layer byte +09 as a standalone field was removed:
+  layer +09 is the value byte of parameter ID 00. The layer parameter ID 09
+  is located at Layer +0x10.
 
 Existing buttons and handlers are retained, including:
 - COPY ALL LAYER DATA
@@ -48,6 +77,6 @@ Existing buttons and handlers are retained, including:
 - EXPORT ANALYSIS PACKAGE
 
 Build note:
-This update has not been compiled in this environment because the .NET
-SDK executable is unavailable here. Build on Windows using the included
+This update has not been compiled in this environment because the .NET SDK
+executable is unavailable here. Build on Windows using the included
 Build-StrikeEditor.bat script and the project's .NET 10 Windows target.
