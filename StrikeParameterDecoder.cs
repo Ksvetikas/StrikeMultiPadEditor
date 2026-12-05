@@ -33,7 +33,7 @@ public sealed class StrikeParameter
                     : $"{Value} (curve code; mapping unverified)";
             if (!IsKiti && Id == 0x09)
                 return Value == 5
-                    ? "5 (RoundRobin candidate)"
+                    ? "5 (possible RoundRobin code; unconfirmed)"
                     : $"{Value} (Playback Mode code; mapping unknown)";
             return Value.ToString();
         }
@@ -112,9 +112,9 @@ public static class StrikeParameterDecoder
         return id switch
         {
             0x00 => "Layer volume",
-            0x02 => "Layer pan",
+            0x02 => "Layer pan (candidate)",
             0x09 => "Playback Mode (candidate)",
-            0x19 => "Poly/Mono (candidate)",
+            0x19 => "Binary option (unverified; Poly/Mono candidate)",
             0x1A => "Fade setting A (candidate)",
             0x1B => "Fade setting B (candidate)",
             0x1C => "Sample priority (candidate)",
@@ -130,7 +130,7 @@ public static class StrikeParameterDecoder
             return id switch
             {
                 0x00 => "Matches documented Kit Level range and default (0–100; default 90)",
-                0x02 => "Pan candidate; value 15 matches center of the documented L15–Center–R15 scale",
+                0x02 => "Pan candidate; all records store 15 with metadata 00 1F, but this backup has no variation to prove the control mapping",
                 0x08 => "Matches documented per-control MIDI Note Output field (000–127)",
                 0x09 => "The manual lists six Curve choices, but this backup stores only 0; 0=Normal is a default-based candidate and other codes are unverified",
                 0x10 => "Fixed Level candidate: 1,575 records store 0 and nine store 90; all nine nonzero records are KITC position 0 in the nine named non-empty KITC kits. This fits Off or a fixed velocity, but the binary ID is not confirmed",
@@ -144,7 +144,7 @@ public static class StrikeParameterDecoder
         return id switch
         {
             0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
-            0x02 => "Pan candidate; all 3,168 layer records store 15 with metadata 00 20. The value is near the middle of the field, but the exact encoding is not proven",
+            0x02 => "Layer pan candidate only; all 3,168 records store 15 with metadata 00 20, so this backup has no variation to prove the control mapping",
             0x09 => "Playback Mode candidate: codes 0, 1, 2 and 5 occur. Code 1 is repeated in the first position of SONGS templates; code 2 occurs on Lenny Kravitz position 0; code 5 occurs on both assigned full-range layers at CUSTOM DRUMS position 5. Code 5 could be RoundRobin, but no enum mapping is confirmed",
             0x19 => "Poly/Mono candidate only: values are 0 or 1, but all 47 zero values occur in one Empty KITH template and all 17 assigned layers have value 1. This distribution may reflect a template state rather than a user-facing Poly/Mono setting",
             0x1A => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
