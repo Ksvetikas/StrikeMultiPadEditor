@@ -27,7 +27,8 @@ public sealed class BackupSampleMetadata
     public ushort WavBitsPerSample { get; init; }
     public ushort WavFormatCode { get; init; }
     public string WavFormatText => WavHeaderFound
-        ? $"format {WavFormatCode}, {WavChannels} channel(s), {WavSampleRate} Hz, {WavBitsPerSample}-bit"
+        ? $"{(WavFormatCode == 1 ? "PCM" : $"format {WavFormatCode}")}, " +
+          $"{WavChannels} channel(s), {WavSampleRate} Hz, {WavBitsPerSample}-bit"
         : "WAV format not decoded";
     public double DurationSeconds => WavByteRate == 0
         ? 0
