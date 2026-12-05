@@ -174,8 +174,8 @@ HAD | HAD format (+14) | WAV format | HAD +18 | WAV data offset | HAD +20 | WAV 
 48.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x0337A520 | 0x0337A520 | 0x0337A56E | 0x0337A56E | 306.000s | HAD audio-data pointers match WAV
 50.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001DAB1C | 0x001DAB1C | 0x001DAB48 | 0x001DAB48 | 11.022s | HAD audio-data pointers match WAV
 53.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x0010269C | 0x0010269C | 0x001026C8 | 0x001026C8 | 6.000s | HAD audio-data pointers match WAV
-54.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001026A0 | 0x001026A0 | 0x001026CC | 0x001026CC | 6,000s | HAD audio-data pointers match WAV
-55.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001026A0 | 0x001026A0 | 0x001026CC | 0x001026CC | 6,000s | HAD audio-data pointers match WAV
+54.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001026A0 | 0x001026A0 | 0x001026CC | 0x001026CC | 6.000s | HAD audio-data pointers match WAV
+55.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000002C | 0x0000002C | 0x001026A0 | 0x001026A0 | 0x001026CC | 0x001026CC | 6.000s | HAD audio-data pointers match WAV
 70.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x002AD49C | 0x002AD49C | 0x002AD4EA | 0x002AD4EA | 15.912s | HAD audio-data pointers match WAV
 73.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x000AFBA0 | 0x000AFBA0 | 0x000AFBEE | 0x000AFBEE | 4.080s | HAD audio-data pointers match WAV
 74.had | 2 channel(s), 44100 Hz, 16-bit | PCM, 2 channel(s), 44100 Hz, 16-bit | 0x0000004E | 0x0000004E | 0x00130E00 | 0x00130E00 | 0x00130E4E | 0x00130E4E | 7.079s | HAD audio-data pointers match WAV
