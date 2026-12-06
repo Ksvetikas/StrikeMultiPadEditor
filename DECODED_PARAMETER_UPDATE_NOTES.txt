@@ -194,3 +194,41 @@ Alesis references:
   https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
 - Alesis FAQ, hardware count and inputs:
   https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+
+
+## Kit-effect record structure (2026-12-06)
+
+A byte-level comparison of all 12 KITC records and 58 KITH templates found
+three repeated 0x38-byte records in the shared kit-header area:
+
+- Slot 1 starts at 0x12C.
+- Slot 2 starts at 0x164.
+- Slot 3 starts at 0x19C.
+- Each record has a 16-bit field at record +0x06. Observed values are
+  0x0000/0x0001 for slot 1, 0x002D/0x002E for slot 2, and 0x0027 for slot 3.
+- A populated record ends with bytes A5 A8 at record +0x36. The marker is
+  absent from unpopulated records.
+- The three-record count and kit-header location strongly match the three
+  Kit FX slots documented by Alesis. The 16-bit values are candidate
+  effect-type codes only; their effect names and parameter layouts are
+  not decoded.
+- All 58 KITH templates have no active marker in these three records.
+
+Observed KITC states:
+- 031 CUSTOM DRUMS: slot 1 code 0x0001 active; slot 2 code 0x002E active;
+  slot 3 code 0x0027 inactive.
+- 032 Lenny Kravitz: slot 1 code 0x0000 active; slots 2 and 3 inactive.
+- 033-040 SONGS 1.0-8.0: slot 1 code 0x0000 active; slot 2 code 0x002E
+  active; slot 3 inactive.
+- 041 Empty: all three slots active (0x0000, 0x002D, 0x0027).
+- 042 Empty: all three slots inactive.
+
+The KITC-only region from payload +0x260 to +0xE5F is 0xC00 bytes
+(16 × 0xC0). It contains repeated binary structures, "Empty" text, and
+sample-reference-like 16-bit values. Its purpose remains unclassified; it
+is not labelled as effect data.
+
+No separate Master FX, Master Compressor, or Master EQ records have yet
+been located in Backup005. These may be stored in a global/system structure
+or an as-yet-unidentified region. The three Kit FX record candidates do not
+establish the Master FX layout or effect parameter names.
