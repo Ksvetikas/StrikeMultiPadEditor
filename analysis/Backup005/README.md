@@ -166,3 +166,18 @@ metadata bytes match the option counts documented in the Alesis Pad menu:
 
 These are candidate associations only. The values do not vary in Backup005,
 and the manual does not publish binary parameter IDs.
+
+
+### Descriptor-family cross-check (2026-12-06)
+
+A follow-up comparison shows the descriptor families are not determined
+solely by MIDI Note Output. Note 43 appears in both families (KITH positions
+9 and 16; KITC positions 1 and 8). Notes 37 and 38 also occur in both
+families across KITH and KITC. Therefore, the descriptor split is tied to
+KITI slot structure rather than being a direct MIDI-note classification.
+Its hardware/control meaning remains unknown; no physical pad, trigger, or
+footswitch mapping is claimed.
+
+The nonzero KITI header flags remain limited to eight SONGS position-0
+records (03 03), CUSTOM DRUMS position 4 (00 03), and Lenny Kravitz
+position 0 (01 00). Their bit meanings remain unknown.
