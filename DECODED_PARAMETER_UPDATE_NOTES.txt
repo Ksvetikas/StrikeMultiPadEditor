@@ -46,9 +46,9 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
   Code 5 appears on both assigned waves of CUSTOM DRUMS position 5, but
   this does not prove that it means RoundRobin. The other code mappings
   are also unknown.
-- ID 10: Velocity Low candidate. All 3,168 layers store value 0 with
-  metadata 00 7F. Zero fits the documented lower velocity limit range
-  (000-126), but no non-default value is present to confirm the mapping.
+- ID 10: Weak Velocity Low candidate only. All 3,168 layers store value 0
+  with metadata 00 7F. The manual's range ends at 126, not 127, so the
+  metadata is off by one; no non-default value is present to confirm it.
 - ID 18: Unidentified. All layers store value 0 with metadata 00 FF.
   This does not cleanly match the documented Velocity High range/default.
 - ID 19: Poly/Mono is only a weak candidate. Values are 0 and 1, but all
