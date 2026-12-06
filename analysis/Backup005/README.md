@@ -197,3 +197,49 @@ hardware inputs.
 References:
 - https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
 - https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+
+
+## Kit-effect record structure (2026-12-06)
+
+A direct byte comparison of all 12 KITC payloads and the 58 KITH templates
+found three repeated 0x38-byte records in the shared kit-header area:
+
+| Slot | Record start | 16-bit field at record +0x06 | Active marker |
+|---|---:|---:|---:|
+| 1 | 0x12C | 0x0000 or 0x0001 | record +0x36 = A5 A8 |
+| 2 | 0x164 | 0x002D or 0x002E | record +0x36 = A5 A8 |
+| 3 | 0x19C | 0x0027 | record +0x36 = A5 A8 |
+
+The three-record count and location in the kit header are a strong structural
+match for the three Kit FX slots documented by Alesis. The 16-bit fields are
+recorded as candidate effect-type codes, not decoded effect names. In this
+backup, the marker appears at the end of populated records and is absent for
+unpopulated records. All 58 KITH templates have no active markers in these
+three records.
+
+Observed KITC records:
+
+| Kit file | Kit name | Slot 1 | Slot 2 | Slot 3 |
+|---|---|---|---|---|
+| 031.kit | CUSTOM DRUMS | 0x0001 active | 0x002E active | 0x0027 inactive |
+| 032.kit | Lenny Kravitz - | 0x0000 active | 0x002D inactive | 0x0027 inactive |
+| 033.kit | SONGS 1.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 034.kit | SONGS 2.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 035.kit | SONGS 3.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 036.kit | SONGS 4.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 037.kit | SONGS 5.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 038.kit | SONGS 6.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 039.kit | SONGS 7.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 040.kit | SONGS 8.0 | 0x0000 active | 0x002E active | 0x0027 inactive |
+| 041.kit | Empty | 0x0000 active | 0x002D active | 0x0027 active |
+| 042.kit | Empty | 0x0000 inactive | 0x002D inactive | 0x0027 inactive |
+
+The KITC-only prefix between the 0x260-byte common header and KITI begins
+at payload +0x260 and is 0xC00 bytes long (16 × 0xC0). It contains repeated
+binary structures and text such as "Empty", as well as sample-reference-like
+16-bit values. Its purpose is not decoded; it is not labelled as effects.
+
+No separate Master FX, Master Compressor, or Master EQ records have yet been
+located in Backup005. They may be stored in another global/system structure
+or in a region not yet identified. The three Kit FX record candidates above
+do not establish the Master FX layout or any effect parameter names.
