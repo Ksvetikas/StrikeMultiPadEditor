@@ -43,35 +43,31 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
   no variation in this backup to prove the control mapping.
 - ID 09: Playback Mode candidate. Backup005 contains values 0, 1, 2 and 5
   across 3,168 layer records (3,148 / 17 / 1 / 2 occurrences respectively).
-  The manual lists four Playback Mode choices: OneShot, Alter, Loop and
-  RoundRobin. The four observed codes and four documented choices are a
-  promising match. Code 5 appears on both assigned waves of the one dual-assigned example, making RoundRobin a candidate for code 5. The numeric mapping of the remaining codes is NOT established.
+  Code 5 appears on both assigned waves of CUSTOM DRUMS position 5, but
+  this does not prove that it means RoundRobin. The other code mappings
+  are also unknown.
+- ID 10: Velocity Low candidate. All 3,168 layers store value 0 with
+  metadata 00 7F. Zero fits the documented lower velocity limit range
+  (000-126), but no non-default value is present to confirm the mapping.
+- ID 18: Unidentified. All layers store value 0 with metadata 00 FF.
+  This does not cleanly match the documented Velocity High range/default.
 - ID 19: Poly/Mono is only a weak candidate. Values are 0 and 1, but all
   47 zero values occur in one Empty KITH template; all 17 assigned layers
-  store 1. This could be a template/configuration difference rather than
-  a user-facing Poly/Mono setting.
+  store 1. This could be a template/configuration difference.
 - IDs 1A and 1B: Fade In / Fade Out pair is a weak candidate based only
-  on metadata 00 64 matching a 0–100 range. All 3,168 values for both IDs
-  are zero, so neither the control mapping nor their order is established.
-- ID 1C: Priority is a weak candidate based only on metadata 00 02
-  matching a three-choice range. All 3,168 values are zero, so the role
-  and numeric code mapping are not established.
-- ID 18 remains unidentified. It stores value 0 with metadata 00 FF in
-  every layer. This does not cleanly match the documented Velocity High
-  range/default, so it is not labelled as Velocity High.
-- Layer ID 10 is a separate ID from KITI ID 10 (Fixed Level candidate).
+  on metadata 00 64 matching a 0-100 range. All values are zero, so neither
+  the control mapping nor their order is established.
+- ID 1C: Priority candidate. All 3,168 layers store value 0 with metadata
+  00 02. The metadata matches the documented Low/Medium/High choices;
+  0 may mean Low, but no non-default value is present to confirm it.
+
+Layer ID 10 is separate from KITI ID 10 (Fixed Level candidate).
 
 KITI header flags at +0x18/+0x19 also vary in only four observed patterns:
 00 00, 00 03, 01 00 and 03 03. The nonzero patterns occur on ten KITC
 records: CUSTOM DRUMS position 4 (00 03), Lenny Kravitz position 0
 (01 00), and position 0 of SONGS 1.0–8.0 (03 03). These bytes appear to
 be bitfields, but their meaning is unknown.
-
-KITI descriptor bytes at +0x10..+0x17 show a position-dependent pattern:
-KITH positions 0–10 use A=10 03 01 00 / B=08 01 01 00; positions
-11–23 use A=B=08 01 00 00. KITC positions 1–2 follow the first pattern,
-positions 3–15 the second, while position 0 varies by kit. This is a
-repeatable structural distinction, but its semantic meaning is unknown.
 
 ## KITI descriptor and header flag patterns
 
