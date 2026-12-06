@@ -63,6 +63,35 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
 
 Layer ID 10 is separate from KITI ID 10 (Fixed Level candidate).
 
+## Additional KITI Pad-menu candidates
+
+A complete check of the remaining KITI parameter entries found that their
+values are constant in all 1,584 records. Their metadata bytes nevertheless
+line up with some option counts documented in the Alesis Pad menu:
+
+- ID 0C stores 0 with metadata 00 10 (0-16). This could be Sync Group
+  (Off plus groups 1-16) or one of the 17-choice LED color controls.
+  Backup005 cannot distinguish these possibilities.
+- ID 0F stores 0 with metadata 00 05 (0-5). The six documented Stop Mode
+  choices make this a promising candidate.
+- ID 13 stores 0 with metadata 00 07. The seven documented Play Mode
+  choices make this a promising candidate.
+- ID 14 stores 0 with metadata 00 0D. This could be related to Control
+  Mode, but the documented list has 12 choices, not an exact 14-value
+  match; keep it weak and unassigned.
+- ID 15 stores 0 with metadata 00 01. This is a strong candidate for
+  Sound On/Off because the manual documents two states.
+- IDs 0E and 17 both store 40 with metadata 00 10. Their identical
+  tuples suggest a paired setting. The manual documents Play Beat and
+  Stop Beat as a pair, but the stored value and metadata do not establish
+  that interpretation.
+- All these IDs are still candidates. Since no value changes occur in
+  Backup005, the option-count matches are clues, not proof.
+
+The relevant manual sections are Pad > Control, Pad > Light, and Pad >
+Group. The manual lists Stop Mode (six choices), Play Mode (seven),
+Sound (On/Off), Sync Group (Off and 1-16), and Play/Stop Beat divisions.
+
 KITI header flags at +0x18/+0x19 also vary in only four observed patterns:
 00 00, 00 03, 01 00 and 03 03. The nonzero patterns occur on ten KITC
 records: CUSTOM DRUMS position 4 (00 03), Lenny Kravitz position 0
