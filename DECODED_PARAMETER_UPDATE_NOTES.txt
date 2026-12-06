@@ -150,3 +150,29 @@ Build note:
 This update has not been compiled in this environment because the .NET SDK
 executable is unavailable here. Build on Windows using the included
 Build-StrikeEditor.bat script and the project's .NET 10 Windows target.
+
+
+## Descriptor-family cross-check (2026-12-06)
+
+A position-by-position comparison confirms that the two common descriptor
+families are not determined solely by the MIDI Note Output value:
+
+- MIDI note 43 occurs with the first descriptor family at KITH position 9
+  and KITC position 1, and with the second family at KITH position 16 and
+  KITC position 8.
+- MIDI note 37 occurs with the first family at KITH position 1, but with
+  the second family at KITC positions 3 and 4.
+- MIDI note 38 occurs with the first family at KITH position 2, but with
+  the second family at KITC position 5.
+
+This means the descriptor split is a property of the stored KITI slot
+structure, not a simple classification by MIDI note number. The descriptor
+bytes may encode a slot/control class or another internal role, but the
+meaning is still unknown. No physical pad, trigger input, or footswitch
+mapping is assigned from these bytes.
+
+The header-flag exceptions also remain sparse and kit-specific: 8 SONGS
+position-0 records use 03 03, CUSTOM DRUMS position 4 uses 00 03, and
+Lenny Kravitz position 0 uses 01 00. The same values are not seen in KITH.
+This is evidence of per-record flags/configuration, not enough to name
+their individual bits.
