@@ -56,8 +56,10 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
 - ID 1C: Priority is a weak candidate based only on metadata 00 02
   matching a three-choice range. All 3,168 values are zero, so the role
   and numeric code mapping are not established.
-- IDs 10 and 18 remain unidentified. Their values are constant in this
-  backup and are not assigned names.
+- ID 18 remains unidentified. It stores value 0 with metadata 00 FF in
+  every layer. This does not cleanly match the documented Velocity High
+  range/default, so it is not labelled as Velocity High.
+- Layer ID 10 is a separate ID from KITI ID 10 (Fixed Level candidate).
 
 KITI header flags at +0x18/+0x19 also vary in only four observed patterns:
 00 00, 00 03, 01 00 and 03 03. The nonzero patterns occur on ten KITC
@@ -70,6 +72,30 @@ KITH positions 0–10 use A=10 03 01 00 / B=08 01 01 00; positions
 11–23 use A=B=08 01 00 00. KITC positions 1–2 follow the first pattern,
 positions 3–15 the second, while position 0 varies by kit. This is a
 repeatable structural distinction, but its semantic meaning is unknown.
+
+## KITI descriptor and header flag patterns
+
+A complete pass over all 1,584 KITI records found a strong position-based
+split in descriptor bytes +0x10..+0x17:
+
+- KITH positions 0-10: A = 10 03 01 00; B = 08 01 01 00.
+- KITH positions 11-23: A = 08 01 00 00; B = 08 01 00 00.
+- KITC positions 1-2 use the first pattern; positions 3-15 use the second.
+- KITC position 0 has kit-dependent variants: CUSTOM DRUMS uses
+  0F 03 01 00 / 0F 01 01 00; Lenny Kravitz uses
+  10 04 01 00 / 06 02 01 00; SONGS 1.0-8.0 use
+  10 02 01 00 / 00 01 01 00; Empty kits use the KITH position-0 pattern.
+
+The split aligns with a stable MIDI-note layout: KITH positions 0-10
+use notes 36,37,38,40,41,42,44,45,46,43,42; positions 11-23 use
+39,48,49,50,51,43,124,125,126,127,53,57,53. This is evidence for two
+structural position families, but their hardware/control meanings are not
+known. Do not equate either family with a particular physical pad or input.
+
+KITI header flags +0x18/+0x19 are 00 00 in all KITH records. In KITC,
+nonzero patterns occur only at CUSTOM DRUMS position 4 (00 03), Lenny
+Kravitz position 0 (01 00), and SONGS 1.0-8.0 position 0 (03 03).
+Their bit meanings are unknown.
 
 The manual describes the controls and their ranges, but does not publish
 binary parameter IDs or enum encodings. These ID associations are therefore
