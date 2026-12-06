@@ -145,3 +145,24 @@ meanings remain unknown.
 
 The application decoder and detailed parameter notes have been updated
 to reflect these candidates without treating them as confirmed IDs.
+
+
+## Pad-menu parameter candidates from metadata (2026-12-06)
+
+The remaining KITI IDs are constant in all 1,584 records, so their meanings
+cannot be established from value variation in Backup005. However, several
+metadata bytes match the option counts documented in the Alesis Pad menu:
+
+- KITI ID 0F has metadata 00 05, consistent with the six Stop Mode choices.
+- KITI ID 13 has metadata 00 07, consistent with the seven Play Mode choices.
+- KITI ID 15 has metadata 00 01, consistent with the two Sound On/Off states.
+- KITI ID 0C has metadata 00 10, which could fit Sync Group (Off plus 1-16)
+  or one of the 17-choice LED color controls; ambiguous.
+- KITI ID 14 has metadata 00 0D. Control Mode is a possible association,
+  but the manual's documented list has 12 choices, not an exact match.
+- KITI IDs 0E and 17 both store value 40 and metadata 00 10. They may form
+  a paired setting; Play Beat and Stop Beat are a possible pair from the
+  manual, but the mapping is unconfirmed.
+
+These are candidate associations only. The values do not vary in Backup005,
+and the manual does not publish binary parameter IDs.
