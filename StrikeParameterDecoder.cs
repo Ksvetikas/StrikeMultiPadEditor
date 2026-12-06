@@ -117,7 +117,7 @@ public static class StrikeParameterDecoder
             0x19 => "Binary option (unverified; Poly/Mono candidate)",
             0x1A => "Fade setting A (candidate)",
             0x1B => "Fade setting B (candidate)",
-            0x1C => "Sample priority (candidate)",
+            0x1C => "Priority (candidate)",
             // The remaining layer IDs are retained without assigning names.
             _ => "Unidentified layer parameter"
         };
@@ -149,7 +149,7 @@ public static class StrikeParameterDecoder
             0x19 => "Poly/Mono candidate only: values are 0 or 1, but all 47 zero values occur in one Empty KITH template and all 17 assigned layers have value 1. This distribution may reflect a template state rather than a user-facing Poly/Mono setting",
             0x1A => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
             0x1B => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
-            0x1C => "Priority candidate; metadata 00 02 matches a three-choice range, but all values are zero and the role/code mapping is unproven",
+            0x1C => "Priority candidate: all 3,168 layers store 0 with metadata 00 02. The metadata matches the three documented Low/Medium/High choices; 0 may be Low, but no non-default value is present to confirm the mapping",
             _ => "Unknown"
         };
     }
