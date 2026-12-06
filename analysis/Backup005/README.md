@@ -109,3 +109,39 @@ Manual source:
 https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
 
 Additional observation: layer ID 09 code 5 occurs on both assigned waves of the single dual-assigned example in Backup005, making RoundRobin a candidate; this is not yet a confirmed enum mapping.
+
+
+## Additional parameter and descriptor findings (2026-12-06)
+
+A further pass over all 1,584 KITI records and 3,168 layer parameter
+entries produced these refinements:
+
+- Layer ID 10 is a Velocity Low candidate: every layer stores value 0
+  with metadata 00 7F. This fits the documented lower velocity limit
+  range, but no non-default value is present to confirm it.
+- Layer ID 1C is a Priority candidate: every layer stores value 0 with
+  metadata 00 02, matching the documented three-choice range. The
+  possible meaning of code 0 as Low is not confirmed.
+- Layer ID 18 remains unidentified. Its value is 0 with metadata 00 FF;
+  it does not cleanly match the documented Velocity High default/range.
+- Layer IDs 1A/1B remain weak Fade In/Fade Out candidates; all values are
+  zero, so their order and meaning cannot be determined here.
+- Layer ID 09 code 5 occurs on both assigned, full-velocity-range layers
+  at CUSTOM DRUMS position 5. This is consistent with the manual's
+  RoundRobin behavior, which links the two waves, but is not proof of
+  the numeric enum mapping.
+
+Descriptor bytes +0x10..+0x17 form two stable KITI position families:
+KITH positions 0-10 use A=10 03 01 00 / B=08 01 01 00; positions
+11-23 use A=B=08 01 00 00. KITC positions 1-2 and 3-15 follow the
+same respective families, while position 0 varies by kit. The split
+correlates with two stable MIDI-note groups, but the hardware/control
+meaning of the groups is unknown.
+
+KITI header flags +0x18/+0x19 are zero in all KITH records. Nonzero
+values occur only in ten KITC records: CUSTOM DRUMS position 4,
+Lenny Kravitz position 0, and SONGS 1.0-8.0 position 0. Their bit
+meanings remain unknown.
+
+The application decoder and detailed parameter notes have been updated
+to reflect these candidates without treating them as confirmed IDs.
