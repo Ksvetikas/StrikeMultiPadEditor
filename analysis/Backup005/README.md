@@ -181,3 +181,19 @@ footswitch mapping is claimed.
 The nonzero KITI header flags remain limited to eight SONGS position-0
 records (03 03), CUSTOM DRUMS position 4 (00 03), and Lenny Kravitz
 position 0 (01 00). Their bit meanings remain unknown.
+
+
+### KITI record-count versus visible controls
+
+Alesis documentation describes 9 built-in pads, 6 external trigger
+selections (T1-T5 and HH), and 4 footswitch selections (FS1-FS4), or
+19 visible controls. Backup005 contains 24 KITI records per KITH template
+and 16 per KITC kit. This mismatch means KITI position must not be
+assumed to map one-to-one to a visible control across both record types.
+The extra five KITH records and missing three KITC records remain
+unexplained; they are not labelled as reserved or assigned to specific
+hardware inputs.
+
+References:
+- https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+- https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
