@@ -176,3 +176,21 @@ position-0 records use 03 03, CUSTOM DRUMS position 4 uses 00 03, and
 Lenny Kravitz position 0 uses 01 00. The same values are not seen in KITH.
 This is evidence of per-record flags/configuration, not enough to name
 their individual bits.
+
+
+## KITI record-count versus visible-control count
+
+The official Alesis documentation describes 9 built-in pads, 6 external
+trigger selections (T1-T5 and HH), and 4 footswitch selections (FS1-FS4):
+19 user-selectable controls in total. Backup005 has 24 KITI records in
+each KITH template and 16 in each KITC kit. Therefore KITI record index
+cannot safely be treated as a direct one-to-one index over all visible
+controls across both record types. The five-record excess in KITH and
+three-record shortfall in KITC are unresolved; do not label them as
+reserved, hidden, or specific hardware inputs without further evidence.
+
+Alesis references:
+- User Guide, Kit menu selection graphic (P1-P9, T1-T5/HH, FS1-FS4):
+  https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+- Alesis FAQ, hardware count and inputs:
+  https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
