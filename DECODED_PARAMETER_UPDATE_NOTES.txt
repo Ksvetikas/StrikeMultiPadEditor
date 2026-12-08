@@ -262,3 +262,27 @@ https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-
 The FAQ defines RoundRobin as alternating successive hits between Wave A
 and Wave B and confirms the automatic paired-layer setting. This is the
 reason code 5 is stronger than a simple guess based on menu order.
+
+
+
+PLAYBACK MODE CODES 1 AND 2 — TENTATIVE MENU-ORDER MAPPING
+----------------------------------------------------------
+The documented menu order is OneShot, Alter, Loop, RoundRobin. The
+observed stored codes 0, 1, 2 and 5 fit a plausible mapping:
+
+- 0 = OneShot candidate (common/default value)
+- 1 = Alter candidate (menu-order inference)
+- 2 = Loop candidate (menu-order inference)
+- 5 = RoundRobin candidate (paired-layer behavior)
+
+Codes 1 and 2 are not independently confirmed. Code 1 occurs in the
+first position of SONGS templates; the sole code-2 occurrence is
+Lenny Kravitz position 0. The repository does not currently contain a
+full sample-level layer dump for those templates, so the assigned
+samples and playback behavior cannot be checked.
+
+The manual states that Loop automatically sets Poly/Mono to Mono. If
+the Poly/Mono parameter can be independently decoded and the code-2
+record is shown to be Mono, that would provide a useful cross-check.
+Until then, retain "candidate" labels for codes 1 and 2.
+
