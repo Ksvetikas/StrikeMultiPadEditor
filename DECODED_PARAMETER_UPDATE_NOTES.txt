@@ -43,9 +43,10 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
   no variation in this backup to prove the control mapping.
 - ID 09: Playback Mode candidate. Backup005 contains values 0, 1, 2 and 5
   across 3,168 layer records (3,148 / 17 / 1 / 2 occurrences respectively).
-  Code 5 appears on both assigned waves of CUSTOM DRUMS position 5, but
-  this does not prove that it means RoundRobin. The other code mappings
-  are also unknown.
+  Code 5 appears on both assigned layers of CUSTOM DRUMS KITI record 6 and
+  is a strong RoundRobin candidate because Alesis documents automatic
+  paired-layer RoundRobin behavior. Code 0 is a OneShot candidate; 1=Alter
+  and 2=Loop remain tentative menu-order inferences, not confirmed mappings.
 - ID 10: Weak Velocity Low candidate only. All 3,168 layers store value 0
   with metadata 00 7F. The manual's range ends at 126, not 127, so the
   metadata is off by one; no non-default value is present to confirm it.
@@ -286,3 +287,20 @@ the Poly/Mono parameter can be independently decoded and the code-2
 record is shown to be Mono, that would provide a useful cross-check.
 Until then, retain "candidate" labels for codes 1 and 2.
 
+
+
+## Layer ID 19 — Poly/Mono cross-check status
+
+Layer ID 19 remains an unverified Poly/Mono candidate. Across the 3,168
+layer records, the 47 zero values are confined to one Empty KITH template;
+all 17 assigned layers store value 1. The CUSTOM DRUMS layer dump also shows
+value 1 on its assigned layers, including the paired layers carrying
+Playback Mode code 5. This does not reveal whether 1 means Poly or Mono:
+Alesis' RoundRobin paired-layer rule does not specify the Poly/Mono enum
+value.
+
+The sole Playback Mode code-2 record is in Lenny Kravitz position 0, but
+the repository does not contain its full layer dump. Therefore ID 19 cannot
+currently be used to verify the tentative code-2=Loop mapping. A controlled
+device edit or the missing Lenny Kravitz layer data is needed. Keep both
+ID 19's label and its 0/1 meaning marked as candidates/unresolved.
