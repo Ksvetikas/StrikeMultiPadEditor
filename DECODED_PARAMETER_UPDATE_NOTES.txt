@@ -45,8 +45,11 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
   across 3,168 layer records (3,148 / 17 / 1 / 2 occurrences respectively).
   Code 5 appears on both assigned layers of CUSTOM DRUMS KITI record 6 and
   is a strong RoundRobin candidate because Alesis documents automatic
-  paired-layer RoundRobin behavior. Code 0 is a OneShot candidate; 1=Alter
-  and 2=Loop remain tentative menu-order inferences, not confirmed mappings.
+  paired-layer RoundRobin behavior. Code 0 is a OneShot candidate. The new
+  Lenny Kravitz export identifies code 1 on sample BigBen and code 2 on
+  sample Verse. Verse also has auxiliary byte +05 = 1, a possible Loop-related
+  flag. This single correlation supports but does not prove 2=Loop; 1=Alter
+  remains a menu-order inference.
 - ID 10: Weak Velocity Low candidate only. All 3,168 layers store value 0
   with metadata 00 7F. The manual's range ends at 126, not 127, so the
   metadata is off by one; no non-default value is present to confirm it.
