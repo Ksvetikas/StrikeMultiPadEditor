@@ -259,3 +259,8 @@ that mapping is not proven. Codes 1 and 2 remain unresolved between
 
 Reference:
 https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+
+
+### Tentative Playback Mode ordering for codes 1 and 2
+
+The menu order documented by Alesis is OneShot, Alter, Loop, RoundRobin. The observed codes 0, 1, 2, and 5 fit a plausible mapping of 0=OneShot, 1=Alter, 2=Loop, and 5=RoundRobin. The first and fourth assignments have supporting behavioral/default evidence, but codes 1 and 2 are not yet independently verified: code 1 occurs in the first position of SONGS templates, while the sole code-2 occurrence is Lenny Kravitz position 0. The current repository does not include the full sample-level layer dump for those templates. Treat 1=Alter and 2=Loop as menu-order candidates, not confirmed enum values. The manual also says Loop automatically forces Mono; a confirmed Poly/Mono decode in a code-2 record would provide an independent cross-check.
