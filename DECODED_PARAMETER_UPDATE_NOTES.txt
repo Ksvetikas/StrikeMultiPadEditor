@@ -232,3 +232,33 @@ No separate Master FX, Master Compressor, or Master EQ records have yet
 been located in Backup005. These may be stored in a global/system structure
 or an as-yet-unidentified region. The three Kit FX record candidates do not
 establish the Master FX layout or effect parameter names.
+
+
+PLAYBACK MODE ID 09 — REFINED INTERPRETATION
+-------------------------------------------
+The layer-table parameter ID 09 has metadata 00 05. The Backup005 analysis
+counts 3,168 records as follows:
+
+- Code 0: 3,148 occurrences.
+- Code 1: 17 occurrences.
+- Code 2: 1 occurrence.
+- Code 5: 2 occurrences.
+
+The two code-5 occurrences are the two assigned layers of CUSTOM DRUMS
+KITI position 6. Both layers contain code 5. Alesis' official FAQ states
+that when one layer is set to RoundRobin, the other layer is also set to
+RoundRobin automatically. This paired-layer behavior is a distinctive
+match, so code 5 is now classified as a strong RoundRobin candidate.
+
+Code 0 is the overwhelmingly common/default value and is a OneShot
+candidate, but Backup005 alone does not prove that mapping. Codes 1 and 2
+are the remaining two modes (Alter and Loop), but their order cannot be
+determined from the available evidence. Do not assign those two names to
+numeric codes yet.
+
+Alesis reference:
+https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+
+The FAQ defines RoundRobin as alternating successive hits between Wave A
+and Wave B and confirms the automatic paired-layer setting. This is the
+reason code 5 is stronger than a simple guess based on menu order.
