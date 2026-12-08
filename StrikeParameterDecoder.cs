@@ -40,6 +40,13 @@ public sealed class StrikeParameter
                     2 => "2 (Loop candidate; menu-order inference)",
                     _ => $"{Value} (unknown Playback Mode code)"
                 };
+            if (!IsKiti && Id == 0x19)
+                return Value switch
+                {
+                    0 => "0 (Poly/Mono candidate; label unresolved)",
+                    1 => "1 (Poly/Mono candidate; label unresolved)",
+                    _ => $"{Value} (unknown binary option)"
+                };
             return Value.ToString();
         }
     }
