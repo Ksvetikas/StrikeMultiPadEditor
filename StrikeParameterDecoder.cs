@@ -43,8 +43,8 @@ public sealed class StrikeParameter
             if (!IsKiti && Id == 0x19)
                 return Value switch
                 {
-                    0 => "0 (Poly/Mono candidate; label unresolved)",
-                    1 => "1 (Poly/Mono candidate; label unresolved)",
+                    0 => "0 (Poly/Mono or layer-state candidate; mapping unresolved)",
+                    1 => "1 (Poly/Mono or layer-state candidate; mapping unresolved)",
                     _ => $"{Value} (unknown binary option)"
                 };
             return Value.ToString();
@@ -134,7 +134,7 @@ public static class StrikeParameterDecoder
             0x02 => "Layer pan (candidate)",
             0x09 => "Playback Mode (candidate)",
             0x10 => "Velocity Low (candidate)",
-            0x19 => "Binary option (unverified; Poly/Mono candidate)",
+            0x19 => "Binary option (Poly/Mono or layer-state candidate; unresolved)",
             0x1A => "Fade setting A (candidate)",
             0x1B => "Fade setting B (candidate)",
             0x1C => "Priority (candidate)",
@@ -174,7 +174,7 @@ public static class StrikeParameterDecoder
             0x02 => "Layer pan candidate only; all 3,168 records store 15 with metadata 00 20, so this backup has no variation to prove the control mapping",
             0x09 => "Playback Mode candidate: 3,148 records store code 0, 17 store code 1, one stores code 2, and two store code 5. Code 5 is a strong RoundRobin candidate because both assigned layers in CUSTOM DRUMS position 6 carry code 5, matching Alesis' rule that RoundRobin is set on both layers automatically. Code 0 is the common default and a OneShot candidate. Codes 1 and 2 tentatively align with Alter and Loop respectively in the manual's menu order, but this remains an inference: code 1 occurs in the first position of SONGS templates and code 2 occurs in Lenny Kravitz position 0; the sample-level behavior is not available to confirm either mapping",
             0x10 => "Weak Velocity Low candidate only: all 3,168 layers store 0 with metadata 00 7F. The manual range ends at 126 (not 127), so the metadata is off by one; no non-default value is present to confirm the mapping",
-            0x19 => "Poly/Mono candidate only: values are 0 or 1, but all 47 zero values occur in one Empty KITH template and all 17 assigned layers have value 1. This distribution may reflect a template state rather than a user-facing Poly/Mono setting",
+            0x19 => "Unresolved binary option: all 47 zero values occur in one Empty KITH template, while all 17 assigned layers have value 1. This strongly correlates with sample assignment, so an active-layer/state flag is possible. The Lenny Kravitz Loop-candidate layer also stores 1; if this is Poly/Mono, the manual's rule that Loop forces Mono is consistent with 1=Mono, but neither the field identity nor polarity is confirmed",
             0x1A => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
             0x1B => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
             0x1C => "Priority candidate: all 3,168 layers store 0 with metadata 00 02. The metadata matches the three documented Low/Medium/High choices; 0 may be Low, but no non-default value is present to confirm the mapping",
