@@ -90,11 +90,14 @@ layer parameter tables in Backup005.
   Sensitivity and Threshold respectively. The observed values match the
   documented defaults/ranges, but the manual does not publish binary IDs.
 - Layer ID 09 is a Playback Mode candidate: its four observed codes are
-  0, 1, 2 and 5, while the manual lists four Playback Mode choices
-  (OneShot, Alter, Loop, RoundRobin). The code-to-mode mapping remains
-  unknown.
+  0, 1, 2 and 5. Code 5 is a strong RoundRobin candidate based on the
+  paired-layer pattern; code 0 is a OneShot candidate, while 1=Alter and
+  2=Loop remain tentative menu-order inferences.
 - Layer ID 19 is a Poly/Mono candidate: it stores two values, 0 and 1,
-  matching the manual's two choices. Which value means which remains unknown.
+  matching the manual's two choices. All 47 zero values occur in one Empty
+  KITH template; all 17 assigned layers store 1. This distribution may
+  reflect template state rather than a user-facing setting. The value-to-
+  label mapping remains unknown.
 - Layer IDs 1A and 1B form a Fade In/Fade Out candidate pair; both have
   metadata 00 64, matching the documented Off/1-100% range. Their order
   is not established.
