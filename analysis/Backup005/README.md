@@ -243,3 +243,19 @@ No separate Master FX, Master Compressor, or Master EQ records have yet been
 located in Backup005. They may be stored in another global/system structure
 or in a region not yet identified. The three Kit FX record candidates above
 do not establish the Master FX layout or any effect parameter names.
+
+
+## Playback Mode ID 09 — refined code evidence
+
+The 3,168 layer parameter records contain code 0 (3,148 occurrences),
+code 1 (17), code 2 (1), and code 5 (2). The two code-5 records are both
+assigned layers in CUSTOM DRUMS KITI position 6. Alesis' official FAQ says
+RoundRobin automatically sets both layers to RoundRobin. This paired-layer
+behavior makes **code 5 a strong RoundRobin candidate**.
+
+Code 0 is the common/default value and is a **OneShot candidate**, but
+that mapping is not proven. Codes 1 and 2 remain unresolved between
+**Alter** and **Loop**; do not assign their exact meanings yet.
+
+Reference:
+https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
