@@ -328,10 +328,9 @@ public partial class MainWindow : Window
         object sender,
         RoutedEventArgs e)
     {
-        if (KitGrid.SelectedItem is not KitFile selectedKit ||
-            _candidateLayers.Count == 0)
+        if (KitGrid.SelectedItem is not KitFile selectedKit)
         {
-            StatusText.Text = "Select a kit with layer data first.";
+            StatusText.Text = "Select a kit first.";
             return;
         }
 
@@ -346,6 +345,51 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Decode the selected kit at click time. This avoids relying on
+        // the currently displayed layer collection and guarantees that the
+        // export corresponds to the kit selected in the library.
+        List<CandidateLayer> layers =
+            CandidateLayerDecoder.Decode(selectedKit);
+
+        foreach (CandidateLayer layer in layers)
+        {
+            if (_catalogueSampleNameLookup.TryGetValue(
+                    layer.SampleReference,
+                    out WaveSampleNameMatch? catalogueMatch))
+            {
+                layer.SampleName = catalogueMatch.SampleName;
+                layer.SampleNameSource = "Full sample catalogue";
+            }
+            else if (_factorySampleNameLookup.TryGetValue(
+                         layer.SampleReference,
+                         out WaveSampleNameMatch? factoryMatch))
+            {
+                layer.SampleName = factoryMatch.SampleName;
+                layer.SampleNameSource = "Factory table (fallback)";
+            }
+            else if (layer.IsAssigned)
+            {
+                layer.SampleName = "Unknown reference";
+                layer.SampleNameSource = "Unresolved";
+            }
+            else
+            {
+                layer.SampleName = "Unassigned";
+                layer.SampleNameSource = "—";
+            }
+        }
+
+        if (layers.Count == 0)
+        {
+            StatusText.Text = "No layer blocks were found in the selected kit.";
+            MessageBox.Show(
+                "No layer blocks were found in the selected kit.",
+                "Copy All Layer Data",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            return;
+        }
+
         var output = new StringBuilder();
 
         output.AppendLine("ALESIS STRIKE MULTIPAD - COMPLETE KIT LAYER DATA");
@@ -353,10 +397,10 @@ public partial class MainWindow : Window
         output.AppendLine($"Kit: {selectedKit.FileName}");
         output.AppendLine($"Kit record offset: 0x{selectedKit.RecordOffset:X8}");
         output.AppendLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-        output.AppendLine($"KITI layer blocks: {_candidateLayers.Count}");
+        output.AppendLine($"KITI layer blocks: {layers.Count}");
         output.AppendLine();
 
-        foreach (CandidateLayer layer in _candidateLayers)
+        foreach (CandidateLayer layer in layers)
         {
             output.AppendLine(
                 $"KITI RECORD {layer.RecordNumber} - {layer.LayerName}");
