@@ -36,7 +36,8 @@ public sealed class StrikeParameter
                 {
                     0 => "0 (OneShot candidate; common default)",
                     5 => "5 (RoundRobin; strong candidate)",
-                    1 or 2 => $"{Value} (Alter/Loop code; mapping unresolved)",
+                    1 => "1 (Alter candidate; menu-order inference)",
+                    2 => "2 (Loop candidate; menu-order inference)",
                     _ => $"{Value} (unknown Playback Mode code)"
                 };
             return Value.ToString();
@@ -164,7 +165,7 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
             0x02 => "Layer pan candidate only; all 3,168 records store 15 with metadata 00 20, so this backup has no variation to prove the control mapping",
-            0x09 => "Playback Mode candidate: 3,148 records store code 0, 17 store code 1, one stores code 2, and two store code 5. Code 5 is a strong RoundRobin candidate because both assigned layers in CUSTOM DRUMS position 6 carry code 5, matching Alesis' rule that RoundRobin is set on both layers automatically. Code 0 is the common default and is a OneShot candidate. Codes 1 and 2 remain unresolved between Alter and Loop; no exact mapping is confirmed",
+            0x09 => "Playback Mode candidate: 3,148 records store code 0, 17 store code 1, one stores code 2, and two store code 5. Code 5 is a strong RoundRobin candidate because both assigned layers in CUSTOM DRUMS position 6 carry code 5, matching Alesis' rule that RoundRobin is set on both layers automatically. Code 0 is the common default and a OneShot candidate. Codes 1 and 2 tentatively align with Alter and Loop respectively in the manual's menu order, but this remains an inference: code 1 occurs in the first position of SONGS templates and code 2 occurs in Lenny Kravitz position 0; the sample-level behavior is not available to confirm either mapping",
             0x10 => "Weak Velocity Low candidate only: all 3,168 layers store 0 with metadata 00 7F. The manual range ends at 126 (not 127), so the metadata is off by one; no non-default value is present to confirm the mapping",
             0x19 => "Poly/Mono candidate only: values are 0 or 1, but all 47 zero values occur in one Empty KITH template and all 17 assigned layers have value 1. This distribution may reflect a template state rather than a user-facing Poly/Mono setting",
             0x1A => "Fade In/Out pair candidate; metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
