@@ -52,9 +52,325 @@ parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
   metadata is off by one; no non-default value is present to confirm it.
 - ID 18: Unidentified. All layers store value 0 with metadata 00 FF.
   This does not cleanly match the documented Velocity High range/default.
-- ID 19: Poly/Mono is only a weak candidate. Values are 0 and 1, but all
-  47 zero values occur in one Empty KITH template; all 17 assigned layers
-  store 1. This could be a template/configuration difference.
+- ID 19: Unresolved binary option; Poly/Mono remains a candidate, but an
+  assigned/enabled-layer state is also plausible. All 47 zero values occur
+  in one Empty KITH template; all 17 assigned layers store 1, including
+  the newly exported Lenny Kravitz layers. This correlation is not enough
+  to identify the field or determine the 0/1 polarity.
+- IDs 1A and 1B: Fade In / Fade Out pair is a weak candidate based only
+  on metadata 00 64 matching a 0-100 range. All values are zero, so neither
+  the control mapping nor their order is established.
+- ID 1C: Priority candidate. All 3,168 layers store value 0 with metadata
+  00 02. The metadata matches the documented Low/Medium/High choices;
+  0 may mean Low, but no non-default value is present to confirm it.
+
+Layer ID 10 is separate from KITI ID 10 (Fixed Level candidate).
+
+## Additional KITI Pad-menu candidates
+
+A complete check of the remaining KITI parameter entries found that their
+values are constant in all 1,584 records. Their metadata bytes nevertheless
+line up with some option counts documented in the Alesis Pad menu:
+
+- ID 0C stores 0 with metadata 00 10 (0-16). This could be Sync Group
+  (Off plus groups 1-16) or one of the 17-choice LED color controls.
+  Backup005 cannot distinguish these possibilities.
+- ID 0F stores 0 with metadata 00 05 (0-5). The six documented Stop Mode
+  choices make this a promising candidate.
+- ID 13 stores 0 with metadata 00 07. The seven documented Play Mode
+  choices make this a promising candidate.
+- ID 14 stores 0 with metadata 00 0D. This could be related to Control
+  Mode, but the documented list has 12 choices, not an exact 14-value
+  match; keep it weak and unassigned.
+- ID 15 stores 0 with metadata 00 01. This is a strong candidate for
+  Sound On/Off because the manual documents two states.
+- IDs 0E and 17 both store 40 with metadata 00 10. Their identical
+  tuples suggest a paired setting. The manual documents Play Beat and
+  Stop Beat as a pair, but the stored value and metadata do not establish
+  that interpretation.
+- All these IDs are still candidates. Since no value changes occur in
+  Backup005, the option-count matches are clues, not proof.
+
+The relevant manual sections are Pad > Control, Pad > Light, and Pad >
+Group. The manual lists Stop Mode (six choices), Play Mode (seven),
+Sound (On/Off), Sync Group (Off and 1-16), and Play/Stop Beat divisions.
+
+KITI header flags at +0x18/+0x19 also vary in only four observed patterns:
+00 00, 00 03, 01 00 and 03 03. The nonzero patterns occur on ten KITC
+records: CUSTOM DRUMS position 4 (00 03), Lenny Kravitz position 0
+(01 00), and position 0 of SONGS 1.0–8.0 (03 03). These bytes appear to
+be bitfields, but their meaning is unknown.
+
+## KITI descriptor and header flag patterns
+
+A complete pass over all 1,584 KITI records found a strong position-based
+split in descriptor bytes +0x10..+0x17:
+
+- KITH positions 0-10: A = 10 03 01 00; B = 08 01 01 00.
+- KITH positions 11-23: A = 08 01 00 00; B = 08 01 00 00.
+- KITC positions 1-2 use the first pattern; positions 3-15 use the second.
+- KITC position 0 has kit-dependent variants: CUSTOM DRUMS uses
+  0F 03 01 00 / 0F 01 01 00; Lenny Kravitz uses
+  10 04 01 00 / 06 02 01 00; SONGS 1.0-8.0 use
+  10 02 01 00 / 00 01 01 00; Empty kits use the KITH position-0 pattern.
+
+The split aligns with a stable MIDI-note layout: KITH positions 0-10
+use notes 36,37,38,40,41,42,44,45,46,43,42; positions 11-23 use
+39,48,49,50,51,43,124,125,126,127,53,57,53. This is evidence for two
+structural position families, but their hardware/control meanings are not
+known. Do not equate either family with a particular physical pad or input.
+
+KITI header flags +0x18/+0x19 are 00 00 in all KITH records. In KITC,
+nonzero patterns occur only at CUSTOM DRUMS position 4 (00 03), Lenny
+Kravitz position 0 (01 00), and SONGS 1.0-8.0 position 0 (03 03).
+Their bit meanings are unknown.
+
+The manual describes the controls and their ranges, but does not publish
+binary parameter IDs or enum encodings. These ID associations are therefore
+based on the Backup005 byte patterns plus matching documented controls and
+ranges. Keep uncertain labels marked as candidates until verified by
+controlled device edits and fresh backups.
+
+Manual reference:
+https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+Relevant sections: Kit Settings; Pad > Feel and Output; Sound > Mode and Mix.
+
+Diagnostic output:
+- Copy All Layer Data includes parent KITI parameter entries, layer parameter
+  entries, sample reference, velocity boundaries, auxiliary bytes +04..+07,
+  and the complete raw layer block.
+- The old display of layer byte +09 as a standalone field was removed:
+  layer +09 is the value byte of parameter ID 00. The layer parameter ID 09
+  is located at Layer +0x10.
+
+Existing buttons and handlers are retained, including:
+- COPY ALL LAYER DATA
+- COPY SAMPLE REFERENCE SCAN
+- COPY SAMPLE REFERENCE RESULTS
+- EXPORT ANALYSIS PACKAGE
+
+Build note:
+This update has not been compiled in this environment because the .NET SDK
+executable is unavailable here. Build on Windows using the included
+Build-StrikeEditor.bat script and the project's .NET 10 Windows target.
+
+
+## Descriptor-family cross-check (2026-12-06)
+
+A position-by-position comparison confirms that the two common descriptor
+families are not determined solely by the MIDI Note Output value:
+
+- MIDI note 43 occurs with the first descriptor family at KITH position 9
+  and KITC position 1, and with the second family at KITH position 16 and
+  KITC position 8.
+- MIDI note 37 occurs with the first family at KITH position 1, but with
+  the second family at KITC positions 3 and 4.
+- MIDI note 38 occurs with the first family at KITH position 2, but with
+  the second family at KITC position 5.
+
+This means the descriptor split is a property of the stored KITI slot
+structure, not a simple classification by MIDI note number. The descriptor
+bytes may encode a slot/control class or another internal role, but the
+meaning is still unknown. No physical pad, trigger input, or footswitch
+mapping is assigned from these bytes.
+
+The header-flag exceptions also remain sparse and kit-specific: 8 SONGS
+position-0 records use 03 03, CUSTOM DRUMS position 4 uses 00 03, and
+Lenny Kravitz position 0 uses 01 00. The same values are not seen in KITH.
+This is evidence of per-record flags/configuration, not enough to name
+their individual bits.
+
+
+## KITI record-count versus visible-control count
+
+The official Alesis documentation describes 9 built-in pads, 6 external
+trigger selections (T1-T5 and HH), and 4 footswitch selections (FS1-FS4):
+19 user-selectable controls in total. Backup005 has 24 KITI records in
+each KITH template and 16 in each KITC kit. Therefore KITI record index
+cannot safely be treated as a direct one-to-one index over all visible
+controls across both record types. The five-record excess in KITH and
+three-record shortfall in KITC are unresolved; do not label them as
+reserved, hidden, or specific hardware inputs without further evidence.
+
+Alesis references:
+- User Guide, Kit menu selection graphic (P1-P9, T1-T5/HH, FS1-FS4):
+  https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+- Alesis FAQ, hardware count and inputs:
+  https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+
+
+## Kit-effect record structure (2026-12-06)
+
+A byte-level comparison of all 12 KITC records and 58 KITH templates found
+three repeated 0x38-byte records in the shared kit-header area:
+
+- Slot 1 starts at 0x12C.
+- Slot 2 starts at 0x164.
+- Slot 3 starts at 0x19C.
+- Each record has a 16-bit field at record +0x06. Observed values are
+  0x0000/0x0001 for slot 1, 0x002D/0x002E for slot 2, and 0x0027 for slot 3.
+- A populated record ends with bytes A5 A8 at record +0x36. The marker is
+  absent from unpopulated records.
+- The three-record count and kit-header location strongly match the three
+  Kit FX slots documented by Alesis. The 16-bit values are candidate
+  effect-type codes only; their effect names and parameter layouts are
+  not decoded.
+- All 58 KITH templates have no active marker in these three records.
+
+Observed KITC states:
+- 031 CUSTOM DRUMS: slot 1 code 0x0001 active; slot 2 code 0x002E active;
+  slot 3 code 0x0027 inactive.
+- 032 Lenny Kravitz: slot 1 code 0x0000 active; slots 2 and 3 inactive.
+- 033-040 SONGS 1.0-8.0: slot 1 code 0x0000 active; slot 2 code 0x002E
+  active; slot 3 inactive.
+- 041 Empty: all three slots active (0x0000, 0x002D, 0x0027).
+- 042 Empty: all three slots inactive.
+
+The KITC-only region from payload +0x260 to +0xE5F is 0xC00 bytes
+(16 × 0xC0). It contains repeated binary structures, "Empty" text, and
+sample-reference-like 16-bit values. Its purpose remains unclassified; it
+is not labelled as effect data.
+
+No separate Master FX, Master Compressor, or Master EQ records have yet
+been located in Backup005. These may be stored in a global/system structure
+or an as-yet-unidentified region. The three Kit FX record candidates do not
+establish the Master FX layout or effect parameter names.
+
+
+PLAYBACK MODE ID 09 — REFINED INTERPRETATION
+-------------------------------------------
+The layer-table parameter ID 09 has metadata 00 05. The Backup005 analysis
+counts 3,168 records as follows:
+
+- Code 0: 3,148 occurrences.
+- Code 1: 17 occurrences.
+- Code 2: 1 occurrence.
+- Code 5: 2 occurrences.
+
+The two code-5 occurrences are the two assigned layers of CUSTOM DRUMS
+KITI position 6. Both layers contain code 5. Alesis' official FAQ states
+that when one layer is set to RoundRobin, the other layer is also set to
+RoundRobin automatically. This paired-layer behavior is a distinctive
+match, so code 5 is now classified as a strong RoundRobin candidate.
+
+Code 0 is the overwhelmingly common/default value and is a OneShot
+candidate, but Backup005 alone does not prove that mapping. Codes 1 and 2
+are the remaining two modes (Alter and Loop), but their order cannot be
+determined from the available evidence. Do not assign those two names to
+numeric codes yet.
+
+Alesis reference:
+https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+
+The FAQ defines RoundRobin as alternating successive hits between Wave A
+and Wave B and confirms the automatic paired-layer setting. This is the
+reason code 5 is stronger than a simple guess based on menu order.
+
+
+
+PLAYBACK MODE CODES 1 AND 2 — TENTATIVE MENU-ORDER MAPPING
+----------------------------------------------------------
+The documented menu order is OneShot, Alter, Loop, RoundRobin. The
+observed stored codes 0, 1, 2 and 5 fit a plausible mapping:
+
+- 0 = OneShot candidate (common/default value)
+- 1 = Alter candidate (menu-order inference)
+- 2 = Loop candidate (menu-order inference)
+- 5 = RoundRobin candidate (paired-layer behavior)
+
+Codes 1 and 2 are not independently confirmed. Code 1 occurs in the
+first position of SONGS templates; the sole code-2 occurrence is
+Lenny Kravitz position 0. The repository does not currently contain a
+full sample-level layer dump for those templates, so the assigned
+samples and playback behavior cannot be checked.
+
+The manual states that Loop automatically sets Poly/Mono to Mono. If
+the Poly/Mono parameter can be independently decoded and the code-2
+record is shown to be Mono, that would provide a useful cross-check.
+Until then, retain "candidate" labels for codes 1 and 2.
+
+
+
+## Layer ID 19 — assignment and Poly/Mono cross-check
+
+Layer ID 19 remains unresolved. Across the 3,168 layer records, the 47
+zero values are confined to one Empty KITH template; all 17 assigned
+layers store value 1. This strong correlation makes an assigned/enabled
+layer-state flag a plausible alternative to Poly/Mono.
+
+The new Lenny Kravitz export adds four assigned layers:
+- KITI position 1, Layer A: sample "Verse", Playback Mode ID 09 = 2,
+  Layer ID 19 = 1.
+- KITI position 6, Layer A: "BigBen", Playback Mode ID 09 = 1,
+  Layer ID 19 = 1.
+- KITI position 8, Layer A: "TRAIMO~1", Playback Mode ID 09 = 0,
+  Layer ID 19 = 1.
+- KITI position 10, Layer A: "Bongo Small _02", Playback Mode ID 09 = 0,
+  Layer ID 19 = 1.
+
+The manual states that Loop automatically sets Poly/Mono to Mono. If
+Playback Mode code 2 is Loop and ID 19 is Poly/Mono, the Verse record is
+consistent with value 1 meaning Mono. However, the fact that every
+assigned layer has value 1 also fits an assignment/state flag. The
+available exports cannot distinguish these explanations. Keep ID 19 and
+its value polarity unresolved; do not label it Poly or Mono in the editor.
+
+Binary structure:
+- KITI position parameter table: KITI + 0x28, 22 entries x 4 bytes.
+- Layer parameter table: Layer + 0x08, 22 entries x 4 bytes.
+- Each entry is retained as ID, value, metadata byte 1, metadata byte 2.
+- ID FF marks unused entries in the examined backup records.
+- Metadata bytes are preserved verbatim. The decoder does NOT assume that
+  every metadata pair represents a minimum and maximum.
+
+KITI POSITION PARAMETERS
+------------------------
+- ID 00: Kit Level. Strong match: all 1,584 records store 90 with metadata
+  00 64, matching the manual's 0-100 range and default 90.
+- ID 02: Pan candidate. All records store 15 with metadata 00 1F. This is
+  consistent with a centered pan control, but the encoding is not proven.
+- ID 08: MIDI Note Output. Confirmed by the documented 000-127 range and
+  the values stored for each KITI position.
+- ID 09: Curve candidate. All 1,584 records store 0; this matches the
+  manual's Normal default, but other curve codes are not present here.
+- ID 10: Fixed Level candidate. Values are 0 in 1,575 records and 90 in
+  nine. All nine nonzero values are at KITC position 0 in the nine named
+  non-empty KITC kits (Lenny Kravitz and SONGS 1.0–8.0). This fits Off
+  and a fixed velocity, but the binary ID is not confirmed.
+- ID 11: Sensitivity candidate. Values fit the documented 01-32 range;
+  all records carry metadata 01 20.
+- ID 12: Threshold candidate. Values are 4 in 1,582 records and 0 in two;
+  both zero values are CUSTOM DRUMS positions 3 and 4.
+- ID 16: Kit FX Level candidate. Values are 40 in 1,581 records and 0 in
+  three; metadata is 00 7F throughout. The three exceptions are CUSTOM
+  DRUMS positions 3 and 7 and Empty KITC position 7. The field mapping
+  remains a candidate.
+
+LAYER PARAMETERS
+----------------
+The layer parameter table is a separate ID namespace from the KITI position
+parameter table. In particular, layer ID 09 is NOT the KITI Curve field.
+
+- ID 00: Layer Volume. Strong match to the manual's 000-100 range.
+- ID 02: Layer Pan candidate only. All 3,168 records store 15 with
+  metadata 00 20. This may be a centered/default pan value, but there is
+  no variation in this backup to prove the control mapping.
+- ID 09: Playback Mode candidate. Backup005 contains values 0, 1, 2 and 5
+  across 3,168 layer records (3,148 / 17 / 1 / 2 occurrences respectively).
+  Code 5 appears on both assigned layers of CUSTOM DRUMS KITI record 6 and
+  is a strong RoundRobin candidate because Alesis documents automatic
+  paired-layer RoundRobin behavior. Code 0 is a OneShot candidate; 1=Alter
+  and 2=Loop remain tentative menu-order inferences, not confirmed mappings.
+- ID 10: Weak Velocity Low candidate only. All 3,168 layers store value 0
+  with metadata 00 7F. The manual's range ends at 126, not 127, so the
+  metadata is off by one; no non-default value is present to confirm it.
+- ID 18: Unidentified. All layers store value 0 with metadata 00 FF.
+  This does not cleanly match the documented Velocity High range/default.
+- ID 19: Unresolved binary option; Poly/Mono remains a candidate, but an
+  assigned/enabled-layer state is also plausible. All 47 zero values occur
+  in one Empty KITH template; all 17 assigned layers store 1, including
+  the newly exported Lenny Kravitz layers. This correlation is not enough
+  to identify the field or determine the 0/1 polarity.
 - IDs 1A and 1B: Fade In / Fade Out pair is a weak candidate based only
   on metadata 00 64 matching a 0-100 range. All values are zero, so neither
   the control mapping nor their order is established.
