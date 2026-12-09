@@ -267,3 +267,47 @@ https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-
 ### Tentative Playback Mode ordering for codes 1 and 2
 
 The menu order documented by Alesis is OneShot, Alter, Loop, RoundRobin. The observed codes 0, 1, 2, and 5 fit a plausible mapping of 0=OneShot, 1=Alter, 2=Loop, and 5=RoundRobin. The first and fourth assignments have supporting behavioral/default evidence, but codes 1 and 2 are not yet independently verified: code 1 occurs in the first position of SONGS templates, while the sole code-2 occurrence is Lenny Kravitz position 0. The current repository does not include the full sample-level layer dump for those templates. Treat 1=Alter and 2=Loop as menu-order candidates, not confirmed enum values. The manual also says Loop automatically forces Mono; a confirmed Poly/Mono decode in a code-2 record would provide an independent cross-check.
+
+
+## KITH template investigation (2026-12-09)
+
+The first three 256 KiB source chunks of the authoritative Backup005 text
+export were decoded and the original directory entries inspected directly.
+The 58 KITH entries occupy directory entries 12-69 (zero-based entry
+indices 12-69; FILEH offsets 122,944 through 706,624).
+
+Observed facts:
+
+- All 58 KITH payloads contain the name string "Empty" at payload offset
+  0xC0. None contains a distinct factory-kit name.
+- Every KITH payload contains 24 KITI records, beginning at payload offset
+  0x260, with a 0x180-byte record stride.
+- The 58 KITH payloads are almost byte-identical. Comparing all 9,856
+  payload bytes, only 48 byte positions vary: one byte at payload offset
+  0x08, plus 47 layer-field positions repeated through the 24 KITI records.
+- 57 KITH entries share one template pattern. One outlier (directory entry
+  index 41, FILEH offset 419,904) has the alternate pattern. At the 47
+  variable layer-field positions, the common template stores 0x01 and the
+  outlier stores 0x00. The remaining layer position that is not variable
+  stays at its common value.
+- These 47 zero values are the same single-template pattern previously
+  counted in the Layer ID 19 analysis. They do not represent 47 separate
+  factory kits or factory parameter presets.
+
+Interpretation:
+
+The KITH entries in Backup005 are repeated empty-slot/template records,
+not a collection of named original factory kits. Their 24-record layout
+differs from the 16-record KITC layout. They may still be useful as
+structural/default templates, but they do not provide a named factory-kit
+bank from which to decode the settings of original kits.
+
+The 12 KITC entries in this backup are named CUSTOM DRUMS, Lenny Kravitz -,
+SONGS 1.0 through SONGS 8.0, and two Empty entries. These are the kits
+actually present in this particular user backup; their names alone do not
+establish that they are the original factory kit bank.
+
+The inspected firmware 1.3 resources provide UI labels and sample/effect
+resources, but no complete factory kit records have been identified so
+far. Absence of identified records is not proof that no such data exists
+elsewhere in the firmware image.
