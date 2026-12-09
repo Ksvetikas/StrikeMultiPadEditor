@@ -916,3 +916,26 @@ than an independent confirmation.
 Do not describe ID 19 as an assigned-layer flag in current decoder output.
 Use "Poly/Mono candidate; polarity unresolved" until a controlled device
 edit or another independently decoded record confirms the setting.
+
+
+## Playback Mode ID 09 — code 2 confirmed as Loop (2026-12-09)
+
+The user confirms from the Strike MultiPad that all pads in the Lenny
+Kravitz kit are set to Loop. The full Lenny Kravitz layer dump shows the
+assigned Verse sample at zero-based KITI position 0 stores Layer Playback
+Mode ID 09 = 2. This directly confirms code 2 = Loop.
+
+Consequences:
+- Code 2 = Loop is resolved.
+- Code 1 remains an Alter candidate based on documented menu order; it is
+  not independently confirmed.
+- Code 5 remains a strong RoundRobin candidate from the paired-layer
+  CUSTOM DRUMS example and Alesis FAQ behavior.
+- Code 0 remains the OneShot candidate based on its dominant default use.
+- The Lenny Kravitz kit's all-Loop setting can be used as a known-reference
+  kit for further analysis, but only assigned layers have an audible sample.
+
+The Verse layer also stores Layer ID 19 = 1. Alesis documents that Loop
+forces Mono, which is consistent with ID 19 = Poly/Mono and 1 = Mono.
+This strengthens that interpretation, but does not independently prove
+the binary ID mapping or polarity.
