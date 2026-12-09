@@ -27,6 +27,10 @@ public sealed class StrikeParameter
         {
             if (IsKiti && Id == 0x08)
                 return $"{Value} (MIDI note output)";
+            if (IsKiti && Id == 0x13)
+                return Value == 0
+                    ? "0 (Loop; confirmed pad-level Play Mode)"
+                    : $"{Value} (pad-level Play Mode code; mapping unverified)";
             if (IsKiti && Id == 0x09)
                 return Value == 0
                     ? "0 (Normal curve candidate)"
@@ -119,7 +123,7 @@ public static class StrikeParameterDecoder
                 0x10 => "Fixed Level (candidate)",
                 0x11 => "Sensitivity (strong candidate)",
                 0x12 => "Threshold (candidate)",
-                0x13 => "Play Mode (candidate)",
+                0x13 => "Play Mode (value 0 = Loop confirmed)",
                 0x14 => "Control Mode (weak candidate)",
                 0x15 => "Sound On/Off (candidate)",
                 0x16 => "Kit FX Level (candidate)",
