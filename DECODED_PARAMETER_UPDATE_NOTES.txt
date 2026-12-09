@@ -21,12 +21,21 @@ KITI POSITION PARAMETERS
   manual's Normal default, but other curve codes are not present here.
 - ID 10: Fixed Level candidate. Values are 0 in 1,575 records and 90 in
   nine. All nine nonzero values are at KITC position 0 in the nine named
-  non-empty KITC kits (Lenny Kravitz and SONGS 1.0–8.0). This fits Off
-  and a fixed velocity, but the binary ID is not confirmed.
-- ID 11: Sensitivity candidate. Values fit the documented 01-32 range;
-  all records carry metadata 01 20.
+  non-empty KITC kits, including Lenny Kravitz position 1. The value 90
+  fits the documented fixed-velocity range and 0 fits Off. This is a
+  useful match, but the binary ID is not device-verified.
+- ID 11: Strong Sensitivity candidate. Values fit the documented 01-32
+  range; all records carry metadata 01 20. A comparison of CUSTOM DRUMS
+  and Lenny Kravitz shows matching values for several shared MIDI notes:
+  note 46=24, 43=16, 42=16 and 50=16. MIDI note 51 differs (32 in
+  CUSTOM DRUMS versus 16 in Lenny Kravitz), consistent with a kit-specific
+  override. CUSTOM DRUMS also uses 30 and 32 at selected positions. This
+  MIDI-note/default pattern is stronger evidence than the range match
+  alone, although the ID has not yet been verified by editing the device.
 - ID 12: Threshold candidate. Values are 4 in 1,582 records and 0 in two;
-  both zero values are CUSTOM DRUMS positions 3 and 4.
+  both zero values are CUSTOM DRUMS positions 4 and 5 (MIDI note 37).
+  The value 4 matches the manual default; the two zero values are plausible
+  per-pad overrides, but the ID is not yet verified by editing the device.
 - ID 16: Kit FX Level candidate. Values are 40 in 1,581 records and 0 in
   three; metadata is 00 7F throughout. The three exceptions are CUSTOM
   DRUMS positions 3 and 7 and Empty KITC position 7. The field mapping
