@@ -25,7 +25,7 @@ public sealed class CandidateLayer
         string.Join(" ", FirstFourBytes.Select(
             b => b.ToString("X2")));
 
-    // Candidate decoded fields
+    // Layer header fields: two-byte sample reference followed by velocity low/high bounds.
 
     public string SampleReference =>
         FirstFourBytes.Length < 2
@@ -43,9 +43,11 @@ public sealed class CandidateLayer
     public string AssignmentStatus =>
         IsAssigned ? "Assigned" : "Unassigned";
 
+    /// <summary>Velocity-zone lower bound stored in layer-header byte +02.</summary>
     public int VelocityLow =>
         FirstFourBytes.Length >= 4 ? FirstFourBytes[2] : 0;
 
+    /// <summary>Velocity-zone upper bound stored in layer-header byte +03.</summary>
     public int VelocityHigh =>
         FirstFourBytes.Length >= 4 ? FirstFourBytes[3] : 0;
 
