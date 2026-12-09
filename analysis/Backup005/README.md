@@ -311,3 +311,30 @@ The inspected firmware 1.3 resources provide UI labels and sample/effect
 resources, but no complete factory kit records have been identified so
 far. Absence of identified records is not proof that no such data exists
 elsewhere in the firmware image.
+
+
+### Additional check of the named KITC entries
+
+The 12 KITC payloads were also checked for assigned Layer A/B sample
+references in all 16 KITI records:
+
+| KITC name | Assigned Layer A | Assigned Layer B |
+|---|---:|---:|
+| CUSTOM DRUMS | 6 | 5 |
+| Lenny Kravitz - | 4 | 0 |
+| SONGS 1.0 | 0 | 0 |
+| SONGS 2.0 | 0 | 0 |
+| SONGS 3.0 | 0 | 0 |
+| SONGS 4.0 | 0 | 0 |
+| SONGS 5.0 | 1 | 0 |
+| SONGS 6.0 | 0 | 0 |
+| SONGS 7.0 | 1 | 0 |
+| SONGS 8.0 | 0 | 0 |
+| Empty | 0 | 0 |
+| Empty | 0 | 0 |
+
+This confirms that the SONGS 1.0-8.0 records in Backup005 are mostly empty
+or very sparsely assigned, not a complete bank of populated factory kits.
+The two non-empty examples are SONGS 5.0 with one assigned reference
+(1F 9C) and SONGS 7.0 with one assigned reference (1F 83). Their origin
+(user-created versus factory-provided placeholder) is not established.
