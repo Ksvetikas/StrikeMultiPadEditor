@@ -911,8 +911,8 @@ public partial class MainWindow : Window
     {
         var openDialog = new OpenFileDialog
         {
-            Title = "Select Strike MultiPad firmware or backup",
-            Filter = "Firmware or backup (*.dat;*.bkf)|*.dat;*.bkf|All files (*.*)|*.*",
+            Title = "Select a file to export as reversible text",
+            Filter = "All files (*.*)|*.*",
             CheckFileExists = true
         };
 
@@ -968,13 +968,13 @@ public partial class MainWindow : Window
                 $"Reversible text export created: {Path.GetFileName(outputDirectory)}";
 
             MessageBox.Show(
-                "The binary file has been exported into reversible text parts.\n\n" +
+                "The selected file has been exported into reversible text parts.\n\n" +
                 $"Source: {Path.GetFileName(openDialog.FileName)}\n" +
                 $"Original size: {totalBytes:N0} bytes\n" +
                 $"Text parts: {partCount:N0}\n\n" +
                 $"Folder:\n{outputDirectory}\n\n" +
                 "Add this entire folder to your GitHub repository, including MANIFEST.txt. " +
-                "Do not rename or edit the part files. The original binary file is unchanged.",
+                "Do not rename or edit the part files. The original file is unchanged.",
                 "Binary Text Export Complete",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
