@@ -608,9 +608,11 @@ observed stored codes 0, 1, 2 and 5 fit a plausible mapping:
 
 Codes 1 and 2 are not independently confirmed. Code 1 occurs in the
 first position of SONGS templates; the sole code-2 occurrence is
-Lenny Kravitz position 0. The repository does not currently contain a
-full sample-level layer dump for those templates, so the assigned
-samples and playback behavior cannot be checked.
+Lenny Kravitz position 0. The full Lenny Kravitz sample-level layer dump
+is available and identifies Verse for code 2 and BigBen for code 1.
+Equivalent sample-level dumps for the SONGS templates are not currently
+available, and none of these sample names proves the audible playback
+behavior or numeric enum mapping.
 
 The manual states that Loop automatically sets Poly/Mono to Mono. If
 the Poly/Mono parameter can be independently decoded and the code-2
