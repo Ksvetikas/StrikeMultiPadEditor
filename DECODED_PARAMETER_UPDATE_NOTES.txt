@@ -811,3 +811,23 @@ text export (part-relative offsets are recorded in the analysis); its strings
 are UI/resource text, not a published binary schema. Keep all associations
 as candidates until controlled device edits or another independent binary
 cross-check confirms them.
+
+
+
+## Main-window parameter inspector integration (2026-12-09)
+
+The existing Candidate Sound Layers grid now drives the parameter inspector.
+Selecting either Layer A or Layer B for a KITI record displays:
+- Parent KITI values for Sensitivity (ID 11), Curve (ID 09), Threshold
+  (ID 12), and Fixed Level (ID 10).
+- Wave A and Wave B sample names/references, plus each layer's Volume
+  (ID 00), Pan candidate (ID 02), and Playback Mode candidate (ID 09).
+- The inspector title shows both the one-based displayed KITI record number
+  and its zero-based position to avoid confusing export numbering.
+
+The inspector deliberately does not infer a physical Pad 1-9 from KITI
+record order. Hardware-pad buttons remain separate until that mapping is
+supported by evidence. This change wires the already-existing parameter
+decoder into the UI; it does not make candidate meanings or enum values
+confirmed. The change has not been compiled or run on Windows in this
+environment; verify with Build-StrikeEditor.bat.
