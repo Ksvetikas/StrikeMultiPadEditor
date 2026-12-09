@@ -43,11 +43,11 @@ public sealed class CandidateLayer
     public string AssignmentStatus =>
         IsAssigned ? "Assigned" : "Unassigned";
 
-    /// <summary>Velocity-zone lower bound stored in layer-header byte +02.</summary>
+    /// <summary>Resolved: Velocity Low, stored in layer-header byte +02 (0–127).</summary>
     public int VelocityLow =>
         FirstFourBytes.Length >= 4 ? FirstFourBytes[2] : 0;
 
-    /// <summary>Velocity-zone upper bound stored in layer-header byte +03.</summary>
+    /// <summary>Resolved: Velocity High, stored in layer-header byte +03 (0–127).</summary>
     public int VelocityHigh =>
         FirstFourBytes.Length >= 4 ? FirstFourBytes[3] : 0;
 
