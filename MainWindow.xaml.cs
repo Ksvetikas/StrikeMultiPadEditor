@@ -7,6 +7,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Text;
 using System.Windows;
+using Forms = System.Windows.Forms;
 using System.Windows.Data;
 
 using OpenFileDialog = Microsoft.Win32.OpenFileDialog;
@@ -898,6 +899,99 @@ public partial class MainWindow : Window
         throw new DirectoryNotFoundException(
             "Could not locate the StrikeMultiPadEditor project folder. " +
             "Run the application from its project build, with the .csproj file available in a parent folder.");
+    }
+
+    // ---------------------------------------------------------
+    // EXPORT ORIGINAL BINARY AS REVERSIBLE TEXT PARTS
+    // ---------------------------------------------------------
+
+    private void ExportBinaryText_Click(
+        object sender,
+        RoutedEventArgs e)
+    {
+        var openDialog = new OpenFileDialog
+        {
+            Title = "Select Strike MultiPad firmware or backup",
+            Filter = "Firmware or backup (*.dat;*.bkf)|*.dat;*.bkf|All files (*.*)|*.*",
+            CheckFileExists = true
+        };
+
+        if (openDialog.ShowDialog() != true)
+            return;
+
+        using var folderDialog = new Forms.FolderBrowserDialog
+        {
+            Description = "Choose where to create the text export folder",
+            UseDescriptionForTitle = true,
+            ShowNewFolderButton = true
+        };
+
+        try
+        {
+            folderDialog.SelectedPath = FindProjectDirectory();
+        }
+        catch
+        {
+            folderDialog.SelectedPath = Environment.GetFolderPath(
+                Environment.SpecialFolder.DesktopDirectory);
+        }
+
+        if (folderDialog.ShowDialog() != Forms.DialogResult.OK ||
+            string.IsNullOrWhiteSpace(folderDialog.SelectedPath))
+            return;
+
+        string sourceName = Path.GetFileNameWithoutExtension(openDialog.FileName);
+        string outputDirectory = Path.Combine(
+            folderDialog.SelectedPath,
+            sourceName + "_TextExport");
+
+        if (Directory.Exists(outputDirectory))
+        {
+            outputDirectory += "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+        }
+
+        try
+        {
+            ExportBinaryTextButton.IsEnabled = false;
+            StatusText.Text = "Exporting original bytes into verified text parts...";
+
+            BinaryTextExporter.Export(openDialog.FileName, outputDirectory);
+
+            string manifestPath = Path.Combine(outputDirectory, "MANIFEST.txt");
+            long totalBytes = new FileInfo(openDialog.FileName).Length;
+            int partCount = Directory.GetFiles(
+                outputDirectory,
+                "part_*.b64.txt",
+                SearchOption.TopDirectoryOnly).Length;
+
+            StatusText.Text =
+                $"Reversible text export created: {Path.GetFileName(outputDirectory)}";
+
+            MessageBox.Show(
+                "The binary file has been exported into reversible text parts.\n\n" +
+                $"Source: {Path.GetFileName(openDialog.FileName)}\n" +
+                $"Original size: {totalBytes:N0} bytes\n" +
+                $"Text parts: {partCount:N0}\n\n" +
+                $"Folder:\n{outputDirectory}\n\n" +
+                "Add this entire folder to your GitHub repository, including MANIFEST.txt. " +
+                "Do not rename or edit the part files. The original binary file is unchanged.",
+                "Binary Text Export Complete",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = "Binary text export failed.";
+            MessageBox.Show(
+                $"Could not export the binary file:\n\n{ex.Message}",
+                "Binary Text Export Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+        finally
+        {
+            ExportBinaryTextButton.IsEnabled = true;
+        }
     }
 
     // ---------------------------------------------------------
