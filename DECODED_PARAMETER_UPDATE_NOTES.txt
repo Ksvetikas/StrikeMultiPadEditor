@@ -883,3 +883,36 @@ wording updates, so their embedded confidence prose can be stale. Use the
 current StrikeParameterDecoder.cs descriptions and this analysis note for
 current interpretation. The original raw values in those dumps remain the
 source observations.
+
+
+## Layer ID 19 — unassigned-layer cross-check (2026-12-09)
+
+A direct count of Layer ID 19 in both complete KITC layer dumps weakens
+the earlier assigned/enabled-layer-flag alternative:
+
+| Kit | Assigned layers with value 1 | Unassigned layers with value 1 |
+|---|---:|---:|
+| CUSTOM DRUMS | 11 | 21 |
+| Lenny Kravitz | 4 | 28 |
+| **Total** | **15** | **49** |
+
+All 64 layer records in these two kits store ID 19 = 1, including 49
+unassigned layers. Therefore, ID 19 = 1 cannot simply mean that a sample
+is assigned or that the layer is enabled. This removes the strongest
+reason for preferring the layer-state interpretation.
+
+The broader Backup005 count remains 47 zero values, all in one Empty KITH
+template; the other records store 1. Firmware 1.3 contains the exact
+"Poly/Mono:" label, and ID 19 metadata 00 01 fits a two-choice control.
+The Poly/Mono interpretation is now the stronger candidate, but the
+binary ID association and 0/1 polarity are still not directly proven.
+
+The Lenny Kravitz Verse layer has Playback Mode ID 09 = 2 and ID 19 = 1.
+If code 2 is Loop and ID 19 is Poly/Mono, this is consistent with Alesis'
+manual rule that Loop forces Mono, and would support 1 = Mono. However,
+code 2 = Loop is still tentative, so this is supporting correlation rather
+than an independent confirmation.
+
+Do not describe ID 19 as an assigned-layer flag in current decoder output.
+Use "Poly/Mono candidate; polarity unresolved" until a controlled device
+edit or another independently decoded record confirms the setting.
