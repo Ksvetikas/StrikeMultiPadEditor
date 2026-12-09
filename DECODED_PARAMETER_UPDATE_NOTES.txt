@@ -751,8 +751,7 @@ byte +05 = 1; the other assigned samples have +05 = 0. This is a useful
 correlation for investigating whether that auxiliary byte is related to
 Loop mode, but one sample is not enough to assign a meaning.
 
-This confirms the sample context for Playback Mode codes 1 and 2, not the
-audible behavior. The Layer ID 19 value is 1 on all four assigned layers,
+This confirms the sample context for Playback Mode codes 1 and 2. The user has separately confirmed that Verse is actually set to Loop, resolving code 2 = Loop. The Layer ID 19 value is 1 on all four assigned layers,
 so this dump still cannot distinguish Poly/Mono from an assigned/enabled
 layer-state flag.
 
@@ -774,10 +773,11 @@ labels finds these exact strings:
 
 These labels strengthen the following layer-table candidates without
 proving the ID association:
-- Layer ID 09 is a stronger Playback Mode candidate because the firmware
-  contains the exact "Playback Mode:" label. The code meanings remain
-  tentative: code 5 is the strongest RoundRobin candidate; code 0 is a
-  OneShot candidate; codes 1 and 2 remain unverified menu-order inferences.
+- Layer ID 09 is the Playback Mode field candidate, supported by the exact
+  firmware label and official Alesis FAQ. Code 2 = Loop is user-confirmed;
+  code 5 is a strong RoundRobin candidate from the paired-layer example;
+  code 0 is a OneShot candidate and code 1 an Alter candidate, neither
+  numerically confirmed.
 - Velocity Low and Velocity High are resolved layer-header fields at bytes +02 and +03, respectively. Layer parameter ID 10 remains unidentified and is not the Velocity Low field.
 - Layer IDs 1A and 1B are stronger Fade In/Fade Out pair candidates because
   both exact labels exist and both IDs carry metadata 00 64. Their order
@@ -908,10 +908,9 @@ The Poly/Mono interpretation is now the stronger candidate, but the
 binary ID association and 0/1 polarity are still not directly proven.
 
 The Lenny Kravitz Verse layer has Playback Mode ID 09 = 2 and ID 19 = 1.
-If code 2 is Loop and ID 19 is Poly/Mono, this is consistent with Alesis'
-manual rule that Loop forces Mono, and would support 1 = Mono. However,
-code 2 = Loop is still tentative, so this is supporting correlation rather
-than an independent confirmation.
+The user confirms that Verse is set to Loop. Alesis documents that Loop
+forces Mono; if ID 19 is Poly/Mono, this supports 1 = Mono. The ID 19
+mapping and polarity still need the user's planned device check.
 
 Do not describe ID 19 as an assigned-layer flag in current decoder output.
 Use "Poly/Mono candidate; polarity unresolved" until a controlled device
