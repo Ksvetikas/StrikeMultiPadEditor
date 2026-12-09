@@ -292,9 +292,11 @@ observed stored codes 0, 1, 2 and 5 fit a plausible mapping:
 
 Codes 1 and 2 are not independently confirmed. Code 1 occurs in the
 first position of SONGS templates; the sole code-2 occurrence is
-Lenny Kravitz position 0. The repository does not currently contain a
-full sample-level layer dump for those templates, so the assigned
-samples and playback behavior cannot be checked.
+Lenny Kravitz position 0. The full Lenny Kravitz sample-level layer dump is present in
+Backup005_SampleReferenceResults/Lenny Kravitz -_AllLayerData.txt. It
+identifies code 2 on sample Verse and code 1 on BigBen. These sample names
+provide context for the stored modes, but do not by themselves prove the
+playback behavior or numeric enum mapping.
 
 The manual states that Loop automatically sets Poly/Mono to Mono. If
 the Poly/Mono parameter can be independently decoded and the code-2
@@ -627,11 +629,12 @@ Playback Mode code 5. This does not reveal whether 1 means Poly or Mono:
 Alesis' RoundRobin paired-layer rule does not specify the Poly/Mono enum
 value.
 
-The sole Playback Mode code-2 record is in Lenny Kravitz position 0, but
-the repository does not contain its full layer dump. Therefore ID 19 cannot
-currently be used to verify the tentative code-2=Loop mapping. A controlled
-device edit or the missing Lenny Kravitz layer data is needed. Keep both
-ID 19's label and its 0/1 meaning marked as candidates/unresolved.
+The full Lenny Kravitz layer dump is available. Its assigned code-2 layer
+is sample Verse (KITI position 1, Layer A); its assigned code-1 layer is
+BigBen (KITI position 6, Layer A). Both store Layer ID 19 = 1, as do the
+other two assigned Lenny layers (TRAIMO~1 and Bongo Small _02). This
+confirms the sample context, but still does not distinguish Poly/Mono from
+an assigned/enabled-layer flag. Keep ID 19 and its 0/1 polarity unresolved.
 
 
 ## Firmware 1.3 cross-reference (2026-12-09)
@@ -726,3 +729,26 @@ IDs or numeric values are assigned from string presence alone.
 Keep KITI ID 13 (kit-level Play Mode) separate from Layer ID 09
 (per-layer Playback Mode, observed values 0, 1, 2, and 5). RoundRobin
 remains the strongest candidate for Layer ID 09 code 5.
+
+
+## Lenny Kravitz assigned-layer cross-check (Backup005)
+
+The repository's full Lenny Kravitz layer dump was re-read. It contains
+four assigned Layer A samples:
+
+| KITI position | Sample | Reference | Playback Mode ID 09 | Layer ID 19 |
+|---:|---|---|---:|---:|
+| 1 | Verse | 1F 77 | 2 | 1 |
+| 6 | BigBen | 1A E6 | 1 | 1 |
+| 8 | TRAIMO~1 | 1F 8B | 0 | 1 |
+| 10 | Bongo Small _02 | 1E DF | 0 | 1 |
+
+All corresponding Layer B records are unassigned. Verse also has auxiliary
+byte +05 = 1; the other assigned samples have +05 = 0. This is a useful
+correlation for investigating whether that auxiliary byte is related to
+Loop mode, but one sample is not enough to assign a meaning.
+
+This confirms the sample context for Playback Mode codes 1 and 2, not the
+audible behavior. The Layer ID 19 value is 1 on all four assigned layers,
+so this dump still cannot distinguish Poly/Mono from an assigned/enabled
+layer-state flag.
