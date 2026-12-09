@@ -701,3 +701,28 @@ binary schema. The matching labels materially strengthen candidate names,
 but do not prove which KITI ID stores each setting or how each value maps
 to a menu choice. Keep candidate labels and confidence notes in the editor;
 do not silently promote them to confirmed mappings.
+
+
+## Firmware option-list follow-up (2026-12-09)
+
+A closer extraction of the firmware resource strings adds two useful distinctions.
+
+The KITI-level "Play Mode:" setting has a nearby eight-mode name list:
+OneShot, Loop, Phrase, Pitch Down, Pitch Up, Pitch Change 1, Pitch Change 2,
+and Pitch Change 3. The nearby "debug" string appears to be internal.
+This makes the eight-value metadata domain (00 07) for KITI ID 13 a good
+fit for eight visible modes, but does not establish numeric ordering.
+
+A separate firmware resource region contains OneShot, Loop, Alter, RRobin,
+and Poly among other global action/effect names. These strings are not
+adjacent to the KITI "Play Mode:" label and must not be assumed to be its
+exact option list or numeric order. They do independently confirm that
+OneShot, Loop, Alter, and RoundRobin terminology exists in the firmware.
+
+The trigger option list includes Inverse, Switch, Head+Rim, 2 Trigger,
+Velocity, Normal, and Eft Ctrl. These are resource strings only; no KITI
+IDs or numeric values are assigned from string presence alone.
+
+Keep KITI ID 13 (kit-level Play Mode) separate from Layer ID 09
+(per-layer Playback Mode, observed values 0, 1, 2, and 5). RoundRobin
+remains the strongest candidate for Layer ID 09 code 5.
