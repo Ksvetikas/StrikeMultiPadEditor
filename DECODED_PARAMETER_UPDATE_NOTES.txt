@@ -939,20 +939,24 @@ of codes 1–7 from the firmware resource list alone.
 
 ## Playback Mode ID 09 — code 2 confirmed as Loop (2026-12-09)
 
-The user confirms from the Strike MultiPad that all pads in the Lenny
-Kravitz kit are set to Loop. The full Lenny Kravitz layer dump shows the
-assigned Verse sample at zero-based KITI position 0 stores Layer Playback
-Mode ID 09 = 2. This directly confirms code 2 = Loop.
+The user explicitly confirms that the Verse sample is set to Loop in the
+sample-level Playback Mode control. In the full Lenny Kravitz layer dump,
+the assigned Verse sample at zero-based KITI position 0 stores Layer
+Playback Mode ID 09 = 2. This directly confirms code 2 = Loop for the
+sample-level field.
+
+Separately, the user confirms that all pads in the Lenny Kravitz kit use
+Loop in the pad-level Play Mode control. That is KITI ID 13 value 0 and
+must not be used as evidence for the Layer ID 09 mapping. The two
+confirmations independently establish Loop for two distinct controls.
 
 Consequences:
-- Code 2 = Loop is resolved.
+- Layer ID 09 code 2 = Loop is resolved.
 - Code 1 remains an Alter candidate based on documented menu order; it is
   not independently confirmed.
 - Code 5 remains a strong RoundRobin candidate from the paired-layer
   CUSTOM DRUMS example and Alesis FAQ behavior.
 - Code 0 remains the OneShot candidate based on its dominant default use.
-- The Lenny Kravitz kit's all-Loop setting can be used as a known-reference
-  kit for further analysis, but only assigned layers have an audible sample.
 
 The Verse layer also stores Layer ID 19 = 1. Alesis documents that Loop
 forces Mono, which is consistent with ID 19 = Poly/Mono and 1 = Mono.
