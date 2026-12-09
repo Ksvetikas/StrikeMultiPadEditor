@@ -43,8 +43,8 @@ public sealed class StrikeParameter
             if (!IsKiti && Id == 0x19)
                 return Value switch
                 {
-                    0 => "0 (Poly/Mono or layer-state candidate; mapping unresolved)",
-                    1 => "1 (Poly/Mono or layer-state candidate; mapping unresolved)",
+                    0 => "0 (Poly/Mono candidate; polarity unresolved)",
+                    1 => "1 (Poly/Mono candidate; polarity unresolved)",
                     _ => $"{Value} (unknown binary option)"
                 };
             return Value.ToString();
