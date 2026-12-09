@@ -630,8 +630,9 @@ Alesis' RoundRobin paired-layer rule does not specify the Poly/Mono enum
 value.
 
 The full Lenny Kravitz layer dump is available. Its assigned code-2 layer
-is sample Verse (KITI position 1, Layer A); its assigned code-1 layer is
-BigBen (KITI position 6, Layer A). Both store Layer ID 19 = 1, as do the
+is sample Verse (KITI position 0, Layer A; displayed as KITI RECORD 1 in the
+text export); its assigned code-1 layer is BigBen (KITI position 5, Layer A;
+displayed as KITI RECORD 6). Both store Layer ID 19 = 1, as do the
 other two assigned Lenny layers (TRAIMO~1 and Bongo Small _02). This
 confirms the sample context, but still does not distinguish Poly/Mono from
 an assigned/enabled-layer flag. Keep ID 19 and its 0/1 polarity unresolved.
@@ -734,14 +735,14 @@ remains the strongest candidate for Layer ID 09 code 5.
 ## Lenny Kravitz assigned-layer cross-check (Backup005)
 
 The repository's full Lenny Kravitz layer dump was re-read. It contains
-four assigned Layer A samples:
+four assigned Layer A samples (KITI positions below are zero-based; the text\nexport labels the first record as KITI RECORD 1):
 
 | KITI position | Sample | Reference | Playback Mode ID 09 | Layer ID 19 |
 |---:|---|---|---:|---:|
-| 1 | Verse | 1F 77 | 2 | 1 |
-| 6 | BigBen | 1A E6 | 1 | 1 |
-| 8 | TRAIMO~1 | 1F 8B | 0 | 1 |
-| 10 | Bongo Small _02 | 1E DF | 0 | 1 |
+| 0 | Verse | 1F 77 | 2 | 1 |
+| 5 | BigBen | 1A E6 | 1 | 1 |
+| 7 | TRAIMO~1 | 1F 8B | 0 | 1 |
+| 9 | Bongo Small _02 | 1E DF | 0 | 1 |
 
 All corresponding Layer B records are unassigned. Verse also has auxiliary
 byte +05 = 1; the other assigned samples have +05 = 0. This is a useful
