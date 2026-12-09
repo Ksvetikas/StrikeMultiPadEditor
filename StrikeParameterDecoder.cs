@@ -37,7 +37,7 @@ public sealed class StrikeParameter
                     0 => "0 (OneShot candidate; common default)",
                     5 => "5 (RoundRobin; strong candidate)",
                     1 => "1 (Alter candidate; menu-order inference)",
-                    2 => "2 (Loop candidate; menu-order inference)",
+                    2 => "2 (Loop; confirmed on Lenny Kravitz)",
                     _ => $"{Value} (unknown Playback Mode code)"
                 };
             if (!IsKiti && Id == 0x19)
@@ -132,7 +132,7 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Layer volume",
             0x02 => "Layer pan (candidate)",
-            0x09 => "Playback Mode (candidate)",
+            0x09 => "Playback Mode (code 2 = Loop confirmed)",
             0x10 => "Unidentified layer parameter (not the velocity-zone low byte)",
             0x19 => "Poly/Mono candidate (assignment-flag alternative weakened; polarity unresolved)",
             0x1A => "Fade setting A (candidate)",
@@ -172,9 +172,9 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
             0x02 => "Layer pan candidate only; all 3,168 records store 15 with metadata 00 20, so this backup has no variation to prove the control mapping",
-            0x09 => "Playback Mode candidate strengthened by the exact firmware 1.3 UI label \"Playback Mode:\". 3,148 records store code 0, 17 store code 1, one stores code 2, and two store code 5. Code 5 is a strong RoundRobin candidate because both assigned layers in CUSTOM DRUMS position 6 carry code 5, matching Alesis' paired-layer rule. Code 0 is the common default and a OneShot candidate. Codes 1 and 2 tentatively align with Alter and Loop in the manual's menu order. The new Lenny Kravitz export identifies code 1 on sample BigBen and code 2 on sample Verse; the Verse layer also has auxiliary byte +05 = 1, a possible Loop-related flag. This single correlation supports but does not prove code 2=Loop; code 1=Alter remains a menu-order inference",
+            0x09 => "Playback Mode candidate strengthened by the exact firmware 1.3 UI label \"Playback Mode:\". 3,148 records store code 0, 17 store code 1, one stores code 2, and two store code 5. Code 5 is a strong RoundRobin candidate because both assigned layers in CUSTOM DRUMS position 6 carry code 5, matching Alesis' paired-layer rule. Code 0 is the common default and a OneShot candidate. Code 2 = Loop is confirmed by the user's device knowledge that all pads in the Lenny Kravitz kit use Loop; its assigned Verse layer stores code 2. Code 1 remains an Alter candidate based on menu order, not independently confirmed",
             0x10 => "Unidentified layer parameter. The firmware label \"Velocity Low:\" is better matched to byte +02 in the four-byte layer header, which directly precedes the high-bound byte and forms observed velocity zones. Layer parameter ID 10 is always 0 with metadata 00 7F in Backup005; do not label it Velocity Low",
-            0x19 => "Poly/Mono is now the stronger candidate: firmware 1.3 contains the exact label \"Poly/Mono:\" and metadata 00 01 fits two choices. Crucially, both complete KITC dumps contain many unassigned layers with value 1 (CUSTOM DRUMS: 21; Lenny Kravitz: 28), so value 1 is not simply an assigned-layer flag. The 47 zero values in the full backup remain confined to one Empty KITH template. Lenny Kravitz Verse (Playback Mode code 2, tentatively Loop) also stores 1; Alesis says Loop forces Mono, which is consistent with 1=Mono if code 2 is Loop. ID mapping and 0/1 polarity are not yet proven",
+            0x19 => "Poly/Mono is now the stronger candidate: firmware 1.3 contains the exact label \"Poly/Mono:\" and metadata 00 01 fits two choices. Crucially, both complete KITC dumps contain many unassigned layers with value 1 (CUSTOM DRUMS: 21; Lenny Kravitz: 28), so value 1 is not simply an assigned-layer flag. The 47 zero values in the full backup remain confined to one Empty KITH template. Lenny Kravitz Verse (Playback Mode code 2 = confirmed Loop) also stores 1; Alesis says Loop forces Mono, which is consistent with 1=Mono if code 2 is Loop. ID mapping and 0/1 polarity are not yet proven",
             0x1A => "Fade In/Out pair candidate; firmware contains exact labels \"Fade In:\" and \"Fade Out:\". Metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
             0x1B => "Fade In/Out pair candidate; firmware contains exact labels \"Fade In:\" and \"Fade Out:\". metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
             0x1C => "Priority candidate strengthened by the exact firmware 1.3 UI label \"Priority:\". all 3,168 layers store 0 with metadata 00 02. The metadata matches the three documented Low/Medium/High choices; 0 may be Low, but no non-default value is present to confirm the mapping",
