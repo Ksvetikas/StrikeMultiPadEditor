@@ -962,3 +962,36 @@ The Verse layer also stores Layer ID 19 = 1. Alesis documents that Loop
 forces Mono, which is consistent with ID 19 = Poly/Mono and 1 = Mono.
 This strengthens that interpretation, but does not independently prove
 the binary ID mapping or polarity.
+
+
+## Official Alesis playback-mode cross-check (2026-12-09)
+
+Alesis' official Strike MultiPad FAQ explicitly lists four per-layer
+Playback Mode choices and describes their behavior:
+- OneShot: play to the end.
+- Alter: hit once to start, hit again to stop.
+- Loop: hit once to start the loop, hit again to stop.
+- RoundRobin: alternate successive hits between Layer A and Layer B.
+
+The FAQ also says setting one layer to RoundRobin automatically sets the
+other layer to RoundRobin; changing one layer away from RoundRobin makes
+the other default to OneShot (Mono). The same paired-layer behavior is
+described in Alesis' support article about consecutive hits changing
+sounds.
+
+Official references:
+- https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+- https://support.alesis.com/support/solutions/articles/69000824910-strike-multipad-sound-is-changing-on-consecutive-hits-to-a-pad-
+
+This independent documentation strengthens the Layer ID 09 interpretation:
+- Code 2 = Loop is directly confirmed by the user's device confirmation
+  for the Verse sample.
+- Code 5 remains a strong RoundRobin candidate because both assigned
+  layers in CUSTOM DRUMS KITI position 5 contain code 5, exactly matching
+  Alesis' automatic paired-layer RoundRobin rule.
+- Code 0 is the OneShot candidate because it is overwhelmingly common.
+- Code 1 is the Alter candidate, but its numeric assignment is not proven.
+
+The FAQ confirms the four mode names and behaviors, not the numeric codes.
+Do not mark codes 0, 1, or 5 as resolved without a controlled device
+setting cross-check or another direct binary example.
