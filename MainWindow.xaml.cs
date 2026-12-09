@@ -287,7 +287,7 @@ public partial class MainWindow : Window
         if (!layer.IsAssigned)
             return "Unassigned";
 
-        return $"{layer.SampleName} [{layer.SampleReference}]";
+        return $"{layer.SampleName} [{layer.SampleReference}] — velocity {layer.VelocityRangeText}";
     }
 
     private static string FormatParameter(
