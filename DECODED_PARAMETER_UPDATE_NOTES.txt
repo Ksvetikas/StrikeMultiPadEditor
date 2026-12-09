@@ -956,7 +956,7 @@ Consequences:
   not independently confirmed.
 - Code 5 remains a strong RoundRobin candidate from the paired-layer
   CUSTOM DRUMS example and Alesis FAQ behavior.
-- Code 0 remains the OneShot candidate based on its dominant default use.
+- Code 0 is not confirmed as OneShot. The user's Lenny Kravitz confirmation applies to pad-level KITI ID 13, not this sample-level layer field; retain OneShot as an unverified candidate based on its dominant default use.
 
 The Verse layer also stores Layer ID 19 = 1. Alesis documents that Loop
 forces Mono, which is consistent with ID 19 = Poly/Mono and 1 = Mono.
