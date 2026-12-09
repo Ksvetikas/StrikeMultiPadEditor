@@ -163,7 +163,7 @@ public static class StrikeParameterDecoder
                 0x14 => "All records store 0 with metadata 00 0D. The 14-value domain is close to, but does not exactly match, the documented Control Mode choices; weak candidate only",
                 0x15 => "Sound On/Off candidate strengthened by the firmware 1.3 UI label \"Sound:\". Metadata 00 01 gives two states; Backup005 stores only 0, so the ID and polarity are not device-verified",
                 0x17 => "Play Beat / Stop Beat pair candidate strengthened by firmware 1.3 UI labels. ID 0E and ID 17 both store 40 with metadata 00 10; which ID is Play versus Stop is unknown",
-                0x16 => "Kit FX Level candidate strengthened by the exact firmware 1.3 UI label \"Kit FX Level:\". 1,581 records store 40 and three store 0; metadata is 00 7F. The three exceptions include two CUSTOM DRUMS positions and one Empty KITC position; binary ID remains unverified"
+                0x16 => "Kit FX Level candidate strengthened by the exact firmware 1.3 UI label \"Kit FX Level:\". 1,581 records store 40 and three store 0; metadata is 00 7F. The three exceptions include two CUSTOM DRUMS positions and one Empty KITC position; binary ID remains unverified",
                 _ => "Unknown"
             };
         }
