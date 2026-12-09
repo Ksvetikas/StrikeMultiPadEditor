@@ -778,9 +778,7 @@ proving the ID association:
   contains the exact "Playback Mode:" label. The code meanings remain
   tentative: code 5 is the strongest RoundRobin candidate; code 0 is a
   OneShot candidate; codes 1 and 2 remain unverified menu-order inferences.
-- Layer ID 10 is a stronger Velocity Low candidate because the firmware
-  contains "Velocity Low:". Its all-zero values and metadata 00 7F still
-  prevent confirmation.
+- Layer ID 10 is not assigned to Velocity Low. The firmware label is better matched to layer-header byte +02; ID 10 remains unidentified.
 - Layer IDs 1A and 1B are stronger Fade In/Fade Out pair candidates because
   both exact labels exist and both IDs carry metadata 00 64. Their order
   and mapping are unknown because all stored values are zero.
@@ -794,7 +792,7 @@ proving the ID association:
 - Firmware also contains "Velocity High:", but Layer ID 18 remains
   unidentified: all records store zero with metadata 00 FF, which does not
   cleanly match the documented 0-127 velocity range. Do not assign ID 18
-  to Velocity High from the label alone.
+  to Velocity High from the label alone. The high bound is stored in layer-header byte +03.
 
 The same firmware block includes "Logo Mode:", "Sync Mode:", and "Retrigger:"
 as well as the LED color and beat labels. This reinforces the caution around
