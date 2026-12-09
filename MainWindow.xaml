@@ -536,7 +536,7 @@
                                             Binding="{Binding SampleName}"
                                             Width="*"/>
 
-                                        <DataGridTextColumn Header="Velocity Range (candidate)"
+                                        <DataGridTextColumn Header="Velocity Zone (bytes +02 / +03)"
                                             Binding="{Binding VelocityRangeText}"/>
 
                                         <DataGridTextColumn Header="Byte +09 (unidentified)"
