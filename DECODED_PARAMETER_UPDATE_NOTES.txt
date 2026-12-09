@@ -918,6 +918,25 @@ Use "Poly/Mono candidate; polarity unresolved" until a controlled device
 edit or another independently decoded record confirms the setting.
 
 
+## Pad-level Play Mode ID 13 — code 0 confirmed as Loop (2026-12-09)
+
+The user clarifies that the statement "all pads in the Lenny Kravitz kit
+are set to Loop" refers to the pad-level Play Mode control, not the
+sample-level Playback Mode control.
+
+The exact firmware UI label "Play Mode:" supports KITI ID 13 as the
+pad-level field. Every KITI record in Backup005 stores ID 13 value 0.
+Because the user identifies the Lenny Kravitz pad-level setting as Loop,
+this confirms KITI ID 13 code 0 = Loop.
+
+Keep this separate from Layer ID 09, which is the per-sample Playback
+Mode field. The Verse layer's ID 09 value 2 = Loop is a separate,
+independently user-confirmed mapping. The two Loop values are not
+contradictory: one is pad-level and one is sample-level.
+
+Only KITI ID 13 code 0 is confirmed. Do not infer the meanings or order
+of codes 1–7 from the firmware resource list alone.
+
 ## Playback Mode ID 09 — code 2 confirmed as Loop (2026-12-09)
 
 The user confirms from the Strike MultiPad that all pads in the Lenny
