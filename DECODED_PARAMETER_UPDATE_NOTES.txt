@@ -833,3 +833,55 @@ supported by evidence. This change wires the already-existing parameter
 decoder into the UI; it does not make candidate meanings or enum values
 confirmed. The change has not been compiled or run on Windows in this
 environment; verify with Build-StrikeEditor.bat.
+
+
+## Velocity-zone fields confirmed in the layer header (2026-12-09)
+
+The first four bytes at the start of each 0x60-byte layer block have a
+consistent layout across the two available full kit dumps:
+- Bytes +00..+01: two-byte sample reference.
+- Byte +02: lower velocity bound (Velocity Low).
+- Byte +03: upper velocity bound (Velocity High).
+
+This is supported by direct records in both CUSTOM DRUMS and Lenny Kravitz:
+the first four bytes are printed alongside the sample reference and velocity
+range in the layer dumps, and the values agree exactly. Examples include:
+- CUSTOM DRUMS, KITI position 0: Layer A 00–99 and Layer B 100–127.
+- CUSTOM DRUMS, KITI position 3: Layer A 00–75 and Layer B 76–127.
+- CUSTOM DRUMS, KITI position 4: Layer A 00–60 and Layer B 101–127
+  (the gap 61–100 is present in the stored ranges; its purpose is unknown).
+- CUSTOM DRUMS, KITI position 7: Layer A 00–70 and Layer B 71–127.
+- Lenny Kravitz, KITI position 0 Layer A: 00–127.
+
+The firmware contains the exact UI labels "Velocity Low:" and
+"Velocity High:". These are a much better match for header bytes +02/+03
+than for parameter-table IDs 10 and 18. The editor's layer grid now labels
+the field as "Velocity Zone (bytes +02 / +03)", and the inspector appends
+the decoded velocity range to each assigned sample name.
+
+Consequently, do not identify Layer parameter ID 10 as Velocity Low:
+ID 10 stores 0 with metadata 00 7F in the examined Backup005 layers.
+Layer ID 18 remains unidentified; its all-zero value and metadata 00 FF
+do not establish Velocity High. The actual low/high values are in the
+four-byte layer header, outside the 22-entry parameter table.
+
+Cross-check of the two complete layer dumps:
+- CUSTOM DRUMS: 11 assigned layers; all have Layer ID 19 = 1.
+  Playback Mode code 5 occurs on both assigned layers at zero-based
+  KITI position 5 (HHZ1 14OT a and FunkHH SoftClsd 4).
+- Lenny Kravitz: 4 assigned layers; all have Layer ID 19 = 1.
+  Playback Mode code 2 is on Verse (position 0, auxiliary byte +05 = 1);
+  code 1 is on BigBen (position 5, auxiliary byte +05 = 0);
+  code 0 is on TRAIMO~1 and Bongo Small _02.
+- Across these 15 assigned layers, ID 19 is always 1. This is consistent
+  with an assigned-layer/state flag, but it does not rule out Poly/Mono
+  being set to a common default. Keep the ID unresolved.
+- Code 5 on both CUSTOM DRUMS hi-hat layers is useful evidence for the
+  RoundRobin candidate. Code 1 on BigBen and code 2 on Verse give sample
+  context, but no audible test or independent metadata confirms Alter/Loop.
+
+The full layer dump text files were generated before the latest decoder
+wording updates, so their embedded confidence prose can be stale. Use the
+current StrikeParameterDecoder.cs descriptions and this analysis note for
+current interpretation. The original raw values in those dumps remain the
+source observations.
