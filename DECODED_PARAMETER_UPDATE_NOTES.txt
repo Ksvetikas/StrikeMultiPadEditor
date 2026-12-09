@@ -673,10 +673,13 @@ Cross-reference implications for KITI candidates:
   now have exact matching firmware UI labels in addition to the prior
   Backup005 value/range evidence. They remain candidate binary-ID mappings
   until confirmed by controlled device edits.
-- ID 0C is a stronger Sync Group candidate: firmware contains "Sync Group:"
-  and Backup005 metadata 00 10 fits Off plus groups 1-16. The firmware also
-  contains "Logo Color:", "Stop Color:", and "Play Color:", so a color-related
-  interpretation is not completely excluded.
+- ID 0C remains unresolved between Sync Group and LED Color. Backup005
+  stores value 0 with metadata 00 10 (17 possible codes). The manual lists
+  Sync Group as Off plus groups 1-16, and lists exactly 17 choices for each
+  of Logo Color, Play Color, and Stop Color. Firmware 1.3 contains all four
+  exact labels. Both interpretations fit the stored range and default;
+  Backup005 has no non-default value to distinguish them. Do not prefer
+  Sync Group based on the metadata or label presence alone.
 - IDs 0E and 17 remain a paired Play Beat / Stop Beat candidate. Firmware
   contains both exact labels; both IDs have identical Backup005 tuples
   (value 40, metadata 00 10), so the ordering cannot yet be assigned.
@@ -994,3 +997,32 @@ This independent documentation strengthens the Layer ID 09 interpretation:
 The FAQ confirms the four mode names and behaviors, not the numeric codes.
 Do not mark codes 0, 1, or 5 as resolved without a controlled device
 setting cross-check or another direct binary example.
+
+
+## KITI ID 0C — Sync Group versus LED Color (2026-12-09)
+
+A closer cross-check against the manual shows that the 00 10 metadata does
+not favor Sync Group over LED Color:
+
+- Sync Group has 17 choices: Off and groups 1–16.
+- Logo Color has 17 choices.
+- Play Color has 17 choices.
+- Stop Color has 17 choices.
+
+The manual lists the same 17-color sequence for the three colour settings:
+Red, Coral, Deep Pink, Light Pink, Magenta, Purple, Plum, Blue, Sky Blue,
+Cyan, Aquamarine, Lime, Green, Yellow, Orange, Orange Red, White.
+
+Firmware 1.3 part 0009 contains the exact resource labels:
+"Sync Group:", "Logo Color:", "Stop Color:", and "Play Color:".
+They occur in one contiguous resource-label block, so their presence proves
+these controls exist but does not map any one label to KITI ID 0C.
+
+Backup005 stores ID 0C value 0 with metadata 00 10 throughout the examined
+KITI records. Value 0 is compatible with Sync Group Off and also with the
+first entry in a colour list. There are no non-default records to compare.
+
+Conclusion: retain KITI ID 0C as "Sync Group / LED Color — unresolved".
+A controlled device edit followed by a fresh backup is needed to identify
+the field. Change only one of these controls, save a backup, and compare
+the KITI ID 0C value; ideally repeat with a different colour or Sync Group.
