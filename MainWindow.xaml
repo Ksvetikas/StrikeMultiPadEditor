@@ -501,7 +501,7 @@
                                            FontWeight="Bold"
                                            Margin="0,0,0,8"/>
 
-                                <TextBlock Text="Raw fields extracted from each KITI record. A/B assignments are provisional."
+                                <TextBlock Text="Select a row to inspect decoded KITI settings and both A/B layer records. Physical pad mapping remains unverified."
                                            Foreground="{StaticResource MutedBrush}"
                                            TextWrapping="Wrap"
                                            Margin="0,0,0,10"/>
