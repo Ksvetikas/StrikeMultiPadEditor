@@ -147,6 +147,7 @@ public partial class MainWindow : Window
         KitTypeText.Text = kit.KitType;
         KitOffsetText.Text = $"0x{kit.RecordOffset:X8}";
 
+        CandidateLayerGrid.SelectedIndex = -1;
         _candidateLayers.Clear();
 
         foreach (CandidateLayer layer in CandidateLayerDecoder.Decode(kit))
@@ -184,8 +185,11 @@ public partial class MainWindow : Window
         }
 
         ClearPadParameterDisplay(
-            "Select one of the nine physical pads. " +
-            "Pad parameter decoding is still in progress.");
+            "Select a candidate layer row to inspect stored KITI and layer parameters. " +
+            "The physical-pad-to-KITI mapping is not yet established.");
+
+        if (_candidateLayers.Count > 0)
+            CandidateLayerGrid.SelectedIndex = 0;
 
         StatusText.Text =
             $"Selected {kit.FileName} | " +
@@ -201,6 +205,7 @@ public partial class MainWindow : Window
         KitTypeText.Text = "—";
         KitOffsetText.Text = "—";
 
+        CandidateLayerGrid.SelectedIndex = -1;
         _candidateLayers.Clear();
 
         ClearPadParameterDisplay("Select a kit to begin.");
@@ -229,6 +234,73 @@ public partial class MainWindow : Window
         WaveBVolumeText.Text = "—";
         WaveBPanText.Text = "—";
         WaveBPlaybackText.Text = "—";
+    }
+
+    private void CandidateLayerGrid_SelectionChanged(
+        object sender,
+        System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (CandidateLayerGrid.SelectedItem is not CandidateLayer selectedLayer)
+            return;
+
+        CandidateLayer? waveA = _candidateLayers.FirstOrDefault(
+            layer => layer.RecordNumber == selectedLayer.RecordNumber &&
+                     layer.LayerName == "Layer A");
+
+        CandidateLayer? waveB = _candidateLayers.FirstOrDefault(
+            layer => layer.RecordNumber == selectedLayer.RecordNumber &&
+                     layer.LayerName == "Layer B");
+
+        PadParameterTitle.Text =
+            $"KITI record #{selectedLayer.RecordNumber} " +
+            $"(zero-based position {selectedLayer.RecordNumber - 1}) — " +
+            selectedLayer.LayerName;
+
+        PadParameterStatusText.Text =
+            "Stored KITI and layer fields decoded. Physical pad mapping remains unverified.";
+
+        PadSensitivityText.Text =
+            FormatParameter(selectedLayer.PositionParameters, 0x11);
+        PadCurveText.Text =
+            FormatParameter(selectedLayer.PositionParameters, 0x09);
+        PadThresholdText.Text =
+            FormatParameter(selectedLayer.PositionParameters, 0x12);
+        PadFixedLevelText.Text =
+            FormatParameter(selectedLayer.PositionParameters, 0x10);
+
+        WaveASampleText.Text = FormatSample(waveA);
+        WaveAVolumeText.Text = FormatParameter(waveA?.LayerParameters, 0x00);
+        WaveAPanText.Text = FormatParameter(waveA?.LayerParameters, 0x02);
+        WaveAPlaybackText.Text = FormatParameter(waveA?.LayerParameters, 0x09);
+
+        WaveBSampleText.Text = FormatSample(waveB);
+        WaveBVolumeText.Text = FormatParameter(waveB?.LayerParameters, 0x00);
+        WaveBPanText.Text = FormatParameter(waveB?.LayerParameters, 0x02);
+        WaveBPlaybackText.Text = FormatParameter(waveB?.LayerParameters, 0x09);
+    }
+
+    private static string FormatSample(CandidateLayer? layer)
+    {
+        if (layer == null)
+            return "Layer data unavailable";
+
+        if (!layer.IsAssigned)
+            return "Unassigned";
+
+        return $"{layer.SampleName} [{layer.SampleReference}]";
+    }
+
+    private static string FormatParameter(
+        IEnumerable<StrikeParameter>? parameters,
+        byte id)
+    {
+        StrikeParameter? parameter =
+            parameters?.FirstOrDefault(item => item.Id == id);
+
+        if (parameter == null)
+            return "Not present";
+
+        return $"{parameter.DisplayValue} — {parameter.Meaning}";
     }
 
     // ---------------------------------------------------------
@@ -309,13 +381,15 @@ public partial class MainWindow : Window
                 ? "Trigger input"
                 : "Foot control";
 
+        CandidateLayerGrid.SelectedIndex = -1;
+        ClearPadParameterDisplay(
+            isPad
+                ? "Physical pad-to-KITI mapping is not established. Select a candidate layer row below to inspect stored values."
+                : "This control is not one of the nine physical pads.");
+
         PadParameterTitle.Text = isPad
             ? positionName.ToUpperInvariant()
             : "No physical pad selected";
-
-        PadParameterStatusText.Text = isPad
-            ? "Pad selected — parameter values are not yet decoded."
-            : "This control is not one of the nine physical pads.";
 
         StatusText.Text =
             $"Selected hardware position: {positionName}";
