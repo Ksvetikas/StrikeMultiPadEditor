@@ -143,7 +143,7 @@
                             Margin="4"
                             Padding="10,6"/>
                     <Button x:Name="ExportBinaryTextButton"
-                            Content="EXPORT BINARY AS TEXT"
+                            Content="EXPORT FILE AS TEXT"
                             Click="ExportBinaryText_Click"
                             Background="#426B55"
                             Margin="4"
