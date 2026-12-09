@@ -632,3 +632,72 @@ the repository does not contain its full layer dump. Therefore ID 19 cannot
 currently be used to verify the tentative code-2=Loop mapping. A controlled
 device edit or the missing Lenny Kravitz layer data is needed. Keep both
 ID 19's label and its 0/1 meaning marked as candidates/unresolved.
+
+
+## Firmware 1.3 cross-reference (2026-12-09)
+
+The converted firmware resource is LDST_UPD.DAT from release
+Strike-Multipad-Feature-Update-v1_3. Its text export manifest reports
+11,726,944 source bytes and SHA-256
+835F3EE81DD1F3CC37D08FD37F4818AF971845998F6E6AECA2F8C679A2AF546A.
+The firmware contains readable UI/resource strings. These are useful
+independent corroboration for parameter-name candidates, but they do not
+by themselves reveal the binary parameter ID or enum encoding.
+
+Exact firmware UI labels observed:
+- "Curve:"
+- "Threshold:"
+- "Sensitivity:"
+- "Stop Mode:"
+- "Play Mode:"
+- "Sound:"
+- "Sync Group:"
+- "Play Beat:" and "Stop Beat:"
+- "Kit FX Level:"
+- "Fixed Level:"
+- "Kit Level:"
+- "MIDI Note Output:"
+- "Velocity Low:"
+- "Poly/Mono:"
+- "Priority:"
+
+Cross-reference implications for KITI candidates:
+- ID 09 Curve, ID 10 Fixed Level, ID 11 Sensitivity, ID 12 Threshold,
+  ID 0F Stop Mode, ID 13 Play Mode, ID 15 Sound, and ID 16 Kit FX Level
+  now have exact matching firmware UI labels in addition to the prior
+  Backup005 value/range evidence. They remain candidate binary-ID mappings
+  until confirmed by controlled device edits.
+- ID 0C is a stronger Sync Group candidate: firmware contains "Sync Group:"
+  and Backup005 metadata 00 10 fits Off plus groups 1-16. The firmware also
+  contains "Logo Color:", "Stop Color:", and "Play Color:", so a color-related
+  interpretation is not completely excluded.
+- IDs 0E and 17 remain a paired Play Beat / Stop Beat candidate. Firmware
+  contains both exact labels; both IDs have identical Backup005 tuples
+  (value 40, metadata 00 10), so the ordering cannot yet be assigned.
+- The firmware's Play Mode resource strings include OneShot, Loop, Phrase,
+  Pitch Down, Pitch Up, Pitch Change 1, and Pitch Change 2; nearby internal
+  strings include "debug" and Pitch Change 3. This is a useful option-list
+  discovery, but does not establish the numeric enum order in Backup005.
+
+Other firmware resources observed:
+- "KIT FX1", "KIT FX2", "KIT FX3", and "MST FX" confirm the firmware UI
+  exposes three Kit FX slots and a Master FX section.
+- Reverb/effect resource names include basic hall, ballad hall, light hall,
+  piano hall, hall 1-4, stage 1-2, plate 1-2, room 1-3, tunnel,
+  drum theater, drum studio, drum garage, DelayLR, Delay LCR1/2,
+  CROSS DELAY, Tempo Delay, Tempo Echo, and Tempo Cross.
+- Filter labels include Lo-pass, Bd-pass, Hi-pass, -12db, -24db, and -36db.
+- Trigger/input strings include TRIG 1-5, PAD 01-09, HH PDL, AU/MIDI,
+  [FC1], [FC2], [TRIN1]-[TRIN4], plus Head+Rim, 2 Trigger, Velocity,
+  Switch, Normal, Inverse, and Eft Ctrl.
+- Sample-management strings reference Wave_list.lst,
+  wave_list_sort_num.lst, wave_list_sort_name.lst,
+  wave_list_sort_group.lst, .wav and .had resources, and paths under
+  S:\\WAV\\DATA, S:\\WAV\\HEAD, and S:\\WAV\\LIST.
+
+Important limitation:
+The firmware's visible UI labels and resource strings are not a published
+binary schema. The matching labels materially strengthen candidate names,
+but do not prove which KITI ID stores each setting or how each value maps
+to a menu choice. Keep candidate labels and confidence notes in the editor;
+do not silently promote them to confirmed mappings.
