@@ -443,3 +443,45 @@ Sources:
   https://github.com/Ksvetikas/StrikeMultiPadEditor/releases/tag/Strike-Multipad-Feature-Update-v1_3
 - Alesis Strike MultiPad User Guide, page 18:
   https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+
+
+
+## Firmware option-string sequence (2026-12-10)
+
+A further decode of firmware part 0008 found a contiguous, 16-byte-stride
+string sequence at part-relative offsets 0x28E00 through 0x28E40:
+
+| Part-relative offset | String | Candidate zero-based index |
+|---:|---|---:|
+| 0x28E00 | OneShot | 0 |
+| 0x28E10 | Alter | 1 |
+| 0x28E20 | Loop | 2 |
+| 0x28E30 | Downbeat | 3 |
+| 0x28E40 | RoundRobin | 4 |
+
+Part 0008 begins at original firmware offset 0x1C0000, so the sequence
+begins at original file offset 0x1E8E00. The strings are each placed in
+separate 16-byte slots. This is stronger evidence of an ordered option
+resource than the scattered duplicate strings in part 0009.
+
+However, no nearby parameter label or pointer table has yet linked this
+five-entry sequence to a specific field. In particular, do not treat it as
+the numeric enum for layer Playback Mode: the Alesis FAQ documents four
+Playback Modes (OneShot, Alter, Loop, RoundRobin), while this resource list
+also includes Downbeat. The sequence may belong to another playback/beat
+control or a broader UI list. Its index values are therefore candidate
+resource positions, not confirmed stored parameter codes.
+
+The same firmware region also contains the following separate strings after
+the sequence: Hi-hat, FS1-FS4, Mute, Cycle, Random, Together, Hihat. They
+are not part of the five-entry sequence established above.
+
+Part 0009 independently contains the strings `OneShot`, `Alter`,
+`RRobin`, `Loop`, `Mono`, and `Poly` in another
+resource area. These duplicate spellings confirm that the UI resources
+include the relevant mode names, but their scattered positions do not
+establish enum codes.
+
+Source: `Strike-Multipad-Feature-Update-v1_3-LDST_UPD_TextExport/part_0008.b64.txt`
+and `part_0009.b64.txt`; offsets are relative to each decoded 256 KiB
+part unless explicitly stated otherwise.
