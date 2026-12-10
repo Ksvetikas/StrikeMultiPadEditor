@@ -550,3 +550,18 @@ serialized KITI ID 13 values remains unproven. Keep the directly user-confirmed
 mapping KITI ID 13 value 0 = Loop. Do not infer the remaining numeric codes
 from string order. The separate part-0008 list
 (OneShot, Alter, Loop, Downbeat, RoundRobin) also remains unassigned.
+
+
+
+### Follow-up pointer scan across firmware chunks
+
+A direct 32-bit little-endian pointer scan was extended beyond part 0009.
+No references to the Play Mode option-string addresses (runtime-address
+candidates 0x0010F735, 0x0010F741, 0x0010F74D, 0x0010F75C, 0x0010F79C,
+0x0010F7DC, 0x0010F81C, 0x0010F85C, 0x0010F89C) or the nearby parameter-label
+addresses were found in firmware parts 0001-0007 or 0010-0015.
+
+This is only a direct-pointer scan of those chunks; it does not rule out
+relative references, indirect tables, compressed resources, or references in
+the remaining chunks. It does, however, mean there is currently no verified
+cross-chunk pointer trail to assign the eight option strings to KITI ID 13.
