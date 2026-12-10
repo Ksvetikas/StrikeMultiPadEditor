@@ -677,3 +677,32 @@ Current safe conclusion: the 0x1D4C0-0x1D700 region in part 0009 is a
 function-pointer-like registry/table area. It is not a decoded parameter
 descriptor. Do not use it to assign Play Mode enum values; the only confirmed
 KITI ID 13 mapping remains value 0 = Loop.
+
+
+
+### Follow-up: control-flow references to the candidate code targets (2026-12-10)
+
+The ARM branch-immediate instructions in all 45 firmware parts were also
+scanned for direct branch targets matching the addresses stored in the
+0x1D4C0-0x1D700 pointer-like region.
+
+Only one matching direct branch was found among the inspected candidate
+targets:
+
+- Source: runtime address 0x0010F788 (part 0001, file offset 0x0F788).
+- Instruction word: 0x8A000003, a conditional ARM branch (BNE).
+- Destination: runtime address 0x0010F79C (file offset 0x0F79C).
+- The destination bytes are 0xE8BD8038 followed by 0xE12FFF1E, an ARM
+  register-restore/return sequence.
+
+This shows that 0x0010F79C is used as a local control-flow destination inside
+the code region, not merely a string/resource address. The fact that the
+same address also appears as an entry in the part-0009 pointer region means
+that region may contain code labels or dispatch targets, but it does not
+prove a conventional C++ vtable or identify the owning data structure.
+
+No direct ARM branch-immediate targets to the other checked entries were
+found in this scan. This does not rule out indirect branches through the
+table, computed branches, Thumb-state code, or other reference forms.
+The pointer region's owner and purpose remain unresolved; it still has no
+demonstrated relationship to the pad-level Play Mode setting.
