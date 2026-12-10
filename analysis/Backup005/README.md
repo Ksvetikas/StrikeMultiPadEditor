@@ -521,3 +521,32 @@ infer values 1-7 from this string order.
 This region also must not be conflated with the separate part-0008 five-string
 sequence (OneShot, Alter, Loop, Downbeat, RoundRobin), whose target parameter
 is still unknown.
+
+
+
+## Firmware string-reference tracing correction (2026-12-10)
+
+A targeted pointer search was performed around the part-0008 five-label resource
+sequence at part-relative 0x28E00 and the part-0009 Play Mode option strings.
+
+Correction: an earlier apparent 32-bit little-endian hit for 0x00028E00 at
+part-0008 offset 0x1A4E3 is NOT a valid pointer. It is an unaligned false
+positive spanning adjacent 32-bit table entries: the aligned values at
+0x1A4E0 and 0x1A4E4 are 0x0000028C and 0x0000028E. The surrounding data is a
+monotonically increasing 32-bit offset table, not evidence of a reference to
+the option strings. Do not cite that hit as a string reference.
+
+For part 0009, the Play Mode option strings occupy a separate resource region
+from the UI parameter labels (for example, "Play Mode:" at 0x21507 and
+"Playback Mode:" at 0x214E2). A targeted search for direct 32-bit pointers to
+the option strings and those labels within part 0009 found no direct matches.
+A few 16-bit fragments occur in unrelated code/data contexts and do not
+establish a mapping.
+
+Current conclusion: firmware 1.3 contains the eight apparent pad Play Mode
+labels (OneShot, Loop, Phrase, Pitch Down, Pitch Up, Pitch Change 1/2/3),
+but the binary link from that list to the "Play Mode:" UI control and the
+serialized KITI ID 13 values remains unproven. Keep the directly user-confirmed
+mapping KITI ID 13 value 0 = Loop. Do not infer the remaining numeric codes
+from string order. The separate part-0008 list
+(OneShot, Alter, Loop, Downbeat, RoundRobin) also remains unassigned.
