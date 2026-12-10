@@ -395,3 +395,51 @@ previous parameter distributions: Layer ID 09 has values 0/1/2/5 in
 3,148/17/1/2 records, while Layer ID 19 has 3,121 values of 1 and 47
 values of 0. The earlier 47-zero KITH-template pattern is therefore
 consistent with the complete per-layer count.
+
+
+
+## Firmware 1.3 parameter-label cross-check (2026-12-10)
+
+The reversible text export of the authoritative `LDST_UPD.DAT` release
+was decoded at firmware part 0009 (original-file offset 0x200000). A contiguous
+resource-string table contains the following exact labels:
+
+- `Playback Mode:` at part offset 0x214E2
+- `Poly/Mono:` at 0x2176F
+- `Fade In:` at 0x2169E
+- `Fade Out:` at 0x218B5
+- `Prior:` at 0x21822 and `Priority:` at 0x21938
+- `Velocity High:` at 0x215CE and `Velocity Low:` at 0x21920
+
+These are UI/resource strings, not binary parameter-ID tables. Their proximity
+in the resource block does not establish a numeric ID mapping. The presence
+of both `Prior:` and `Priority:` suggests two display/resource
+variants, so neither should be mistaken for an additional parameter.
+
+The official Alesis User Guide independently documents:
+- Fade In and Fade Out: Off or 1-100%.
+- Prior: Low, Medium, High.
+- Poly/Mono: Mono or Poly; Loop playback automatically forces Mono.
+- Playback Mode: OneShot, Alter, Loop, RoundRobin.
+
+This improves the candidate assessment:
+- Layer ID 1A / 1B remain the Fade In / Fade Out pair candidates. Their
+  metadata maximum 0x64 (100) matches the documented 1-100% ceiling, with
+  zero plausibly representing Off. The order remains unknown because both
+  values are zero in Backup005.
+- Layer ID 1C remains the strongest Priority candidate: metadata 00 02
+  represents three possible values (0-2), matching Low/Medium/High. All
+  Backup005 values are zero, so the code-to-label mapping is unknown.
+- Layer ID 19 remains a Poly/Mono candidate, but its binary value polarity
+  is not resolved. Alesis documents that Loop automatically sets Mono;
+  this is relevant context, not proof that ID 19 value 1 means Mono.
+- The distinct `Playback Mode:` label supports keeping layer ID 09
+  separate from KITI-level pad `Play Mode:` ID 13.
+
+No decoder labels or numeric enum mappings were changed from this pass.
+
+Sources:
+- Firmware 1.3 release/export manifest:
+  https://github.com/Ksvetikas/StrikeMultiPadEditor/releases/tag/Strike-Multipad-Feature-Update-v1_3
+- Alesis Strike MultiPad User Guide, page 18:
+  https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
