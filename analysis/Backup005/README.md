@@ -596,3 +596,49 @@ At `0x0F680` the data begins with structured numeric fields and a compact group 
 This is a genuine indirect-reference lead, but not yet a parameter mapping. The table at `0x1D500` has not been proven to be the `Play Mode:` control's option table; one pointer lands inside `Phrase`, and the block includes additional metadata/records whose field meanings are not decoded. It therefore does not justify assigning any new numeric codes to KITI ID 13. The only confirmed stored mapping remains KITI ID 13 value 0 = Loop, based on the user's device confirmation.
 
 Next step: trace the code/data structure that owns the pointer table at `0x1D500` and compare its neighboring pointer groups with other UI controls' option resources. In particular, determine whether the pointer group is indexed by a control descriptor or is part of a general resource registry.
+
+
+
+### Correction: pointer-table targets are firmware code, not Play Mode resources (2026-12-10)
+
+The earlier interpretation of the pointer group at part-0009 offset 0x1D500
+was incorrect. It treated each pointer target as an offset within the currently
+inspected 256 KiB chunk. Firmware pointers instead address the whole firmware
+image using the observed base 0x00100000: subtracting that base gives the
+absolute firmware-file offset, not a part-relative offset.
+
+The target addresses were checked in the correct chunks:
+
+| Pointer stored at part-0009 offset | Pointer value | Absolute firmware-file offset | Chunk location | Inspection |
+|---:|---:|---:|---|---|
+| 0x1D500 | 0x0010F680 | 0x0F680 | part 0001 +0x0F680 | ARM machine code |
+| 0x1D504 | 0x0010F0B4 | 0x0F0B4 | part 0001 +0x0F0B4 | ARM machine code |
+| 0x1D508 | 0x0010F754 | 0x0F754 | part 0001 +0x0F754 | ARM machine code |
+| 0x1D510 | 0x0010F79C | 0x0F79C | part 0001 +0x0F79C | ARM machine code |
+| 0x1D51C | 0x0016F69C | 0x6F69C | part 0002 +0x2F69C | ARM machine code |
+| 0x1D520 | 0x0016F844 | 0x6F844 | part 0002 +0x2F844 | ARM machine code |
+| 0x1D524 | 0x0016FA1C | 0x6FA1C | part 0002 +0x2FA1C | ARM machine code |
+
+The surrounding table also contains further pointers into firmware code and
+data regions. The inspected targets are executable ARM instruction sequences,
+not strings or the option metadata previously assumed. In particular,
+0x0010F754 does NOT point to the `Phrase` string: that string is in part 0009
+at part-relative 0x0F74D, whose absolute file offset is 0x20F74D. These are
+different locations despite the matching low-order hexadecimal digits.
+
+Therefore, the 0x1D500 region is more plausibly a function-pointer/dispatch
+table or related code registry. Its exact owner and role remain unknown.
+It is not a verified Play Mode option table and provides no mapping for
+KITI ID 13. The earlier section titled "Play Mode resource block and
+pointer-table lead" should be read as superseded by this correction: the
+nearby strings in part 0009 are not the targets of these pointers.
+
+The eight option labels in part 0009 (OneShot, Loop, Phrase, Pitch Down,
+Pitch Up, Pitch Change 1/2/3) remain observed strings, but the link from
+those strings to the serialized KITI ID 13 field is still unproven. The
+only confirmed stored mapping remains KITI ID 13 value 0 = Loop, from the
+user's device confirmation.
+
+This correction was based on decoding firmware parts 0001, 0002, and 0009
+from the repository's reversible text export and inspecting the pointer
+targets at their absolute file offsets.
