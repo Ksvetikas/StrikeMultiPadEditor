@@ -642,3 +642,38 @@ user's device confirmation.
 This correction was based on decoding firmware parts 0001, 0002, and 0009
 from the repository's reversible text export and inspecting the pointer
 targets at their absolute file offsets.
+
+
+
+### Follow-up: corrected full-firmware search for the table address (2026-12-10)
+
+The earlier quick search for references to the table address used a malformed
+hex value and is superseded by this corrected scan.
+
+Using the observed image-base convention, the part-0009 table at file offset
+0x21D500 corresponds to runtime address 0x0031D500. A byte-level search was
+run over all 45 decoded firmware parts (the complete 11,726,944-byte
+LDST_UPD.DAT export) for little-endian 32-bit values in the surrounding
+address range 0x0031D4C0-0x0031D700. The scan checked aligned and unaligned
+positions.
+
+- No direct absolute-address references to the table region were found in
+  any of the 45 parts.
+- This includes parts 0001-0008, 0010-0045; part 0009 itself was also checked.
+- The table entries themselves remain a dense series of addresses whose
+  targets decode as ARM instruction sequences in the inspected target chunks.
+  Several neighboring groups share repeated callback-like addresses, and
+  some entries are null or point to a common address (for example 0x000BCBC0).
+- This pattern is consistent with one or more function-pointer/dispatch
+  tables, but the exact object, owner, and grouping semantics are not known.
+
+The absence of a direct 32-bit address reference does not prove that the table
+is unused or unreachable. Code may form the address with ARM immediate
+instructions, PC-relative addressing, a relative offset, or an intermediate
+pointer. Those cases have not been traced. No connection to the UI label
+`Play Mode:` or to serialized KITI ID 13 has been established.
+
+Current safe conclusion: the 0x1D4C0-0x1D700 region in part 0009 is a
+function-pointer-like registry/table area. It is not a decoded parameter
+descriptor. Do not use it to assign Play Mode enum values; the only confirmed
+KITI ID 13 mapping remains value 0 = Loop.
