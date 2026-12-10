@@ -485,3 +485,39 @@ establish enum codes.
 Source: `Strike-Multipad-Feature-Update-v1_3-LDST_UPD_TextExport/part_0008.b64.txt`
 and `part_0009.b64.txt`; offsets are relative to each decoded 256 KiB
 part unless explicitly stated otherwise.
+
+
+
+## Firmware Play Mode option strings (additional cross-check, 2026-12-10)
+
+Firmware part 0009 contains the following strings in a compact option-resource
+region (part-relative offsets):
+
+| Offset | String |
+|---:|---|
+| 0x0F735 | OneShot |
+| 0x0F741 | Loop |
+| 0x0F74D | Phrase |
+| 0x0F75C | Pitch Down |
+| 0x0F79C | Pitch Up |
+| 0x0F7DC | debug |
+| 0x0F81C | Pitch Change 1 |
+| 0x0F85C | Pitch Change 2 |
+| 0x0F89C | Pitch Change 3 |
+
+The eight non-debug labels match the apparent eight choices previously
+identified for the firmware UI's pad-level Play Mode. The debug string is
+likely internal, but this is not proven. The region begins at original
+firmware offset 0x20F735.
+
+Important constraint: this string order cannot be treated as the stored
+KITI ID 13 numeric order. The user directly confirmed KITI ID 13 value 0
+means Loop on the Lenny Kravitz pads, while this resource region starts with
+OneShot and places Loop second. Therefore either the resource order differs
+from the serialized enum, the list belongs to a different UI/control context,
+or there is another indirection. Keep ID 13 value 0 = Loop confirmed; do not
+infer values 1-7 from this string order.
+
+This region also must not be conflated with the separate part-0008 five-string
+sequence (OneShot, Alter, Loop, Downbeat, RoundRobin), whose target parameter
+is still unknown.
