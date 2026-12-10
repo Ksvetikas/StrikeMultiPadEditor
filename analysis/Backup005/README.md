@@ -338,3 +338,28 @@ or very sparsely assigned, not a complete bank of populated factory kits.
 The two non-empty examples are SONGS 5.0 with one assigned reference
 (1F 9C) and SONGS 7.0 with one assigned reference (1F 83). Their origin
 (user-created versus factory-provided placeholder) is not established.
+
+
+### Follow-up: exact Layer ID 19 pattern in the exceptional KITH template (2026-12-10)
+
+A fresh byte-level recheck of the first three authoritative Backup005 text-export
+parts confirms the exceptional empty KITH template precisely:
+
+- It is directory entry index 41 (zero-based), at FILEH offset 419,904.
+- Its payload header byte at +0x08 is 0x3F; the other 57 KITH templates use
+  0x6E.
+- In each KITI record, the Layer ID 19 value byte is at layer-relative +0x1D
+  (A layer at KITI +0x80, B layer at KITI +0xE0). The preceding byte at each
+  location is 0x19, confirming the parameter ID rather than merely matching
+  an assumed offset.
+- The exceptional template stores value 0 in 47 of these 48 layer positions.
+  The sole exception is KITI position 0, Layer B, which remains value 1.
+- The other 57 KITH templates store value 1 in all 48 positions.
+
+This confirms that the 47 zero values are a coordinated template-wide pattern
+in Layer ID 19, accompanied by a distinct header byte. It strengthens the
+possibility that ID 19 participates in a KITH template/configuration state.
+It does not prove that the field is Poly/Mono, identify the header byte, or
+establish the 0/1 meaning. The exact Poly/Mono UI label and two-state metadata
+still make that a plausible candidate, but a device-side comparison remains
+necessary before treating it as decoded.
