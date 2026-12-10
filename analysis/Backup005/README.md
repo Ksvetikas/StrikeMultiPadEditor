@@ -363,3 +363,35 @@ It does not prove that the field is Poly/Mono, identify the header byte, or
 establish the 0/1 meaning. The exact Poly/Mono UI label and two-state metadata
 still make that a plausible candidate, but a device-side comparison remains
 necessary before treating it as decoded.
+
+
+### Layer-header velocity-zone cross-check (2026-12-10)
+
+A fresh parse of all 70 kit payloads in the first three authoritative
+Backup005 export parts (12 KITC and 58 KITH) rechecked all 3,168 layer
+blocks using the correct per-type KITI start offsets: KITC at payload
++0xE60 and KITH at payload +0x260.
+
+- Layer-header byte +0x02 has values 0, 71, 76, 100, and 101. A value
+  of 0 occurs in 3,164 of 3,168 layers.
+- Layer-header byte +0x03 has values 60, 70, 75, 99, and 127. A value
+  of 127 occurs in 3,164 of 3,168 layers.
+- The eight non-default boundary records form four two-layer velocity
+  splits in CUSTOM DRUMS, at zero-based KITI positions 0, 3, 4, and 7:
+  0-99 / 100-127; 0-75 / 76-127; 0-60 / 101-127; and 0-70 / 71-127.
+  The 0-60 / 101-127 pair leaves a gap from 61 through 100 in the stored
+  ranges; preserve it rather than filling it in during decoding.
+- Firmware 1.3 contains the exact UI labels "Velocity Low:" and
+  "Velocity High:". Together with the 0-127 boundary values and the
+  paired ranges above, this strongly confirms layer-header +0x02 =
+  Velocity Low and +0x03 = Velocity High. These are not parameter IDs
+  0x10 or 0x18 in the layer parameter table.
+- Auxiliary byte +0x05 is 1 in only one of the 3,168 layers (the Lenny
+  Kravitz Verse layer); the other 3,167 store 0. This remains an
+  unexplained auxiliary flag and is not being assigned a meaning.
+
+The corrected parse confirms the full 3,168-layer inventory and the
+previous parameter distributions: Layer ID 09 has values 0/1/2/5 in
+3,148/17/1/2 records, while Layer ID 19 has 3,121 values of 1 and 47
+values of 0. The earlier 47-zero KITH-template pattern is therefore
+consistent with the complete per-layer count.
