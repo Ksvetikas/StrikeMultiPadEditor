@@ -577,3 +577,22 @@ Firmware parts 0016-0027 were fetched from the repository's reversible text expo
 Together with the earlier checked ranges, the current direct-pointer coverage is parts 0001-0007 and 0009-0027, excluding part 0008 (which contains the separate five-string resource sequence). This is specifically a direct 32-bit little-endian scan for the part-0009 string runtime addresses, not a general firmware cross-reference or exhaustive pointer analysis. No references were found in the newly checked parts 0016-0027.
 
 The next useful step is to inspect the part-0009 resource tables and nearby code/data for 16-bit indices, relative offsets, or a table-of-tables relationship. This does not establish any additional numeric mapping for KITI ID 13: the only confirmed value remains 0 = Loop.
+
+
+### Play Mode resource block and pointer-table lead (2026-12-10)
+
+A closer byte-level inspection of firmware part 0009 (decoded from the repository text export) found an aligned 32-bit pointer table at part-relative offset `0x1D500`. Its entries include:
+
+| Table offset | Stored value | Target part offset | What is at the target |
+|---:|---:|---:|---|
+| `0x1D500` | `0x0010F680` | `0x0F680` | Start of a structured data region immediately preceding the Play Mode option strings |
+| `0x1D508` | `0x0010F754` | `0x0F754` | Interior of the `Phrase` string (`Phrase` begins at `0x0F74D`) |
+| `0x1D510` | `0x0010F79C` | `0x0F79C` | Start of `Pitch Up` |
+
+The runtime-address convention is `0x00100000 + part-relative offset` for these observed pointers. The table also contains other addresses and null entries; the three rows above are the relevant references into this option-resource region.
+
+At `0x0F680` the data begins with structured numeric fields and a compact group of 32-bit values. The visible option-resource area begins around `0x0F730`, with bytes `08 10 18 01 02` immediately before the text `OneShot`, followed by `Loop`, `Phrase`, and `Pitch Down`. Later option records include `Pitch Up`, `debug`, and `Pitch Change 1/2/3`, with repeated binary fields between/after labels. This confirms that the strings are embedded in structured resource data rather than being a plain isolated string list.
+
+This is a genuine indirect-reference lead, but not yet a parameter mapping. The table at `0x1D500` has not been proven to be the `Play Mode:` control's option table; one pointer lands inside `Phrase`, and the block includes additional metadata/records whose field meanings are not decoded. It therefore does not justify assigning any new numeric codes to KITI ID 13. The only confirmed stored mapping remains KITI ID 13 value 0 = Loop, based on the user's device confirmation.
+
+Next step: trace the code/data structure that owns the pointer table at `0x1D500` and compare its neighboring pointer groups with other UI controls' option resources. In particular, determine whether the pointer group is indexed by a control descriptor or is part of a general resource registry.
