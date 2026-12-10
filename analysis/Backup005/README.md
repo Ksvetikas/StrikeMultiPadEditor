@@ -565,3 +565,15 @@ This is only a direct-pointer scan of those chunks; it does not rule out
 relative references, indirect tables, compressed resources, or references in
 the remaining chunks. It does, however, mean there is currently no verified
 cross-chunk pointer trail to assign the eight option strings to KITI ID 13.
+
+
+#### Extended firmware direct-reference scan (2026-12-10)
+
+Firmware parts 0016-0027 were fetched from the repository's reversible text export and decoded in six-part batches. The same aligned 32-bit little-endian scan for the nine candidate runtime addresses of the part-0009 pad Play Mode option strings was run against these chunks (each decoded to 262,144 bytes).
+
+- Parts 0016-0021: no aligned direct-pointer matches to the nine option-string addresses; no matching Play Mode option strings were found in the ASCII string scan.
+- Parts 0022-0027: same result; no aligned direct-pointer matches and no matching Play Mode option strings found.
+
+Together with the earlier checked ranges, the current direct-pointer coverage is parts 0001-0007 and 0009-0027, excluding part 0008 (which contains the separate five-string resource sequence). This is specifically a direct 32-bit little-endian scan for the part-0009 string runtime addresses, not a general firmware cross-reference or exhaustive pointer analysis. No references were found in the newly checked parts 0016-0027.
+
+The next useful step is to inspect the part-0009 resource tables and nearby code/data for 16-bit indices, relative offsets, or a table-of-tables relationship. This does not establish any additional numeric mapping for KITI ID 13: the only confirmed value remains 0 = Loop.
