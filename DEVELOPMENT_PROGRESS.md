@@ -244,3 +244,8 @@ meaning. If a requested ID occurs more than once, the display reports the
 duplicate as ambiguous instead of silently showing the first entry. This
 matches the write-path rule that refuses duplicate IDs. It improves forensic
 visibility without changing or writing any binary data.
+
+The Windows workflow's push path filter was broadened to include explicit
+root-level and nested `.cs` / `.xaml` glob forms. This ensures source-file
+commits reliably trigger the build and regression workflow. The new inspector
+C# formatter change and this workflow adjustment are pending a fresh CI run.
