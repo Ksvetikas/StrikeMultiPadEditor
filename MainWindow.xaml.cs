@@ -519,9 +519,9 @@ public partial class MainWindow : Window
         if (layerVolume.HasValue && volumeValueOffset.HasValue)
             kit.Data[volumeValueOffset.Value] = (byte)layerVolume.Value;
 
-        // Code 2 is a Loop candidate inferred from limited backup evidence,
-        // not a device-confirmed enum mapping. Preserve other raw values;
-        // write candidate code 2 only when explicitly selected.
+        // Code 2 = Loop is device-confirmed for the Verse sample in the
+        // Lenny Kravitz kit. Preserve other raw values; write code 2 only
+        // when the user explicitly selects Loop.
         if (playbackValueOffset.HasValue)
             kit.Data[playbackValueOffset.Value] = 0x02;
 
