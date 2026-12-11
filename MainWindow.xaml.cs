@@ -549,33 +549,19 @@ public partial class MainWindow : Window
         byte[] kitData,
         byte parameterId)
     {
-        const int layerBlockSize = 0x60;
-        const int firstParameterOffset = 0x08;
-        const int lastParameterOffset = 0x5C;
-
-        if (kitData == null ||
-            layer.DataOffset < 0 ||
-            layer.DataOffset + layerBlockSize > kitData.Length)
+        // Require the decoded layer to contain the parameter, then resolve
+        // its current on-disk slot independently before allowing a write.
+        if (!layer.LayerParameters.Any(item => item.Id == parameterId))
             return null;
 
-        StrikeParameter? parameter =
-            layer.LayerParameters.FirstOrDefault(item => item.Id == parameterId);
-        if (parameter == null)
-            return null;
-
-        int slotOffset = parameter.RelativeOffset;
-        if (slotOffset < firstParameterOffset ||
-            slotOffset > lastParameterOffset ||
-            (slotOffset - firstParameterOffset) % 4 != 0)
-            return null;
-
-        int absoluteSlotOffset = layer.DataOffset + slotOffset;
-        if (absoluteSlotOffset < layer.DataOffset ||
-            absoluteSlotOffset + 4 > layer.DataOffset + layerBlockSize ||
-            kitData[absoluteSlotOffset] != parameterId)
-            return null;
-
-        return absoluteSlotOffset + 1;
+        return StrikeParameterDecoder.TryGetValueOffset(
+            kitData,
+            layer.DataOffset,
+            isKiti: false,
+            parameterId,
+            out int valueOffset)
+                ? valueOffset
+                : null;
     }
 
     private void SaveEditedKit_Click(
