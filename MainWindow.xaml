@@ -558,7 +558,7 @@
                                         </StackPanel>
 
                                         <StackPanel Margin="0,8,0,0">
-                                            <TextBlock Text="Playback Mode (only confirmed code: Loop = 2)"
+                                            <TextBlock Text="Playback Mode (Loop = code 2 — candidate, unconfirmed)"
                                                        Foreground="#8995A5"
                                                        Margin="0,0,0,4"/>
                                             <ComboBox x:Name="LayerPlaybackCombo"
@@ -568,7 +568,7 @@
                                                       Background="#222B37"
                                                       Foreground="White">
                                                 <ComboBoxItem Content="Keep current (preserve raw value)"/>
-                                                <ComboBoxItem Content="Loop (code 2 — confirmed)"/>
+                                                <ComboBoxItem Content="Loop candidate (code 2 — unconfirmed)"/>
                                             </ComboBox>
                                         </StackPanel>
 
