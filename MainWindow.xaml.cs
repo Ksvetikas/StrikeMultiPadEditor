@@ -82,6 +82,8 @@ public partial class MainWindow : Window
 
         _currentBackupPath = dialog.FileName;
         _currentSdFolderPath = null;
+        SamplePickerCombo.ItemsSource = null;
+        SamplePickerCombo.IsEnabled = false;
 
         try
         {
@@ -149,6 +151,10 @@ public partial class MainWindow : Window
             _currentBackupPath = null;
             _currentSdFolderPath = folderPath;
             _catalogueSampleNameLookup = sampleLookup;
+            SamplePickerCombo.ItemsSource = sampleLookup.Values
+                .OrderBy(item => item.SampleIndex)
+                .ToList();
+            SamplePickerCombo.IsEnabled = true;
             _factorySampleNameLookup =
                 new Dictionary<string, WaveSampleNameMatch>(
                     StringComparer.OrdinalIgnoreCase);
@@ -212,14 +218,30 @@ public partial class MainWindow : Window
         CandidateLayerGrid.SelectedIndex = -1;
         _candidateLayers.Clear();
 
+        PopulateCandidateLayers(kit);
+
+        ClearPadParameterDisplay(
+            "Select a candidate layer row to inspect stored KITI and layer parameters. " +
+            "The physical-pad-to-KITI mapping is not yet established.");
+
+        if (_candidateLayers.Count > 0)
+            CandidateLayerGrid.SelectedIndex = 0;
+
+        StatusText.Text =
+            $"Selected {kit.FileName} | " +
+            $"{_candidateLayers.Count} candidate sound layers found.";
+    }
+
+    private void PopulateCandidateLayers(KitFile kit)
+    {
+        _candidateLayers.Clear();
+
         foreach (CandidateLayer layer in CandidateLayerDecoder.Decode(kit))
         {
             if (_catalogueSampleNameLookup.TryGetValue(
                     layer.SampleReference,
                     out WaveSampleNameMatch? catalogueMatch))
             {
-                // These identifiers and names are direct records in
-                // wave_list_sort_name.lst, not independent layer metadata.
                 layer.SampleName = catalogueMatch.SampleName;
                 layer.SampleNameSource =
                     string.IsNullOrWhiteSpace(_currentSdFolderPath)
@@ -230,8 +252,6 @@ public partial class MainWindow : Window
                          layer.SampleReference,
                          out WaveSampleNameMatch? factoryMatch))
             {
-                // Factory translation table is a fallback only. Some
-                // two-byte values overlap across reference namespaces.
                 layer.SampleName = factoryMatch.SampleName;
                 layer.SampleNameSource = "Factory table (fallback)";
             }
@@ -248,17 +268,6 @@ public partial class MainWindow : Window
 
             _candidateLayers.Add(layer);
         }
-
-        ClearPadParameterDisplay(
-            "Select a candidate layer row to inspect stored KITI and layer parameters. " +
-            "The physical-pad-to-KITI mapping is not yet established.");
-
-        if (_candidateLayers.Count > 0)
-            CandidateLayerGrid.SelectedIndex = 0;
-
-        StatusText.Text =
-            $"Selected {kit.FileName} | " +
-            $"{_candidateLayers.Count} candidate sound layers found.";
     }
 
     private void ClearSelectedKit()
@@ -299,6 +308,11 @@ public partial class MainWindow : Window
         WaveBVolumeText.Text = "—";
         WaveBPanText.Text = "—";
         WaveBPlaybackText.Text = "—";
+
+        SamplePickerCombo.SelectedItem = null;
+        VelocityLowTextBox.Text = "";
+        VelocityHighTextBox.Text = "";
+        LayerEditStatusText.Text = "Select a candidate sound layer to edit.";
     }
 
     private void CandidateLayerGrid_SelectionChanged(
@@ -342,6 +356,158 @@ public partial class MainWindow : Window
         WaveBVolumeText.Text = FormatParameter(waveB?.LayerParameters, 0x00);
         WaveBPanText.Text = FormatParameter(waveB?.LayerParameters, 0x02);
         WaveBPlaybackText.Text = FormatParameter(waveB?.LayerParameters, 0x09);
+
+        LoadLayerEditor(selectedLayer);
+    }
+
+    private void LoadLayerEditor(CandidateLayer layer)
+    {
+        VelocityLowTextBox.Text = layer.VelocityLow.ToString();
+        VelocityHighTextBox.Text = layer.VelocityHigh.ToString();
+
+        SamplePickerCombo.SelectedItem =
+            _catalogueSampleNameLookup.TryGetValue(
+                layer.SampleReference,
+                out WaveSampleNameMatch? match) &&
+            match.SampleIndex >= 0
+                ? match
+                : null;
+
+        LayerEditStatusText.Text =
+            string.IsNullOrWhiteSpace(_currentSdFolderPath)
+                ? "Velocity editing is available. Load an SD-card folder to enable sample selection."
+                : "Changes are staged here until you click APPLY LAYER CHANGES.";
+    }
+
+    private void ApplyLayerEdits_Click(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (KitGrid.SelectedItem is not KitFile kit ||
+            CandidateLayerGrid.SelectedItem is not CandidateLayer layer)
+        {
+            LayerEditStatusText.Text = "Select a kit and a candidate sound layer first.";
+            return;
+        }
+
+        if (!int.TryParse(VelocityLowTextBox.Text, out int velocityLow) ||
+            !int.TryParse(VelocityHighTextBox.Text, out int velocityHigh) ||
+            velocityLow < 0 || velocityLow > 127 ||
+            velocityHigh < 0 || velocityHigh > 127 ||
+            velocityLow > velocityHigh)
+        {
+            MessageBox.Show(
+                "Velocity Low and High must be whole numbers from 0 to 127, and Low cannot exceed High.",
+                "Invalid Velocity Range",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            return;
+        }
+
+        if (layer.DataOffset < 0 ||
+            layer.DataOffset + 4 > kit.Data.Length)
+        {
+            MessageBox.Show(
+                "The selected layer data is outside the kit file.",
+                "Layer Edit Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            return;
+        }
+
+        WaveSampleNameMatch? selectedSample =
+            SamplePickerCombo.SelectedItem as WaveSampleNameMatch;
+
+        if (selectedSample != null &&
+            (selectedSample.SampleIndex < 0 ||
+             selectedSample.SampleIndex > ushort.MaxValue))
+        {
+            MessageBox.Show(
+                "The selected sample does not have a valid SD-card reference number.",
+                "Sample Selection Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            return;
+        }
+
+        // The sample reference is stored as a two-byte big-endian index,
+        // followed by the velocity-low and velocity-high bytes.
+        if (selectedSample != null)
+        {
+            kit.Data[layer.DataOffset] =
+                (byte)(selectedSample.SampleIndex >> 8);
+            kit.Data[layer.DataOffset + 1] =
+                (byte)(selectedSample.SampleIndex & 0xFF);
+        }
+
+        kit.Data[layer.DataOffset + 2] = (byte)velocityLow;
+        kit.Data[layer.DataOffset + 3] = (byte)velocityHigh;
+
+        int recordNumber = layer.RecordNumber;
+        string layerName = layer.LayerName;
+
+        CandidateLayerGrid.SelectedIndex = -1;
+        PopulateCandidateLayers(kit);
+
+        CandidateLayer? refreshed = _candidateLayers.FirstOrDefault(
+            item => item.RecordNumber == recordNumber &&
+                    item.LayerName == layerName);
+
+        if (refreshed != null)
+            CandidateLayerGrid.SelectedItem = refreshed;
+
+        LayerEditStatusText.Text =
+            "Changes applied in memory. Export the edited kit to save them to a file.";
+        StatusText.Text =
+            $"Edited KITI record {recordNumber}, {layerName}.";
+    }
+
+    private void SaveEditedKit_Click(
+        object sender,
+        RoutedEventArgs e)
+    {
+        if (KitGrid.SelectedItem is not KitFile kit)
+        {
+            MessageBox.Show(
+                "Select a kit first.",
+                "Export Edited Kit",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            return;
+        }
+
+        var dialog = new SaveFileDialog
+        {
+            FileName = Path.GetFileName(kit.FileName),
+            Filter = "Strike Kit File (*.kit)|*.kit",
+            AddExtension = true,
+            DefaultExt = ".kit"
+        };
+
+        if (dialog.ShowDialog() != true)
+            return;
+
+        try
+        {
+            File.WriteAllBytes(dialog.FileName, kit.Data);
+            LayerEditStatusText.Text =
+                $"Exported edited kit: {Path.GetFileName(dialog.FileName)}";
+            StatusText.Text =
+                $"Edited kit saved to {dialog.FileName}";
+            MessageBox.Show(
+                $"The kit was exported successfully.\n\n{dialog.FileName}",
+                "Export Edited Kit",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                ex.Message,
+                "Export Edited Kit Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
     }
 
     private static string FormatSample(CandidateLayer? layer)
