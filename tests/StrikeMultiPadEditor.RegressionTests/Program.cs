@@ -1,0 +1,189 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using StrikeMultiPadEditor;
+
+static class RegressionTests
+{
+    private static int _passed;
+
+    static int Main()
+    {
+        Run("parameter table decoding and metadata retention", ParameterTableDecoding);
+        Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
+        Run("candidate layer header decoding", CandidateLayerHeaderDecoding);
+        Run("backup KITC extraction and trailing-byte retention", BackupKitExtraction);
+        Run("backup signature validation", BackupSignatureValidation);
+
+        Console.WriteLine($"Passed {_passed} binary regression checks.");
+        return 0;
+    }
+
+    private static void Run(string name, Action test)
+    {
+        test();
+        _passed++;
+        Console.WriteLine($"PASS: {name}");
+    }
+
+    private static void ParameterTableDecoding()
+    {
+        byte[] data = new byte[0x180];
+        Array.Fill(data, (byte)0xFF, 0x08, 22 * 4);
+        data[0x08] = 0x09;
+        data[0x09] = 0x02;
+        data[0x0A] = 0x12;
+        data[0x0B] = 0x34;
+        data[0x0C] = 0x00;
+        data[0x0D] = 0x55;
+        data[0x0E] = 0x66;
+        data[0x0F] = 0x77;
+
+        var decoded = StrikeParameterDecoder.DecodeLayerTable(data, 0);
+        Assert(decoded.Count == 2, "Expected two populated slots.");
+        Assert(decoded[0].Id == 0x09 && decoded[0].Value == 0x02,
+            "Playback parameter ID/value mismatch.");
+        Assert(decoded[0].Metadata1 == 0x12 && decoded[0].Metadata2 == 0x34,
+            "Playback metadata was not retained.");
+        Assert(decoded[0].RelativeOffset == 0x08,
+            "Layer parameter relative offset mismatch.");
+        Assert(decoded[1].RawHex == "00 55 66 77",
+            "Second slot raw bytes mismatch.");
+    }
+
+    private static void ParameterValueOffsetResolution()
+    {
+        byte[] data = new byte[0x180];
+        Array.Fill(data, (byte)0xFF, 0x08, 22 * 4);
+        data[0x08] = 0x09;
+        data[0x09] = 0x02;
+        data[0x0A] = 0xA5;
+        data[0x0B] = 0x5A;
+
+        Assert(StrikeParameterDecoder.TryGetValueOffset(
+            data, 0, false, 0x09, out int valueOffset),
+            "Expected to resolve layer parameter ID 09.");
+        Assert(valueOffset == 0x09, "Wrong parameter value offset.");
+
+        byte[] before = (byte[])data.Clone();
+        data[valueOffset] = 0x03;
+        for (int i = 0; i < data.Length; i++)
+            if (i != valueOffset)
+                Assert(data[i] == before[i], $"Unexpected byte change at 0x{i:X}.");
+
+        Assert(data[0x0A] == 0xA5 && data[0x0B] == 0x5A,
+            "Parameter metadata bytes changed.");
+
+        Assert(!StrikeParameterDecoder.TryGetValueOffset(
+            data, 0, false, 0x7E, out _),
+            "Unknown parameter ID must not resolve.");
+        Assert(!StrikeParameterDecoder.TryGetValueOffset(
+            data, data.Length - 0x20, false, 0x09, out _),
+            "Truncated layer record must not resolve.");
+
+        byte[] kiti = new byte[0x180];
+        Array.Fill(kiti, (byte)0xFF, 0x28, 22 * 4);
+        kiti[0x28] = 0x13;
+        kiti[0x29] = 0x00;
+        Assert(StrikeParameterDecoder.TryGetValueOffset(
+            kiti, 0, true, 0x13, out int kitiValueOffset) &&
+            kitiValueOffset == 0x29,
+            "KITI parameter offset resolution failed.");
+    }
+
+    private static void CandidateLayerHeaderDecoding()
+    {
+        byte[] data = new byte[0x180];
+        Encoding.ASCII.GetBytes("KITI").CopyTo(data, 0);
+        data[4] = 0x01;
+        data[5] = 0x80;
+
+        // Layer A header: sample index 0x0123, velocity 12–111.
+        data[0x80] = 0x01;
+        data[0x81] = 0x23;
+        data[0x82] = 12;
+        data[0x83] = 111;
+        data[0x88] = 0x09;
+        data[0x89] = 0x02;
+        data[0x8A] = 0x00;
+        data[0x8B] = 0x05;
+
+        // Layer B is explicitly unassigned.
+        data[0xE0] = 0xFF;
+        data[0xE1] = 0xFF;
+
+        var kit = new KitFile { FileName = "Regression.kit", Data = data };
+        var layers = CandidateLayerDecoder.Decode(kit);
+
+        Assert(layers.Count == 2, "Expected Layer A and Layer B.");
+        CandidateLayer layerA = layers.Single(layer => layer.LayerName == "Layer A");
+        CandidateLayer layerB = layers.Single(layer => layer.LayerName == "Layer B");
+        Assert(layerA.IsAssigned, "Layer A should be assigned.");
+        Assert(layerA.SampleReference == "01 23", "Sample reference byte order mismatch.");
+        Assert(layerA.VelocityLow == 12 && layerA.VelocityHigh == 111,
+            "Velocity boundaries were decoded incorrectly.");
+        Assert(layerA.LayerParameters.Single(p => p.Id == 0x09).Value == 2,
+            "Layer playback parameter was not decoded.");
+        Assert(!layerB.IsAssigned, "Layer B should be unassigned.");
+    }
+
+    private static void BackupKitExtraction()
+    {
+        const int entryOffset = 0x40;
+        const int headerSize = 0x180;
+        const int payloadSize = 0x2660;
+        int payloadOffset = entryOffset + headerSize;
+        int fileLength = payloadOffset + payloadSize;
+        byte[] backup = new byte[fileLength];
+
+        Encoding.ASCII.GetBytes("PACKBKF\0").CopyTo(backup, 0);
+        Encoding.ASCII.GetBytes("FILEH").CopyTo(backup, entryOffset);
+        uint nextPointer = (uint)(fileLength + 18);
+        BitConverter.GetBytes(nextPointer).CopyTo(backup, entryOffset + 0x10);
+
+        Encoding.ASCII.GetBytes("KITC").CopyTo(backup, payloadOffset);
+        Encoding.ASCII.GetBytes("Regression Kit").CopyTo(backup, payloadOffset + 0xC0);
+
+        string path = Path.Combine(Path.GetTempPath(), $"strike-regression-{Guid.NewGuid():N}.bkf");
+        try
+        {
+            File.WriteAllBytes(path, backup);
+            var kits = BackupKitExtractor.ReadKits(path);
+            Assert(kits.Count == 1, "Expected exactly one kit.");
+            Assert(kits[0].KitType == "KITC", "Kit type mismatch.");
+            Assert(kits[0].FileName == "Regression Kit.kit", "Kit name mismatch.");
+            Assert(kits[0].Data.Length == payloadSize, "Kit payload size mismatch.");
+            Assert(kits[0].TrailingBytes.Length == 0, "Unexpected trailing bytes.");
+        }
+        finally
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+    }
+
+    private static void BackupSignatureValidation()
+    {
+        string path = Path.Combine(Path.GetTempPath(), $"strike-invalid-{Guid.NewGuid():N}.bkf");
+        try
+        {
+            File.WriteAllBytes(path, new byte[0x300]);
+            bool rejected = false;
+            try { BackupKitExtractor.ReadKits(path); }
+            catch (InvalidDataException) { rejected = true; }
+            Assert(rejected, "Invalid backup signature should be rejected.");
+        }
+        finally
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+    }
+
+    private static void Assert(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}
