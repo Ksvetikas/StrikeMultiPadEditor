@@ -1026,3 +1026,29 @@ Conclusion: retain KITI ID 0C as "Sync Group / LED Color — unresolved".
 A controlled device edit followed by a fresh backup is needed to identify
 the field. Change only one of these controls, save a backup, and compare
 the KITI ID 0C value; ideally repeat with a different colour or Sync Group.
+
+
+PLAYBACK MODE UI CONFIDENCE CORRECTION (2026-12-11)
+--------------------------------------------------
+The editor UI previously described layer parameter ID 09 value 2 as
+"confirmed Loop". This wording was too strong and has been corrected.
+
+Current evidence:
+- ID 09 is the layer playback-mode parameter slot.
+- Values 0, 1, 2 and 5 occur in Backup005.
+- Code 5 is a strong RoundRobin candidate because both layers at the
+  same CUSTOM DRUMS position contain code 5, matching Alesis' documented
+  automatic paired-layer RoundRobin behavior.
+- Code 0 is a OneShot candidate.
+- Codes 1 and 2 plausibly correspond to Alter and Loop by menu order,
+  but neither numeric mapping is independently confirmed.
+- The Lenny Kravitz export associates code 2 with sample Verse and code 1
+  with BigBen. Sample names alone do not prove playback behavior.
+
+The editor now labels code 2 "Loop candidate (code 2 — unconfirmed)".
+Do not describe code 2 as confirmed, and do not infer confirmed labels for
+codes 0 or 1. The UI preserves the current raw value unless the user
+explicitly selects the code-2 candidate option. Further enum decoding
+requires a controlled device setting change followed by a fresh backup.
+
+Development checkpoint and next steps are recorded in DEVELOPMENT_PROGRESS.md.
