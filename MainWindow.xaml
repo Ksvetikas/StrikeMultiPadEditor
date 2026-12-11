@@ -514,9 +514,17 @@
                                                   Height="34"
                                                   IsEnabled="False"
                                                   DisplayMemberPath="SampleName"
-                                                  Background="#111720"
-                                                  Foreground="#111720"
-                                                  Margin="0,0,0,10"/>
+                                                  Background="#222B37"
+                                                  Foreground="White"
+                                                  Margin="0,0,0,10">
+                                            <ComboBox.ItemContainerStyle>
+                                                <Style TargetType="ComboBoxItem">
+                                                    <Setter Property="Background" Value="#222B37"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="Padding" Value="8,5"/>
+                                                </Style>
+                                            </ComboBox.ItemContainerStyle>
+                                        </ComboBox>
 
                                         <Grid>
                                             <Grid.ColumnDefinitions>
