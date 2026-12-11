@@ -127,7 +127,7 @@ Current checks:
 1. Parameter table decoding skips unused `FF` slots and retains both metadata bytes and the layer-relative slot offset.
 2. Parameter value offset resolution checks record bounds and the live slot ID, and verifies that a value-byte edit leaves every other byte—including metadata—unchanged.
 3. Candidate layer decoding reads the two-byte sample reference in big-endian order, velocity low/high from header bytes +02/+03, and the Layer A/Layer B assignment state.
-4. Backup extraction accepts a synthetic `PACKBKF` / `FILEH` / `KITC` entry with the observed 0x2660-byte kit payload and preserves the kit name.
+4. Backup extraction accepts a synthetic `PACKBKF` / `FILEH` / `KITC` entry with the observed 0x2660-byte kit payload, preserves the kit name, and retains five sentinel trailing bytes exactly.
 5. Invalid backup signatures are rejected with `InvalidDataException`.
 
 A shared `StrikeParameterDecoder.TryGetValueOffset` method now resolves parameter value-byte offsets for both KITI (0x180-byte record) and layer (0x60-byte block) tables. It checks the containing record bounds, table bounds, and the actual parameter ID at the resolved slot. The editor's layer-parameter write path uses this resolver after confirming that the decoded layer contains the requested ID.
@@ -136,4 +136,4 @@ The main WPF project explicitly excludes test source files from its default comp
 
 Repository hygiene: `.gitignore` now excludes `bin/`, `obj/`, and `.vs/` in addition to `publish/`. Existing tracked build artifacts are not removed in this change; ignore rules prevent new untracked build output from being added.
 
-**Verification status:** the tests are committed but have not yet been executed in this environment. A Windows Actions run is expected from the feature-branch push; record its result here after the run completes. Do not treat the synthetic tests as proof that all real-world BKF variants are supported.
+**Verification status:** the test harness is committed but has not yet been executed. This environment has no .NET SDK installed, so I cannot claim a local build or test pass. The Windows workflow was updated to include `feature/**` pushes, but GitHub returned no workflow run for the latest branch commits when checked. Recheck Actions after GitHub has processed the push; do not treat the synthetic tests as proof that all real-world BKF variants are supported.
