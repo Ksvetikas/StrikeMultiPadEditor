@@ -13,6 +13,7 @@ static class RegressionTests
         Run("parameter table decoding and metadata retention", ParameterTableDecoding);
         Run("record-bounded parameter table decoding", RecordBoundedParameterTableDecoding);
         Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
+        Run("atomic layer editing and byte preservation", AtomicLayerEditing);
         Run("candidate layer header decoding", CandidateLayerHeaderDecoding);
         Run("backup KITC extraction and trailing-byte retention", BackupKitExtraction);
         Run("backup signature validation", BackupSignatureValidation);
@@ -125,6 +126,76 @@ static class RegressionTests
             kiti, 0, true, 0x13, out int kitiValueOffset) &&
             kitiValueOffset == 0x29,
             "KITI parameter offset resolution failed.");
+    }
+
+    private static void AtomicLayerEditing()
+    {
+        const int layerOffset = 0x80;
+        byte[] data = new byte[0x180];
+        Array.Fill(data, (byte)0xFF, layerOffset + 0x08, 22 * 4);
+
+        // Volume and playback slots with non-default metadata.
+        data[layerOffset + 0x08] = 0x00;
+        data[layerOffset + 0x09] = 50;
+        data[layerOffset + 0x0A] = 0xA1;
+        data[layerOffset + 0x0B] = 0xB2;
+        data[layerOffset + 0x0C] = 0x09;
+        data[layerOffset + 0x0D] = 0x01;
+        data[layerOffset + 0x0E] = 0xC3;
+        data[layerOffset + 0x0F] = 0xD4;
+
+        byte[] before = (byte[])data.Clone();
+        Assert(LayerEditWriter.TryApply(
+            data, layerOffset, 12, 110, 0x1234, 75, 0x02, out string error),
+            $"A valid layer edit should succeed: {error}");
+
+        Assert(data[layerOffset] == 0x12 && data[layerOffset + 1] == 0x34,
+            "Sample reference must be written big-endian.");
+        Assert(data[layerOffset + 2] == 12 && data[layerOffset + 3] == 110,
+            "Velocity boundaries were not written.");
+        Assert(data[layerOffset + 0x09] == 75,
+            "Layer volume was not updated.");
+        Assert(data[layerOffset + 0x0D] == 0x02,
+            "Confirmed Loop playback value was not written.");
+
+        int[] allowedOffsets =
+        {
+            layerOffset, layerOffset + 1, layerOffset + 2, layerOffset + 3,
+            layerOffset + 0x09, layerOffset + 0x0D
+        };
+        for (int i = 0; i < data.Length; i++)
+            if (!allowedOffsets.Contains(i))
+                Assert(data[i] == before[i],
+                    $"Unexpected byte changed at 0x{i:X}.");
+
+        Assert(data[layerOffset + 0x0A] == 0xA1 &&
+               data[layerOffset + 0x0B] == 0xB2 &&
+               data[layerOffset + 0x0E] == 0xC3 &&
+               data[layerOffset + 0x0F] == 0xD4,
+            "Parameter metadata must remain unchanged.");
+
+        // Duplicate playback IDs make the requested edit ambiguous. The
+        // writer must reject the whole operation without partial changes.
+        data[layerOffset + 0x10] = 0x09;
+        data[layerOffset + 0x11] = 0x00;
+        byte[] ambiguousBefore = (byte[])data.Clone();
+        Assert(!LayerEditWriter.TryApply(
+            data, layerOffset, 0, 127, 0x2222, 1, 0x02, out _),
+            "Duplicate playback parameter IDs must reject the edit.");
+        Assert(data.SequenceEqual(ambiguousBefore),
+            "A rejected edit must not partially modify the kit.");
+
+        Assert(!LayerEditWriter.TryApply(
+            data, layerOffset, 0, 127, null, null, 0x01, out _),
+            "Unconfirmed playback values must not be writable.");
+        Assert(data.SequenceEqual(ambiguousBefore),
+            "An unsupported playback value must leave kit data unchanged.");
+
+        Assert(!LayerEditWriter.TryApply(
+            data, layerOffset, 90, 20, null, null, null, out _),
+            "An invalid velocity range must be rejected.");
+        Assert(data.SequenceEqual(ambiguousBefore),
+            "Invalid velocity input must leave kit data unchanged.");
     }
 
     private static void CandidateLayerHeaderDecoding()
