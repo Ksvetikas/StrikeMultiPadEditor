@@ -11,10 +11,11 @@ public sealed class KitFile
     public int RecordOffset { get; init; }
     public byte[] Data { get; init; } = [];
     public byte[] TrailingBytes { get; init; } = [];
+    public bool IsStandaloneFile { get; init; }
     public string RecordType => KitType;
 
     public bool IsEmpty =>
-        RecordType == "KITH" ||
+        (!IsStandaloneFile && RecordType == "KITH") ||
         string.Equals(FileName, "Empty.kit",
             StringComparison.OrdinalIgnoreCase);
 
