@@ -642,13 +642,19 @@ public partial class MainWindow : Window
         IEnumerable<StrikeParameter>? parameters,
         byte id)
     {
-        StrikeParameter? parameter =
-            parameters?.FirstOrDefault(item => item.Id == id);
+        List<StrikeParameter> matches =
+            parameters?.Where(item => item.Id == id).ToList() ?? new List<StrikeParameter>();
 
-        if (parameter == null)
+        if (matches.Count == 0)
             return "Not present";
 
-        return $"{parameter.DisplayValue} — {parameter.Meaning}";
+        if (matches.Count > 1)
+            return $"Ambiguous: parameter ID {id:X2} appears in {matches.Count} slots";
+
+        StrikeParameter parameter = matches[0];
+        return $"{parameter.DisplayValue} — {parameter.Meaning} " +
+               $"[meta {parameter.Metadata1:X2} {parameter.Metadata2:X2}; " +
+               $"slot +0x{parameter.RelativeOffset:X2}]";
     }
 
     // ---------------------------------------------------------
