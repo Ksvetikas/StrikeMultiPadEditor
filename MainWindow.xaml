@@ -489,6 +489,74 @@
                                                    Margin="0,2,0,8"/>
                                     </StackPanel>
                                 </Grid>
+
+                                <Border Background="#18212C"
+                                        BorderBrush="#354151"
+                                        BorderThickness="1"
+                                        CornerRadius="7"
+                                        Padding="12"
+                                        Margin="0,14,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="EDIT SELECTED SOUND LAYER"
+                                                   Foreground="White"
+                                                   FontSize="13"
+                                                   FontWeight="Bold"
+                                                   Margin="0,0,0,4"/>
+                                        <TextBlock Text="Edits only the selected A/B layer. Sample selection is available when an SD-card folder is loaded."
+                                                   Foreground="{StaticResource MutedBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,0,0,10"/>
+
+                                        <TextBlock Text="Sample"
+                                                   Foreground="#8995A5"
+                                                   Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="SamplePickerCombo"
+                                                  Height="34"
+                                                  IsEnabled="False"
+                                                  DisplayMemberPath="SampleName"
+                                                  Background="#111720"
+                                                  Foreground="#111720"
+                                                  Margin="0,0,0,10"/>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,6,0">
+                                                <TextBlock Text="Velocity Low (0–127)"
+                                                           Foreground="#8995A5"
+                                                           Margin="0,0,0,4"/>
+                                                <TextBox x:Name="VelocityLowTextBox"
+                                                         Text="0"
+                                                         Height="34"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                                <TextBlock Text="Velocity High (0–127)"
+                                                           Foreground="#8995A5"
+                                                           Margin="0,0,0,4"/>
+                                                <TextBox x:Name="VelocityHighTextBox"
+                                                         Text="127"
+                                                         Height="34"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <TextBlock x:Name="LayerEditStatusText"
+                                                   Text="Select a candidate sound layer to edit."
+                                                   Foreground="#E0B45C"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,8,0,6"/>
+
+                                        <WrapPanel>
+                                            <Button Content="APPLY LAYER CHANGES"
+                                                    Click="ApplyLayerEdits_Click"
+                                                    Background="#426B55"/>
+                                            <Button Content="EXPORT EDITED KIT"
+                                                    Click="SaveEditedKit_Click"
+                                                    Background="#3A6B87"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
                             </StackPanel>
                         </Border>
 
