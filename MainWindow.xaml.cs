@@ -219,7 +219,10 @@ public partial class MainWindow : Window
                 // These identifiers and names are direct records in
                 // wave_list_sort_name.lst, not independent layer metadata.
                 layer.SampleName = catalogueMatch.SampleName;
-                layer.SampleNameSource = "Full sample catalogue";
+                layer.SampleNameSource =
+                    string.IsNullOrWhiteSpace(_currentSdFolderPath)
+                        ? "Full sample catalogue"
+                        : "SD-card HAD metadata";
             }
             else if (_factorySampleNameLookup.TryGetValue(
                          layer.SampleReference,
