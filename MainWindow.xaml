@@ -549,6 +549,14 @@
                                             </StackPanel>
                                         </Grid>
 
+                                        <StackPanel Margin="0,8,0,0">
+                                            <TextBlock Text="Layer Volume (0–100; parameter mapping candidate)"
+                                                       Foreground="#8995A5"
+                                                       Margin="0,0,0,4"/>
+                                            <TextBox x:Name="LayerVolumeTextBox"
+                                                     Height="34"/>
+                                        </StackPanel>
+
                                         <TextBlock x:Name="LayerEditStatusText"
                                                    Text="Select a candidate sound layer to edit."
                                                    Foreground="#E0B45C"
