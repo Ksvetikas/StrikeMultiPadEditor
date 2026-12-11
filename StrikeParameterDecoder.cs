@@ -102,17 +102,27 @@ public static class StrikeParameterDecoder
             firstSlot > recordOffset + recordSize - tableLength)
             return false;
 
+        int matchingValueOffset = -1;
+
         for (int slot = 0; slot < ParameterSlotCount; slot++)
         {
             int slotOffset = firstSlot + slot * ParameterSlotSize;
             if (data[slotOffset] != parameterId)
                 continue;
 
-            valueOffset = slotOffset + 1;
-            return true;
+            // A duplicated ID makes the target ambiguous. Refuse to write
+            // rather than silently choosing the first matching slot.
+            if (matchingValueOffset >= 0)
+                return false;
+
+            matchingValueOffset = slotOffset + 1;
         }
 
-        return false;
+        if (matchingValueOffset < 0)
+            return false;
+
+        valueOffset = matchingValueOffset;
+        return true;
     }
 
     private static List<StrikeParameter> DecodeTable(
