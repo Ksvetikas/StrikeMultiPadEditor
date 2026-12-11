@@ -11,6 +11,7 @@ static class RegressionTests
     static int Main()
     {
         Run("parameter table decoding and metadata retention", ParameterTableDecoding);
+        Run("record-bounded parameter table decoding", RecordBoundedParameterTableDecoding);
         Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
         Run("candidate layer header decoding", CandidateLayerHeaderDecoding);
         Run("backup KITC extraction and trailing-byte retention", BackupKitExtraction);
@@ -50,6 +51,32 @@ static class RegressionTests
             "Layer parameter relative offset mismatch.");
         Assert(decoded[1].RawHex == "00 55 66 77",
             "Second slot raw bytes mismatch.");
+    }
+
+    private static void RecordBoundedParameterTableDecoding()
+    {
+        // Although the KITI parameter table itself would fit in this buffer,
+        // the containing 0x180-byte record is incomplete and must be rejected.
+        byte[] truncatedKiti = new byte[0x100];
+        Array.Fill(truncatedKiti, (byte)0xFF, 0x28, 22 * 4);
+        truncatedKiti[0x28] = 0x00;
+        truncatedKiti[0x29] = 0x5A;
+        Assert(StrikeParameterDecoder.DecodeKitiTable(truncatedKiti, 0).Count == 0,
+            "A truncated KITI record must not be decoded.");
+
+        // Likewise, reject a layer block that is shorter than 0x60 bytes,
+        // even if its available bytes contain a plausible parameter table.
+        byte[] truncatedLayer = new byte[0x5F];
+        Array.Fill(truncatedLayer, (byte)0xFF, 0x08, 22 * 4);
+        truncatedLayer[0x08] = 0x00;
+        truncatedLayer[0x09] = 0x64;
+        Assert(StrikeParameterDecoder.DecodeLayerTable(truncatedLayer, 0).Count == 0,
+            "A truncated layer block must not be decoded.");
+
+        Assert(StrikeParameterDecoder.DecodeKitiTable(new byte[0x180], -1).Count == 0,
+            "A negative KITI offset must be rejected.");
+        Assert(StrikeParameterDecoder.DecodeLayerTable(new byte[0x60], 1).Count == 0,
+            "An out-of-bounds layer offset must be rejected.");
     }
 
     private static void ParameterValueOffsetResolution()
