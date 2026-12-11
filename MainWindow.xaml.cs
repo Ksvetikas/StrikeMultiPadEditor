@@ -205,7 +205,9 @@ public partial class MainWindow : Window
 
         InspectorKitName.Text = displayName;
         KitTypeText.Text = kit.KitType;
-        KitOffsetText.Text = $"0x{kit.RecordOffset:X8}";
+        KitOffsetText.Text = kit.IsStandaloneFile
+            ? "SD-card file"
+            : $"0x{kit.RecordOffset:X8}";
 
         CandidateLayerGrid.SelectedIndex = -1;
         _candidateLayers.Clear();
