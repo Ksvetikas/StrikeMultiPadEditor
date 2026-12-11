@@ -284,3 +284,24 @@ also completed successfully. Its WPF build and binary regression checks passed.
 This run verifies the C# parameter formatter change and workflow path-filter
 adjustment. The later removal of diagnostic-only UI fields is a small XAML/C#
 cleanup and is being verified separately.
+
+
+## Atomic layer-edit writer (2026-12-11)
+
+Moved the byte-writing portion of Apply Layer Changes into
+`LayerEditWriter.TryApply`. The writer validates the complete layer block,
+velocity range, optional sample reference, optional layer volume, and allowed
+playback value before changing any bytes. It resolves requested parameter
+slots uniquely before writing. At present, only the device-confirmed Loop
+playback code (2) is accepted; unconfirmed playback codes are refused.
+
+The operation updates only the requested sample-reference bytes, velocity
+boundary bytes, and the value bytes for Layer Volume / confirmed Loop. It
+preserves parameter metadata and all unrelated bytes. The WPF click handler
+now delegates the actual mutation to this writer.
+
+Added regression coverage for successful sample/velocity/volume/Loop edits,
+big-endian sample references, metadata and unrelated-byte preservation,
+duplicate-ID rejection without partial mutation, unsupported playback-code
+rejection, and invalid velocity rejection. Windows CI is pending for these
+changes.
