@@ -236,3 +236,11 @@ Windows CI run #24 (run ID `48767163828`) completed successfully after the
 record-boundary guard and regression-fixture correction: the WPF editor build
 and binary regression checks both passed. The next XAML/C# inspector change
 will receive its own Windows CI verification.
+
+
+The inspector's parameter formatter now shows each parameter's two raw metadata
+bytes and its record-relative slot offset alongside the interpreted value and
+meaning. If a requested ID occurs more than once, the display reports the
+duplicate as ambiguous instead of silently showing the first entry. This
+matches the write-path rule that refuses duplicate IDs. It improves forensic
+visibility without changing or writing any binary data.
