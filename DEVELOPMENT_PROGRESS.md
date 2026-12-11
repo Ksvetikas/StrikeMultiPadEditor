@@ -137,3 +137,19 @@ The main WPF project explicitly excludes test source files from its default comp
 Repository hygiene: `.gitignore` now excludes `bin/`, `obj/`, and `.vs/` in addition to `publish/`. Existing tracked build artifacts are not removed in this change; ignore rules prevent new untracked build output from being added.
 
 **Verification status:** the test harness is committed but has not yet been executed. This environment has no .NET SDK installed, so I cannot claim a local build or test pass. The Windows workflow was updated to include `feature/**` pushes and to run only when code, project, XAML, or workflow files change. GitHub Actions run #17 (run ID `48763363131`) was created for the regression-harness changes. At the latest check, checkout and .NET 10 SDK installation had succeeded and the WPF application build was in progress; the regression runner had not started yet. Do not treat the synthetic tests as proof that all real-world BKF variants are supported.
+
+
+## Windows CI verification — successful (2026-12-11)
+
+The earlier “Verification status” paragraph above is superseded by this result.
+
+GitHub Actions workflow run [#17](https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/48763363131), for commit `1aa9b4cb31a52ae1d9e61743a99ab3e9bed4c74e` on `feature/confirmed-loop-playback-edit`, completed with conclusion **success**.
+
+Both substantive workflow steps completed successfully on the Windows runner using the .NET 10 SDK:
+
+- **Build WPF editor** — success.
+- **Run binary regression checks** — success (all five harness checks).
+
+Checkout, SDK setup, and job cleanup also completed successfully. This confirms the application compiles and the current synthetic regression suite passes in the CI environment. It does not replace a real-device round-trip test, prove every BKF variant is supported, or confirm the still-candidate parameter mappings listed above.
+
+The local environment used during this work does not have the .NET SDK installed; verification was performed by GitHub Actions, not a local build. The workflow run is attached to commit `1aa9b4c`; subsequent changes to this log are documentation-only.
