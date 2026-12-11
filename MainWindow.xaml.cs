@@ -557,7 +557,7 @@ public partial class MainWindow : Window
         return StrikeParameterDecoder.TryGetValueOffset(
             kitData,
             layer.DataOffset,
-            isKiti: false,
+            false,
             parameterId,
             out int valueOffset)
                 ? valueOffset
