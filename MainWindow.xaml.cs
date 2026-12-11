@@ -23,6 +23,7 @@ public partial class MainWindow : Window
 
     private readonly ICollectionView _kitView;
     private string? _currentBackupPath;
+    private string? _currentSdFolderPath;
     private Dictionary<string, WaveSampleNameMatch> _catalogueSampleNameLookup = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, WaveSampleNameMatch> _factorySampleNameLookup = new(StringComparer.OrdinalIgnoreCase);
 
@@ -80,6 +81,7 @@ public partial class MainWindow : Window
             return;
 
         _currentBackupPath = dialog.FileName;
+        _currentSdFolderPath = null;
 
         try
         {
@@ -118,6 +120,64 @@ public partial class MainWindow : Window
             MessageBox.Show(
                 ex.Message,
                 "Backup Read Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+    }
+
+    private void OpenSdCardFolder_Click(
+        object sender,
+        RoutedEventArgs e)
+    {
+        using var dialog = new Forms.FolderBrowserDialog
+        {
+            Description = "Select the extracted Strike MultiPad SD-card backup folder (the folder containing KIT and WAV).",
+            ShowNewFolderButton = false
+        };
+
+        if (dialog.ShowDialog() != Forms.DialogResult.OK)
+            return;
+
+        string folderPath = dialog.SelectedPath;
+
+        try
+        {
+            List<KitFile> loadedKits = SdCardKitLoader.ReadKits(folderPath);
+            Dictionary<string, WaveSampleNameMatch> sampleLookup =
+                SdCardSampleNameDecoder.BuildLookup(folderPath);
+
+            _currentBackupPath = null;
+            _currentSdFolderPath = folderPath;
+            _catalogueSampleNameLookup = sampleLookup;
+            _factorySampleNameLookup =
+                new Dictionary<string, WaveSampleNameMatch>(
+                    StringComparer.OrdinalIgnoreCase);
+
+            _kits.Clear();
+            _candidateLayers.Clear();
+
+            foreach (KitFile kit in loadedKits)
+                _kits.Add(kit);
+
+            _kitView.Refresh();
+
+            KitCountText.Text =
+                $"{_kits.Count} SD-card kits loaded";
+
+            StatusText.Text =
+                $"Loaded SD-card folder {Path.GetFileName(folderPath)} — " +
+                $"{_kits.Count} kits and {sampleLookup.Count:N0} sample metadata records indexed.";
+
+            if (KitGrid.Items.Count > 0)
+                KitGrid.SelectedIndex = 0;
+            else
+                ClearSelectedKit();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                ex.Message,
+                "SD-card Folder Read Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
@@ -409,11 +469,16 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(_currentBackupPath) ||
-            !File.Exists(_currentBackupPath))
+        bool hasLoadedSource =
+            (!string.IsNullOrWhiteSpace(_currentBackupPath) &&
+             File.Exists(_currentBackupPath)) ||
+            (!string.IsNullOrWhiteSpace(_currentSdFolderPath) &&
+             Directory.Exists(_currentSdFolderPath));
+
+        if (!hasLoadedSource)
         {
             MessageBox.Show(
-                "Open a backup file first.",
+                "Open a .bkf backup or an extracted SD-card backup folder first.",
                 "Copy All Layer Data",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
@@ -844,15 +909,21 @@ public partial class MainWindow : Window
         object sender,
         RoutedEventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(_currentBackupPath) ||
-            !File.Exists(_currentBackupPath))
+        bool usingSdFolder =
+            !string.IsNullOrWhiteSpace(_currentSdFolderPath) &&
+            Directory.Exists(_currentSdFolderPath);
+
+        bool usingBackup =
+            !string.IsNullOrWhiteSpace(_currentBackupPath) &&
+            File.Exists(_currentBackupPath);
+
+        if (!usingSdFolder && !usingBackup)
         {
             MessageBox.Show(
-                "Open a backup file first.",
+                "Open a .bkf backup or an extracted SD-card backup folder first.",
                 "Sample Reference Results",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
-
             return;
         }
 
@@ -860,14 +931,22 @@ public partial class MainWindow : Window
         {
             StatusText.Text = "Scanning sample references...";
 
-            string results =
-                CombinedSampleNameResolver.Scan(_currentBackupPath);
+            string sourcePath = usingSdFolder
+                ? _currentSdFolderPath!
+                : _currentBackupPath!;
+
+            string sourceName = usingSdFolder
+                ? Path.GetFileName(Path.TrimEndingDirectorySeparator(sourcePath))
+                : Path.GetFileNameWithoutExtension(sourcePath);
+
+            string results = usingSdFolder
+                ? SdCardSampleNameDecoder.BuildReport(sourcePath)
+                : CombinedSampleNameResolver.Scan(sourcePath);
 
             string projectDirectory = FindProjectDirectory();
             string outputDirectory = Path.Combine(
                 projectDirectory,
-                Path.GetFileNameWithoutExtension(_currentBackupPath) +
-                "_SampleReferenceResults");
+                sourceName + "_SampleReferenceResults");
 
             Directory.CreateDirectory(outputDirectory);
 
@@ -884,9 +963,9 @@ public partial class MainWindow : Window
                        new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)))
             {
                 writer.WriteLine("ALESIS STRIKE MULTIPAD - SAMPLE REFERENCE RESULTS");
-                writer.WriteLine($"Source backup: {Path.GetFileName(_currentBackupPath)}");
+                writer.WriteLine($"Source: {sourcePath}");
                 writer.WriteLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-                writer.WriteLine("This report contains analysis results only; it does not include the original backup.");
+                writer.WriteLine("This report contains analysis results only; it does not include WAV audio.");
                 writer.WriteLine();
                 writer.Write(results);
             }
@@ -900,14 +979,22 @@ public partial class MainWindow : Window
                 writer.WriteLine();
                 writer.WriteLine("Open SampleReferenceResults.txt to read the complete report.");
                 writer.WriteLine();
-                writer.WriteLine("The report separates factory sample-name lookup from embedded HAD/WAV directory metadata.");
-                writer.WriteLine("It compares HAD audio-format descriptors and audio-data offsets/lengths with the corresponding RIFF/WAV headers and data chunks.");
-                writer.WriteLine("A HAD/WAV directory match is not, by itself, proof that a KITI layer reference points to that WAV file.");
+                if (usingSdFolder)
+                {
+                    writer.WriteLine("This report resolves KITI sample references using numbered INTH .had metadata files under WAV/HEAD.");
+                    writer.WriteLine("The two-byte KITI reference is interpreted as a big-endian number N and maps to folder N / 100 and file N % 100.");
+                    writer.WriteLine("The original WAV audio files are not required for sample-name lookup.");
+                }
+                else
+                {
+                    writer.WriteLine("The report separates factory sample-name lookup from embedded HAD/WAV directory metadata.");
+                    writer.WriteLine("It compares HAD audio-format descriptors and audio-data offsets/lengths with the corresponding RIFF/WAV headers and data chunks.");
+                    writer.WriteLine("A HAD/WAV directory match is not, by itself, proof that a KITI layer reference points to that WAV file.");
+                }
                 writer.WriteLine();
-                writer.WriteLine($"Original backup filename: {Path.GetFileName(_currentBackupPath)}");
+                writer.WriteLine($"Original source: {sourcePath}");
             }
 
-            // Preserve the existing convenient clipboard workflow too.
             try
             {
                 System.Windows.Clipboard.SetText(results);
@@ -927,7 +1014,7 @@ public partial class MainWindow : Window
                 $"Folder:\n{outputDirectory}\n\n" +
                 $"SampleReferenceResults.txt: {reportInfo.Length:N0} bytes\n" +
                 $"README.txt: {readmeInfo.Length:N0} bytes\n\n" +
-                "The report was also copied to the clipboard. You can commit the folder directly.",
+                "The report was also copied to the clipboard.",
                 "Sample Reference Results",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
@@ -939,7 +1026,6 @@ public partial class MainWindow : Window
                 "Sample Reference Results Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
-
             StatusText.Text = "Sample reference report export failed.";
         }
     }
