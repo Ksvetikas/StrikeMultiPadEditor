@@ -3,7 +3,7 @@ name: Windows build
 on:
   push:
     branches: [main, 'feature/**']
-    paths: ['**.cs', '**.xaml', '**.csproj', '.github/workflows/windows-build.yml']
+    paths: ['**.cs', '**/*.cs', '*.cs', '**.xaml', '**/*.xaml', '*.xaml', '**.csproj', '.github/workflows/windows-build.yml']
   pull_request:
     branches: [main]
     paths: ['**.cs', '**.xaml', '**.csproj', '.github/workflows/windows-build.yml']
