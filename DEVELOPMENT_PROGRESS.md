@@ -276,3 +276,11 @@ not necessary editing controls. Existing useful kit/layer information and the
 duplicate-ID safety refusal remain. The decoder notes and regression harness
 are retained as developer references/tests, not exposed as UI features.
 Future work is focused on practical editing and reliable save/reopen behavior.
+
+
+The subsequent Windows workflow run #28
+(https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/48767782503)
+also completed successfully. Its WPF build and binary regression checks passed.
+This run verifies the C# parameter formatter change and workflow path-filter
+adjustment. The later removal of diagnostic-only UI fields is a small XAML/C#
+cleanup and is being verified separately.
