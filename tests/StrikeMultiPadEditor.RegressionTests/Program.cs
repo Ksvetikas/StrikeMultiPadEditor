@@ -82,6 +82,14 @@ static class RegressionTests
             data, data.Length - 0x20, false, 0x09, out _),
             "Truncated layer record must not resolve.");
 
+        // Duplicate parameter IDs are ambiguous and must not silently
+        // resolve to whichever slot happens to appear first.
+        data[0x0C] = 0x09;
+        data[0x0D] = 0x44;
+        Assert(!StrikeParameterDecoder.TryGetValueOffset(
+            data, 0, false, 0x09, out _),
+            "Duplicate parameter IDs must be rejected as ambiguous.");
+
         byte[] kiti = new byte[0x180];
         Array.Fill(kiti, (byte)0xFF, 0x28, 22 * 4);
         kiti[0x28] = 0x13;
