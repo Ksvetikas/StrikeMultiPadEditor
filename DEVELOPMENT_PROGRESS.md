@@ -1,0 +1,97 @@
+# Strike MultiPad Editor — Development Progress Log
+
+Last updated: 2026-12-11
+
+## Current working branch
+
+- Repository: https://github.com/Ksvetikas/StrikeMultiPadEditor
+- Working branch: `feature/confirmed-loop-playback-edit`
+- Base branch: `main`
+- The work described here is committed to the feature branch only. Do not assume it has been merged into `main`.
+
+## Working method
+
+1. Preserve original kit bytes unless a field has a sufficiently supported mapping.
+2. Keep raw/unknown bytes and metadata intact.
+3. Distinguish structural observations, strong candidates, and device-confirmed mappings.
+4. Prefer controlled device edits followed by fresh backup comparisons to identify enum values and parameter IDs.
+5. Validate offsets and expected parameter IDs before writing.
+6. Record negative findings and unresolved questions as well as successful decoding.
+7. Do not claim a build passed unless Windows CI or a local Windows/.NET build actually reports success.
+
+## Current binary structure findings
+
+- KITI records have the signature/record size documented in `KitDecoder.cs`; the record size is `0x180`.
+- KITI position-parameter table begins at KITI + `0x28`, with 22 entries of 4 bytes each.
+- Each parameter entry is `ID, value, metadata byte 1, metadata byte 2`. `FF` marks unused entries in examined records.
+- Layer parameter table begins at Layer + `0x08`, with the same 22 × 4-byte entry format.
+- Layer parameter IDs are a separate namespace from KITI position parameter IDs. Never infer that equal IDs mean equal controls.
+- Metadata bytes are retained verbatim; do not assume all metadata pairs are min/max values.
+- Candidate sound-layer header contains sample reference at +0/+1, velocity low at +2 and velocity high at +3 in the current decoder model. Preserve other header bytes unless specifically decoded.
+- Physical hardware pad/trigger/footswitch mapping to KITI records remains unverified. KITI record order and descriptor families must not be presented as a proven hardware mapping.
+
+## Parameter mapping confidence
+
+### Strong / currently used by editor
+
+- KITI ID `00`: Kit Level; matches documented 0–100 range/default and is consistent across the analysed set.
+- KITI ID `08`: MIDI Note Output; values match documented 0–127 range and stored note values.
+- Layer ID `00`: Layer Volume; strong match to documented 0–100 range.
+- Layer ID `09`: Playback Mode parameter slot is identified as a parameter entry in the layer table, but its enum values are not all confirmed. See correction below.
+- Layer sample reference and velocity boundaries are decoded/writable by the existing candidate-layer editor; retain the current endian and offset assumptions pending independent device round-trip validation.
+
+### Candidates — not device-confirmed
+
+- KITI ID `02`: Pan candidate; observed value 15 with metadata 00 1F, consistent with a centered setting.
+- KITI ID `09`: Curve candidate; observed default zero matches Normal, but alternative values not established.
+- KITI ID `10`: Fixed Level candidate; observed 0/90 pattern is consistent with Off/fixed velocity.
+- KITI ID `11`: Sensitivity candidate; values/ranges and shared-note patterns support the interpretation.
+- KITI ID `12`: Threshold candidate; common value 4 matches documented default.
+- KITI ID `16`: Kit FX Level candidate.
+- Layer ID `02`: Pan candidate; observed default 15, but no non-default sample proves mapping.
+- Layer IDs `1A` and `1B`: Fade In/Fade Out pair candidate only; all observed values are zero.
+- Layer ID `1C`: Priority candidate; metadata 00 02 fits three documented choices, but only value zero observed.
+- Layer ID `19`: unresolved; could be assignment/enabled state or Poly/Mono. Do not label it either way.
+- KITI IDs `0C`, `0F`, `13`, `14`, `15`, `0E`, and `17`: option-count / paired-control candidates only; see detailed parameter notes.
+
+## Playback mode — important correction
+
+The layer-table ID `09` has metadata `00 05`. Backup005 has 3,168 records with values:
+- 0: 3,148 occurrences
+- 1: 17 occurrences
+- 2: 1 occurrence
+- 5: 2 occurrences
+
+Code 5 is a strong RoundRobin candidate because both layers of the same CUSTOM DRUMS KITI position contain code 5, matching Alesis' documented automatic paired-layer RoundRobin behavior.
+
+Code 0 is a OneShot candidate. Codes 1 and 2 plausibly correspond to Alter and Loop by menu order, but that is not independently established. The Lenny Kravitz export associates code 2 with sample Verse and code 1 with BigBen; sample names alone do not prove their playback modes.
+
+**Correction to the editor work on this branch:** an earlier UI implementation labelled code 2 as “confirmed Loop”. That wording overstated the evidence. Code 2 must be shown as a *Loop candidate (unconfirmed)*. Do not treat it as confirmed, and do not assign names to codes 0, 1, or 2 as proven enum mappings until a controlled device edit/fresh-backup comparison confirms them. The current control only offers preserving the current raw value or explicitly writing candidate code 2; it does not offer unverified alternate codes.
+
+## Editor implementation checkpoint
+
+- Branch `feature/confirmed-loop-playback-edit` contains a new playback-mode selector in the selected sound-layer editor.
+- Before a playback write, the code checks the layer block bounds, parameter table slot alignment, expected ID `09`, and that the slot lies within the layer block.
+- The volume writer uses a similar ID-checked slot resolver for layer ID `00`.
+- The selector preserves the raw playback value unless the candidate Loop/code 2 option is explicitly selected.
+- Existing velocity/sample/volume edits are retained.
+- The editor stages changes in memory; user must export the edited kit to persist them.
+- No build or test result has yet been confirmed for these latest commits. The repo's Windows GitHub Actions workflow targets .NET 10 and runs `dotnet build StrikeMultiPadEditor.csproj --configuration Release`; run/verify that workflow before calling this build-ready.
+
+## Next investigation
+
+1. Perform controlled device changes for one layer parameter at a time: pan, fade in, fade out, priority, and playback mode. Save fresh backups after each single change.
+2. Compare corresponding KITI/layer records and record changed offsets, old/new bytes, metadata, and repeatability.
+3. Check whether a field changes in both A/B layers or only the selected layer.
+4. Verify whether values are direct integers, enums, signed values, or scaled values.
+5. Only after a mapping is supported, add the editor control and a validated writer.
+6. Add regression fixtures from the supplied backup resources so decoders and writers can be tested without hardware.
+
+## Evidence references
+
+- Detailed historical decoder analysis: `DECODED_PARAMETER_UPDATE_NOTES.txt`.
+- Candidate layer parsing: `CandidateLayerDecoder.cs`.
+- Parameter decoding: `StrikeParameterDecoder.cs`.
+- KITI structure: `KitDecoder.cs`.
+- Official user guide: https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+- Official Alesis FAQ (RoundRobin paired-layer behavior): https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
