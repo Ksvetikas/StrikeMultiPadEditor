@@ -133,8 +133,9 @@ static class RegressionTests
         const int entryOffset = 0x40;
         const int headerSize = 0x180;
         const int payloadSize = 0x2660;
+        byte[] expectedTrailing = { 0xA1, 0xB2, 0xC3, 0xD4, 0xE5 };
         int payloadOffset = entryOffset + headerSize;
-        int fileLength = payloadOffset + payloadSize;
+        int fileLength = payloadOffset + payloadSize + expectedTrailing.Length;
         byte[] backup = new byte[fileLength];
 
         Encoding.ASCII.GetBytes("PACKBKF\0").CopyTo(backup, 0);
@@ -144,6 +145,7 @@ static class RegressionTests
 
         Encoding.ASCII.GetBytes("KITC").CopyTo(backup, payloadOffset);
         Encoding.ASCII.GetBytes("Regression Kit").CopyTo(backup, payloadOffset + 0xC0);
+        expectedTrailing.CopyTo(backup, payloadOffset + payloadSize);
 
         string path = Path.Combine(Path.GetTempPath(), $"strike-regression-{Guid.NewGuid():N}.bkf");
         try
@@ -154,7 +156,8 @@ static class RegressionTests
             Assert(kits[0].KitType == "KITC", "Kit type mismatch.");
             Assert(kits[0].FileName == "Regression Kit.kit", "Kit name mismatch.");
             Assert(kits[0].Data.Length == payloadSize, "Kit payload size mismatch.");
-            Assert(kits[0].TrailingBytes.Length == 0, "Unexpected trailing bytes.");
+            Assert(kits[0].TrailingBytes.SequenceEqual(expectedTrailing),
+                "Trailing bytes were not retained exactly.");
         }
         finally
         {
