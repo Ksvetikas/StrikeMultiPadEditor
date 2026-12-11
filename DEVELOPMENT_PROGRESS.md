@@ -305,3 +305,15 @@ big-endian sample references, metadata and unrelated-byte preservation,
 duplicate-ID rejection without partial mutation, unsupported playback-code
 rejection, and invalid velocity rejection. Windows CI is pending for these
 changes.
+
+
+The diagnostic-UI cleanup had two closely spaced CI pushes. Run #29 failed
+because it checked out the intermediate XAML-only removal commit while the
+C# references to the removed controls were still present; the compiler listed
+those five missing control names. The following run #30 checked out the paired
+XAML/C# cleanup and passed both the WPF build and regression runner. This was
+a commit-order mismatch, not a decoder or edit-writer defect.
+
+Atomic layer-edit writer commits have since triggered runs #32 and #33. They
+are the relevant pending verification for the new write path and regression
+coverage.
