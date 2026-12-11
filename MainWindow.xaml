@@ -412,40 +412,7 @@
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
 
-                                        <TextBlock Text="Kit Level"
-                                                   Foreground="#8995A5"/>
-                                        <TextBlock x:Name="PadKitLevelText"
-                                                   Text="Not decoded"
-                                                   Foreground="White"
-                                                   Margin="0,2,0,8"/>
 
-                                        <TextBlock Text="Pad Pan (candidate)"
-                                                   Foreground="#8995A5"/>
-                                        <TextBlock x:Name="PadPanText"
-                                                   Text="Not decoded"
-                                                   Foreground="White"
-                                                   Margin="0,2,0,8"/>
-
-                                        <TextBlock Text="Stop Mode (candidate)"
-                                                   Foreground="#8995A5"/>
-                                        <TextBlock x:Name="PadStopModeText"
-                                                   Text="Not decoded"
-                                                   Foreground="White"
-                                                   Margin="0,2,0,8"/>
-
-                                        <TextBlock Text="Sound On/Off (candidate)"
-                                                   Foreground="#8995A5"/>
-                                        <TextBlock x:Name="PadSoundText"
-                                                   Text="Not decoded"
-                                                   Foreground="White"
-                                                   Margin="0,2,0,8"/>
-
-                                        <TextBlock Text="Kit FX Level (candidate)"
-                                                   Foreground="#8995A5"/>
-                                        <TextBlock x:Name="PadKitFxLevelText"
-                                                   Text="Not decoded"
-                                                   Foreground="White"
-                                                   Margin="0,2,0,8"/>
                                     </StackPanel>
 
                                     <!-- WAVE A -->
