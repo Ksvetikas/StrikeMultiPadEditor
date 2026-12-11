@@ -95,3 +95,24 @@ Code 0 is a OneShot candidate. Codes 1 and 2 plausibly correspond to Alter and L
 - KITI structure: `KitDecoder.cs`.
 - Official user guide: https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
 - Official Alesis FAQ (RoundRobin paired-layer behavior): https://support.alesis.com/support/solutions/articles/69000840182-alesis-strike-multipad-frequently-asked-questions
+
+
+## Evidence reconciliation — playback mode confirmation (2026-12-11)
+
+A later section of `DECODED_PARAMETER_UPDATE_NOTES.txt` records two explicit user/device confirmations that supersede the earlier provisional wording above:
+
+- **KITI position parameter ID 13, value 0 = Loop** is confirmed for the pad-level Play Mode. This is separate from the per-layer field.
+- **Layer parameter ID 09, value 2 = Loop** is confirmed for the assigned `Verse` sample in the Lenny Kravitz kit. This is separate from KITI ID 13.
+- Layer ID 09 code 1 remains an Alter candidate based on menu order, not confirmed.
+- Layer ID 09 code 0 remains a OneShot candidate, not confirmed.
+- Layer ID 09 code 5 remains a strong RoundRobin candidate because both layers of the same CUSTOM DRUMS position store code 5 and the official FAQ describes paired-layer behavior. It is not yet a controlled enum confirmation.
+
+The earlier section in this log that calls layer code 2 “candidate, unconfirmed” is superseded by this addendum. The source notes' later confirmation is based on the user's explicit device observation, not on the sample name alone. The editor's Playback Mode label and parameter display have now been aligned with that evidence. The editor still preserves other raw enum values and only writes code 2 when Loop is explicitly selected.
+
+## Work completed in this continuation
+
+- Reconciled the decoder's UI descriptions with the later evidence in the detailed notes.
+- Updated the pad-level KITI ID 13 display to state that code 0 = Loop is device-confirmed.
+- Updated the layer ID 09 display and editor label to state that code 2 = Loop is device-confirmed for Verse.
+- Kept codes 0, 1, and 5 at their existing confidence levels; no additional enum meanings were inferred.
+- Build remains unverified: the current Windows workflow triggers for pushes to `main`, pull requests targeting `main`, or manual dispatch. This feature branch push alone does not run it.
