@@ -121,6 +121,9 @@
                     <Button Content="OPEN BACKUP"
                             Background="#E04444"
                             Click="OpenBackup_Click"/>
+                    <Button Content="OPEN SD FOLDER"
+                            Background="#426B55"
+                            Click="OpenSdCardFolder_Click"/>
                     <Button Content="EXTRACT SELECTED KIT"
                             Click="ExtractKit_Click"/>
                     <Button Content="COPY ALL LAYER DATA"
