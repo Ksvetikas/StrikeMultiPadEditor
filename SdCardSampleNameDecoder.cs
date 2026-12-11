@@ -32,8 +32,10 @@ public static class SdCardSampleNameDecoder
         foreach (string file in Directory.GetFiles(
                      headFolder, "*.had", SearchOption.AllDirectories))
         {
-            string folderText = Path.GetFileName(Path.GetDirectoryName(file));
-            string numberText = Path.GetFileNameWithoutExtension(file);
+            string folderText =
+                Path.GetFileName(Path.GetDirectoryName(file)) ?? string.Empty;
+            string numberText =
+                Path.GetFileNameWithoutExtension(file) ?? string.Empty;
 
             if (!int.TryParse(folderText, out int folderNumber) ||
                 !int.TryParse(numberText, out int fileNumber) ||
