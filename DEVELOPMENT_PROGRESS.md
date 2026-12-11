@@ -215,3 +215,24 @@ The regression harness adds checks for a truncated KITI record whose table bytes
 The first CI attempt for the record-boundary tests exposed an error in the new test fixture, not in the application build or decoder: the synthetic 0x5F-byte truncated layer buffer attempted to fill all 22 parameter slots (88 bytes) starting at offset 0x08, which exceeded the fixture's length. The WPF application build passed; the regression runner stopped in fixture setup before it could exercise the new boundary assertions.
 
 The fixture now fills only the bytes actually present after offset 0x08. The intended assertion remains that a layer block one byte shorter than 0x60 is rejected. This is a test-data correction only; decoder behavior is unchanged. A new Windows CI run is expected from this test-only commit.
+
+
+## Read-only KITI control inspector expansion (2026-12-11)
+
+The selected candidate-layer inspector now surfaces additional KITI position
+parameters alongside the existing response fields: Kit Level (ID 00), Pad Pan
+(ID 02), Stop Mode (ID 0F), Sound On/Off (ID 15), and Kit FX Level (ID 16).
+The labels explicitly retain candidate wording where the mapping is not
+confirmed. Kit Level remains labelled without a candidate qualifier because
+its 0-100 range/default match is strong.
+
+The inspector is read-only for these additional fields. It displays the
+decoded raw value and the decoder's current meaning text; no new binary write
+path or enum interpretation was added. This is a presentation improvement
+based on the existing parameter evidence, not proof of the candidate mappings.
+The physical hardware-position-to-KITI-record relationship remains unverified.
+
+Windows CI run #24 (run ID `48767163828`) completed successfully after the
+record-boundary guard and regression-fixture correction: the WPF editor build
+and binary regression checks both passed. The next XAML/C# inspector change
+will receive its own Windows CI verification.
