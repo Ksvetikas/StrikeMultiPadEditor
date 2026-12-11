@@ -716,7 +716,9 @@ public partial class MainWindow : Window
         output.AppendLine("ALESIS STRIKE MULTIPAD - COMPLETE KIT LAYER DATA");
         output.AppendLine($"Source: {sourcePath}");
         output.AppendLine($"Kit: {selectedKit.FileName}");
-        output.AppendLine($"Kit record offset: 0x{selectedKit.RecordOffset:X8}");
+        output.AppendLine(selectedKit.IsStandaloneFile
+            ? "Kit source: standalone SD-card .kit file"
+            : $"Kit record offset: 0x{selectedKit.RecordOffset:X8}");
         output.AppendLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
         output.AppendLine($"KITI layer blocks: {layers.Count}");
         output.AppendLine();
