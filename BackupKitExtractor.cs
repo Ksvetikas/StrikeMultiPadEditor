@@ -29,7 +29,7 @@ public static class BackupKitExtractor
 {
     private const int FirstEntryOffset = 0x40;
     private const int FileHeaderSize = 0x180;
-    // The 16 KITI records occupy 0x2660 bytes in the KITC layout.
+    // The 24 KITI records plus the 0x260-byte KITH header occupy 0x2660 bytes.
     // Remaining bytes in the directory entry are retained separately.
     private const int KitDataSize = 0x2660;
     private const int NextEntryFieldOffset = 0x10;
