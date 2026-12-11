@@ -550,7 +550,7 @@
                                         </Grid>
 
                                         <StackPanel Margin="0,8,0,0">
-                                            <TextBlock Text="Layer Volume (0–100; parameter mapping candidate)"
+                                            <TextBlock Text="Layer Volume (0–100; Layer parameter ID 00)"
                                                        Foreground="#8995A5"
                                                        Margin="0,0,0,4"/>
                                             <TextBox x:Name="LayerVolumeTextBox"
