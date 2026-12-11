@@ -116,3 +116,24 @@ The earlier section in this log that calls layer code 2 “candidate, unconfirme
 - Updated the layer ID 09 display and editor label to state that code 2 = Loop is device-confirmed for Verse.
 - Kept codes 0, 1, and 5 at their existing confidence levels; no additional enum meanings were inferred.
 - Build remains unverified: the current Windows workflow triggers for pushes to `main`, pull requests targeting `main`, or manual dispatch. This feature branch push alone does not run it.
+
+
+## Binary regression harness and safe parameter-slot resolution (2026-12-11)
+
+A dependency-free regression harness has been added at `tests/StrikeMultiPadEditor.RegressionTests`. It is a small .NET console project referencing the WPF editor assembly; it uses synthetic fixtures so it does not need to modify or redistribute a user's backup.
+
+Current checks:
+
+1. Parameter table decoding skips unused `FF` slots and retains both metadata bytes and the layer-relative slot offset.
+2. Parameter value offset resolution checks record bounds and the live slot ID, and verifies that a value-byte edit leaves every other byte—including metadata—unchanged.
+3. Candidate layer decoding reads the two-byte sample reference in big-endian order, velocity low/high from header bytes +02/+03, and the Layer A/Layer B assignment state.
+4. Backup extraction accepts a synthetic `PACKBKF` / `FILEH` / `KITC` entry with the observed 0x2660-byte kit payload and preserves the kit name.
+5. Invalid backup signatures are rejected with `InvalidDataException`.
+
+A shared `StrikeParameterDecoder.TryGetValueOffset` method now resolves parameter value-byte offsets for both KITI (0x180-byte record) and layer (0x60-byte block) tables. It checks the containing record bounds, table bounds, and the actual parameter ID at the resolved slot. The editor's layer-parameter write path uses this resolver after confirming that the decoded layer contains the requested ID.
+
+The main WPF project explicitly excludes test source files from its default compile glob. The Windows Actions workflow builds the app and runs the regression harness. The workflow's push trigger now includes `feature/**` so this work can be validated on the working branch without opening or merging a pull request.
+
+Repository hygiene: `.gitignore` now excludes `bin/`, `obj/`, and `.vs/` in addition to `publish/`. Existing tracked build artifacts are not removed in this change; ignore rules prevent new untracked build output from being added.
+
+**Verification status:** the tests are committed but have not yet been executed in this environment. A Windows Actions run is expected from the feature-branch push; record its result here after the run completes. Do not treat the synthetic tests as proof that all real-world BKF variants are supported.
