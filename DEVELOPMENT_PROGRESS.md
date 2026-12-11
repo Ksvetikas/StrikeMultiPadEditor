@@ -208,3 +208,10 @@ A further decoder review found that the table parser checked whether the 22 slot
 `DecodeKitiTable` now requires the full 0x180-byte KITI record at the supplied offset. `DecodeLayerTable` requires the full 0x60-byte layer block. Negative and out-of-range offsets return an empty parameter list rather than decoding partial data. This prevents a truncated structure from being interpreted using bytes that merely happen to remain in the file.
 
 The regression harness adds checks for a truncated KITI record whose table bytes alone would fit, a one-byte-short layer block, and invalid offsets. Existing valid-record parsing and metadata-preservation checks remain unchanged. Windows CI verification is pending for these source/test changes.
+
+
+## Regression fixture correction after CI run #23 (2026-12-11)
+
+The first CI attempt for the record-boundary tests exposed an error in the new test fixture, not in the application build or decoder: the synthetic 0x5F-byte truncated layer buffer attempted to fill all 22 parameter slots (88 bytes) starting at offset 0x08, which exceeded the fixture's length. The WPF application build passed; the regression runner stopped in fixture setup before it could exercise the new boundary assertions.
+
+The fixture now fills only the bytes actually present after offset 0x08. The intended assertion remains that a layer block one byte shorter than 0x60 is rejected. This is a test-data correction only; decoder behavior is unchanged. A new Windows CI run is expected from this test-only commit.
