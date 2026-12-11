@@ -249,3 +249,18 @@ The Windows workflow's push path filter was broadened to include explicit
 root-level and nested `.cs` / `.xaml` glob forms. This ensures source-file
 commits reliably trigger the build and regression workflow. The new inspector
 C# formatter change and this workflow adjustment are pending a fresh CI run.
+
+
+## Inspector UI verification checkpoint (2026-12-11)
+
+Windows workflow run [#25](https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/48767608114)
+completed successfully. Both the WPF editor build and the binary regression
+runner passed for the XAML inspector expansion commit.
+
+A subsequent Windows workflow run
+[#28](https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/48767782503)
+was triggered from the workflow-filter update after the C# inspector formatter
+change. At the latest check, checkout had completed and .NET 10 SDK installation
+was still in progress; the WPF build and regression runner had not started.
+Therefore run #25 verifies the XAML expansion, while run #28 is the pending
+verification for the latest C# formatter and complete branch state.
