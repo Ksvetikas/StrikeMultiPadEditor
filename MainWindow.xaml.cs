@@ -448,82 +448,30 @@ public partial class MainWindow : Window
             layerVolume = parsedVolume;
         }
 
-        StrikeParameter? volumeParameter =
-            layer.LayerParameters.FirstOrDefault(parameter => parameter.Id == 0x00);
-        if (layerVolume.HasValue && volumeParameter == null)
-        {
-            MessageBox.Show(
-                "This layer has no identified volume parameter slot. The volume value was not changed.",
-                "Layer Volume Unavailable",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
-            return;
-        }
-
-        int? volumeValueOffset = layerVolume.HasValue
-            ? FindLayerParameterValueOffset(layer, kit.Data, 0x00)
-            : null;
-        if (layerVolume.HasValue && !volumeValueOffset.HasValue)
-        {
-            MessageBox.Show(
-                "The layer volume parameter slot could not be verified. No changes were applied.",
-                "Layer Volume Unavailable",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
-            return;
-        }
-
-        int? playbackValueOffset =
-            LayerPlaybackCombo.SelectedIndex == 1
-                ? FindLayerParameterValueOffset(layer, kit.Data, 0x09)
-                : null;
-        if (LayerPlaybackCombo.SelectedIndex == 1 &&
-            !playbackValueOffset.HasValue)
-        {
-            MessageBox.Show(
-                "This layer has no verifiable playback-mode parameter slot. No changes were applied.",
-                "Playback Mode Unavailable",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
-            return;
-        }
-
         WaveSampleNameMatch? selectedSample =
             SamplePickerCombo.SelectedItem as WaveSampleNameMatch;
 
-        if (selectedSample != null &&
-            (selectedSample.SampleIndex < 0 ||
-             selectedSample.SampleIndex > ushort.MaxValue))
+        int? sampleIndex = selectedSample?.SampleIndex;
+        int? playbackMode =
+            LayerPlaybackCombo.SelectedIndex == 1 ? 0x02 : null;
+
+        if (!LayerEditWriter.TryApply(
+                kit.Data,
+                layer.DataOffset,
+                velocityLow,
+                velocityHigh,
+                sampleIndex,
+                layerVolume,
+                playbackMode,
+                out string editError))
         {
             MessageBox.Show(
-                "The selected sample does not have a valid SD-card reference number.",
-                "Sample Selection Error",
+                editError,
+                "Layer Edit Error",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
             return;
         }
-
-        // The sample reference is stored as a two-byte big-endian index,
-        // followed by the velocity-low and velocity-high bytes.
-        if (selectedSample != null)
-        {
-            kit.Data[layer.DataOffset] =
-                (byte)(selectedSample.SampleIndex >> 8);
-            kit.Data[layer.DataOffset + 1] =
-                (byte)(selectedSample.SampleIndex & 0xFF);
-        }
-
-        kit.Data[layer.DataOffset + 2] = (byte)velocityLow;
-        kit.Data[layer.DataOffset + 3] = (byte)velocityHigh;
-
-        if (layerVolume.HasValue && volumeValueOffset.HasValue)
-            kit.Data[volumeValueOffset.Value] = (byte)layerVolume.Value;
-
-        // Code 2 = Loop is device-confirmed for the Verse sample in the
-        // Lenny Kravitz kit. Preserve other raw values; write code 2 only
-        // when the user explicitly selects Loop.
-        if (playbackValueOffset.HasValue)
-            kit.Data[playbackValueOffset.Value] = 0x02;
 
         int recordNumber = layer.RecordNumber;
         string layerName = layer.LayerName;
