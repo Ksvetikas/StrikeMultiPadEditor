@@ -153,3 +153,18 @@ Both substantive workflow steps completed successfully on the Windows runner usi
 Checkout, SDK setup, and job cleanup also completed successfully. This confirms the application compiles and the current synthetic regression suite passes in the CI environment. It does not replace a real-device round-trip test, prove every BKF variant is supported, or confirm the still-candidate parameter mappings listed above.
 
 The local environment used during this work does not have the .NET SDK installed; verification was performed by GitHub Actions, not a local build. The workflow run is attached to commit `1aa9b4c`; subsequent changes to this log are documentation-only.
+
+
+## Inspector label correction (2026-12-11)
+
+A review of the selected-layer editor found that the Layer Volume input still said
+“parameter mapping candidate”, even though Layer parameter ID `00` is already
+classified as a strong mapping to the documented Sound > Mix > Volume control
+(0–100). The XAML label now reads “Layer Volume (0–100; Layer parameter ID 00)”.
+This is a wording correction only; no binary write behavior or parameter mapping
+was changed.
+
+Because the Windows workflow includes XAML changes in its push path filter, this
+commit should receive a fresh Windows build and regression run. The successful
+run #17 above verifies the preceding code/test commit, not this later XAML-only
+label change.
