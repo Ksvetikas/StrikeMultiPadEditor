@@ -73,6 +73,48 @@ public static class StrikeParameterDecoder
         return DecodeTable(data, layerOffset + LayerParameterOffset, false);
     }
 
+    /// <summary>
+    /// Finds the value byte for a parameter in a KITI or layer table.
+    /// The four-byte slot ID is checked again against the source bytes so
+    /// callers cannot accidentally write through a stale decoded offset.
+    /// </summary>
+    public static bool TryGetValueOffset(
+        byte[]? data,
+        int recordOffset,
+        bool isKiti,
+        byte parameterId,
+        out int valueOffset)
+    {
+        valueOffset = -1;
+
+        int recordSize = isKiti ? 0x180 : 0x60;
+        int tableOffset = isKiti ? KitiParameterOffset : LayerParameterOffset;
+
+        if (data == null ||
+            recordOffset < 0 ||
+            recordOffset > data.Length - recordSize)
+            return false;
+
+        int firstSlot = recordOffset + tableOffset;
+        int tableLength = ParameterSlotCount * ParameterSlotSize;
+
+        if (firstSlot < recordOffset ||
+            firstSlot > recordOffset + recordSize - tableLength)
+            return false;
+
+        for (int slot = 0; slot < ParameterSlotCount; slot++)
+        {
+            int slotOffset = firstSlot + slot * ParameterSlotSize;
+            if (data[slotOffset] != parameterId)
+                continue;
+
+            valueOffset = slotOffset + 1;
+            return true;
+        }
+
+        return false;
+    }
+
     private static List<StrikeParameter> DecodeTable(
         byte[] data, int tableOffset, bool isKiti)
     {
