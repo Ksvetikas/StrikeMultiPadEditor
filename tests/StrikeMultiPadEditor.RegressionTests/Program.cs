@@ -67,7 +67,7 @@ static class RegressionTests
         // Likewise, reject a layer block that is shorter than 0x60 bytes,
         // even if its available bytes contain a plausible parameter table.
         byte[] truncatedLayer = new byte[0x5F];
-        Array.Fill(truncatedLayer, (byte)0xFF, 0x08, 22 * 4);
+        Array.Fill(truncatedLayer, (byte)0xFF, 0x08, truncatedLayer.Length - 0x08);
         truncatedLayer[0x08] = 0x00;
         truncatedLayer[0x09] = 0x64;
         Assert(StrikeParameterDecoder.DecodeLayerTable(truncatedLayer, 0).Count == 0,
