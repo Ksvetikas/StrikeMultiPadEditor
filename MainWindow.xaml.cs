@@ -519,9 +519,9 @@ public partial class MainWindow : Window
         if (layerVolume.HasValue && volumeValueOffset.HasValue)
             kit.Data[volumeValueOffset.Value] = (byte)layerVolume.Value;
 
-        // Only Loop (code 2) has a confirmed numeric mapping. Other raw
-        // playback values are left untouched unless the user explicitly
-        // selects the confirmed Loop option.
+        // Code 2 is a Loop candidate inferred from limited backup evidence,
+        // not a device-confirmed enum mapping. Preserve other raw values;
+        // write candidate code 2 only when explicitly selected.
         if (playbackValueOffset.HasValue)
             kit.Data[playbackValueOffset.Value] = 0x02;
 
