@@ -298,11 +298,6 @@ public partial class MainWindow : Window
         PadCurveText.Text = "—";
         PadThresholdText.Text = "—";
         PadFixedLevelText.Text = "—";
-        PadKitLevelText.Text = "—";
-        PadPanText.Text = "—";
-        PadStopModeText.Text = "—";
-        PadSoundText.Text = "—";
-        PadKitFxLevelText.Text = "—";
 
         WaveASampleText.Text = "—";
         WaveAVolumeText.Text = "—";
@@ -354,16 +349,6 @@ public partial class MainWindow : Window
             FormatParameter(selectedLayer.PositionParameters, 0x12);
         PadFixedLevelText.Text =
             FormatParameter(selectedLayer.PositionParameters, 0x10);
-        PadKitLevelText.Text =
-            FormatParameter(selectedLayer.PositionParameters, 0x00);
-        PadPanText.Text =
-            FormatParameter(selectedLayer.PositionParameters, 0x02);
-        PadStopModeText.Text =
-            FormatParameter(selectedLayer.PositionParameters, 0x0F);
-        PadSoundText.Text =
-            FormatParameter(selectedLayer.PositionParameters, 0x15);
-        PadKitFxLevelText.Text =
-            FormatParameter(selectedLayer.PositionParameters, 0x16);
 
         WaveASampleText.Text = FormatSample(waveA);
         WaveAVolumeText.Text = FormatParameter(waveA?.LayerParameters, 0x00);
@@ -652,9 +637,7 @@ public partial class MainWindow : Window
             return $"Ambiguous: parameter ID {id:X2} appears in {matches.Count} slots";
 
         StrikeParameter parameter = matches[0];
-        return $"{parameter.DisplayValue} — {parameter.Meaning} " +
-               $"[meta {parameter.Metadata1:X2} {parameter.Metadata2:X2}; " +
-               $"slot +0x{parameter.RelativeOffset:X2}]";
+        return $"{parameter.DisplayValue} — {parameter.Meaning}";
     }
 
     // ---------------------------------------------------------
