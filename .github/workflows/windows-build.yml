@@ -21,3 +21,6 @@ jobs:
 
       - name: Build WPF editor
         run: dotnet build StrikeMultiPadEditor.csproj --configuration Release
+
+      - name: Run binary regression checks
+        run: dotnet run --project tests/StrikeMultiPadEditor.RegressionTests/StrikeMultiPadEditor.RegressionTests.csproj --configuration Release
