@@ -168,3 +168,22 @@ Because the Windows workflow includes XAML changes in its push path filter, this
 commit should receive a fresh Windows build and regression run. The successful
 run #17 above verifies the preceding code/test commit, not this later XAML-only
 label change.
+
+
+## Ambiguous parameter-slot write guard (2026-12-11)
+
+Reviewing the shared parameter-offset resolver exposed one remaining ambiguity:
+if a malformed or unexpected record contains the same parameter ID in multiple
+slots, the resolver previously returned the first match. That could direct an
+edit to the wrong value byte without any indication that the table was
+ambiguous.
+
+The resolver now succeeds only when exactly one slot matches the requested ID.
+Missing IDs, invalid/truncated records, and duplicate IDs all return false.
+The regression harness now explicitly creates a duplicate ID and verifies that
+the resolver refuses to choose a slot. The existing metadata-preservation and
+unrelated-byte checks remain in place.
+
+This is defensive write-path hardening, not a claim that duplicate IDs occur in
+valid device files. Windows CI was triggered by these source/test changes; its
+result will be recorded separately.
