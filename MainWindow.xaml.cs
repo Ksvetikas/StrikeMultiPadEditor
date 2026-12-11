@@ -488,6 +488,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        string sourcePath = !string.IsNullOrWhiteSpace(_currentSdFolderPath)
+            ? _currentSdFolderPath
+            : _currentBackupPath!;
+        string sourceName = !string.IsNullOrWhiteSpace(_currentSdFolderPath)
+            ? Path.GetFileName(Path.TrimEndingDirectorySeparator(_currentSdFolderPath))
+            : Path.GetFileNameWithoutExtension(_currentBackupPath!);
+
         // Decode the selected kit at click time. This avoids relying on
         // the currently displayed layer collection and guarantees that the
         // export corresponds to the kit selected in the library.
@@ -501,7 +508,10 @@ public partial class MainWindow : Window
                     out WaveSampleNameMatch? catalogueMatch))
             {
                 layer.SampleName = catalogueMatch.SampleName;
-                layer.SampleNameSource = "Full sample catalogue";
+                layer.SampleNameSource =
+                    string.IsNullOrWhiteSpace(_currentSdFolderPath)
+                        ? "Full sample catalogue"
+                        : "SD-card HAD metadata";
             }
             else if (_factorySampleNameLookup.TryGetValue(
                          layer.SampleReference,
@@ -536,7 +546,7 @@ public partial class MainWindow : Window
         var output = new StringBuilder();
 
         output.AppendLine("ALESIS STRIKE MULTIPAD - COMPLETE KIT LAYER DATA");
-        output.AppendLine($"Source backup: {Path.GetFileName(_currentBackupPath)}");
+        output.AppendLine($"Source: {sourcePath}");
         output.AppendLine($"Kit: {selectedKit.FileName}");
         output.AppendLine($"Kit record offset: 0x{selectedKit.RecordOffset:X8}");
         output.AppendLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
@@ -621,12 +631,11 @@ public partial class MainWindow : Window
 
         try
         {
-            // Keep all backup-derived result files together in the project.
+            // Keep all source-derived result files together in the project.
             string projectDirectory = FindProjectDirectory();
             string outputDirectory = Path.Combine(
                 projectDirectory,
-                Path.GetFileNameWithoutExtension(_currentBackupPath) +
-                "_SampleReferenceResults");
+                sourceName + "_SampleReferenceResults");
 
             Directory.CreateDirectory(outputDirectory);
 
