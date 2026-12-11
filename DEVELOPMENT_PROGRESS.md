@@ -264,3 +264,15 @@ change. At the latest check, checkout had completed and .NET 10 SDK installation
 was still in progress; the WPF build and regression runner had not started.
 Therefore run #25 verifies the XAML expansion, while run #28 is the pending
 verification for the latest C# formatter and complete branch state.
+
+
+## Keep the application focused on editing (2026-12-11)
+
+Following user feedback, removed the additional read-only KITI candidate fields
+from the main inspector (Kit Level, Pad Pan, Stop Mode, Sound On/Off, Kit FX
+Level). Also removed raw metadata-byte and slot-offset details from the
+parameter display. These were investigative/diagnostic presentation elements,
+not necessary editing controls. Existing useful kit/layer information and the
+duplicate-ID safety refusal remain. The decoder notes and regression harness
+are retained as developer references/tests, not exposed as UI features.
+Future work is focused on practical editing and reliable save/reopen behavior.
