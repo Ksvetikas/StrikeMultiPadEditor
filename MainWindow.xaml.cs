@@ -313,6 +313,8 @@ public partial class MainWindow : Window
         VelocityLowTextBox.Text = "";
         VelocityHighTextBox.Text = "";
         LayerVolumeTextBox.Text = "";
+        LayerPlaybackCombo.SelectedIndex = 0;
+        LayerPlaybackCombo.IsEnabled = false;
         LayerEditStatusText.Text = "Select a candidate sound layer to edit.";
     }
 
@@ -370,6 +372,14 @@ public partial class MainWindow : Window
             layer.LayerParameters.FirstOrDefault(parameter => parameter.Id == 0x00);
         LayerVolumeTextBox.Text =
             volumeParameter?.Value.ToString() ?? "";
+
+        StrikeParameter? playbackParameter =
+            layer.LayerParameters.FirstOrDefault(parameter => parameter.Id == 0x09);
+        LayerPlaybackCombo.IsEnabled =
+            KitGrid.SelectedItem is KitFile selectedKit &&
+            FindLayerParameterValueOffset(layer, selectedKit.Data, 0x09).HasValue;
+        LayerPlaybackCombo.SelectedIndex =
+            playbackParameter?.Value == 0x02 ? 1 : 0;
 
         SamplePickerCombo.SelectedItem =
             _catalogueSampleNameLookup.TryGetValue(
@@ -450,20 +460,32 @@ public partial class MainWindow : Window
             return;
         }
 
-        int volumeValueOffset = -1;
-        if (layerVolume.HasValue && volumeParameter != null)
+        int? volumeValueOffset = layerVolume.HasValue
+            ? FindLayerParameterValueOffset(layer, kit.Data, 0x00)
+            : null;
+        if (layerVolume.HasValue && !volumeValueOffset.HasValue)
         {
-            volumeValueOffset =
-                layer.DataOffset + volumeParameter.RelativeOffset + 1;
-            if (volumeValueOffset < 0 || volumeValueOffset >= kit.Data.Length)
-            {
-                MessageBox.Show(
-                    "The layer volume parameter is outside the kit file.",
-                    "Layer Edit Error",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-                return;
-            }
+            MessageBox.Show(
+                "The layer volume parameter slot could not be verified. No changes were applied.",
+                "Layer Volume Unavailable",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            return;
+        }
+
+        int? playbackValueOffset =
+            LayerPlaybackCombo.SelectedIndex == 1
+                ? FindLayerParameterValueOffset(layer, kit.Data, 0x09)
+                : null;
+        if (LayerPlaybackCombo.SelectedIndex == 1 &&
+            !playbackValueOffset.HasValue)
+        {
+            MessageBox.Show(
+                "This layer has no verifiable playback-mode parameter slot. No changes were applied.",
+                "Playback Mode Unavailable",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            return;
         }
 
         WaveSampleNameMatch? selectedSample =
@@ -494,8 +516,14 @@ public partial class MainWindow : Window
         kit.Data[layer.DataOffset + 2] = (byte)velocityLow;
         kit.Data[layer.DataOffset + 3] = (byte)velocityHigh;
 
-        if (layerVolume.HasValue)
-            kit.Data[volumeValueOffset] = (byte)layerVolume.Value;
+        if (layerVolume.HasValue && volumeValueOffset.HasValue)
+            kit.Data[volumeValueOffset.Value] = (byte)layerVolume.Value;
+
+        // Only Loop (code 2) has a confirmed numeric mapping. Other raw
+        // playback values are left untouched unless the user explicitly
+        // selects the confirmed Loop option.
+        if (playbackValueOffset.HasValue)
+            kit.Data[playbackValueOffset.Value] = 0x02;
 
         int recordNumber = layer.RecordNumber;
         string layerName = layer.LayerName;
@@ -514,6 +542,40 @@ public partial class MainWindow : Window
             "Changes applied in memory. Export the edited kit to save them to a file.";
         StatusText.Text =
             $"Edited KITI record {recordNumber}, {layerName}.";
+    }
+
+    private static int? FindLayerParameterValueOffset(
+        CandidateLayer layer,
+        byte[] kitData,
+        byte parameterId)
+    {
+        const int layerBlockSize = 0x60;
+        const int firstParameterOffset = 0x08;
+        const int lastParameterOffset = 0x5C;
+
+        if (kitData == null ||
+            layer.DataOffset < 0 ||
+            layer.DataOffset + layerBlockSize > kitData.Length)
+            return null;
+
+        StrikeParameter? parameter =
+            layer.LayerParameters.FirstOrDefault(item => item.Id == parameterId);
+        if (parameter == null)
+            return null;
+
+        int slotOffset = parameter.RelativeOffset;
+        if (slotOffset < firstParameterOffset ||
+            slotOffset > lastParameterOffset ||
+            (slotOffset - firstParameterOffset) % 4 != 0)
+            return null;
+
+        int absoluteSlotOffset = layer.DataOffset + slotOffset;
+        if (absoluteSlotOffset < layer.DataOffset ||
+            absoluteSlotOffset + 4 > layer.DataOffset + layerBlockSize ||
+            kitData[absoluteSlotOffset] != parameterId)
+            return null;
+
+        return absoluteSlotOffset + 1;
     }
 
     private void SaveEditedKit_Click(
