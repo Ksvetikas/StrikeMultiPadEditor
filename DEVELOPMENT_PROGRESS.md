@@ -187,3 +187,15 @@ unrelated-byte checks remain in place.
 This is defensive write-path hardening, not a claim that duplicate IDs occur in
 valid device files. Windows CI was triggered by these source/test changes; its
 result will be recorded separately.
+
+
+## Ambiguous-slot guard — Windows CI verification (2026-12-11)
+
+GitHub Actions workflow run [#21](https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/48764319911), for the duplicate-ID regression-test commit `2b3d7505175e34e79d090e2f01bc81ee15609542`, completed with conclusion **success**.
+
+Both substantive steps passed on the Windows runner using .NET 10:
+
+- **Build WPF editor** — success.
+- **Run binary regression checks** — success, including the duplicate-parameter-ID refusal test.
+
+This verifies the shared offset resolver and current synthetic regression harness compile and pass in CI. It does not establish that duplicate IDs occur in valid device backups, nor does it replace testing edits through a real Strike MultiPad backup/device round trip. Local build remains unavailable because this environment has no .NET SDK installed.
