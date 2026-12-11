@@ -29,7 +29,7 @@ public sealed class StrikeParameter
                 return $"{Value} (MIDI note output)";
             if (IsKiti && Id == 0x13)
                 return Value == 0
-                    ? "0 (Loop; confirmed pad-level Play Mode)"
+                    ? "0 (Loop; device-confirmed pad-level Play Mode)"
                     : $"{Value} (pad-level Play Mode code; mapping unverified)";
             if (IsKiti && Id == 0x09)
                 return Value == 0
@@ -41,7 +41,7 @@ public sealed class StrikeParameter
                     0 => "0 (OneShot candidate; common default)",
                     5 => "5 (RoundRobin; strong candidate)",
                     1 => "1 (Alter candidate; menu-order inference)",
-                    2 => "2 (Loop; confirmed on Lenny Kravitz)",
+                    2 => "2 (Loop; device-confirmed for the Verse sample)",
                     _ => $"{Value} (unknown Playback Mode code)"
                 };
             if (!IsKiti && Id == 0x19)
@@ -123,7 +123,7 @@ public static class StrikeParameterDecoder
                 0x10 => "Fixed Level (candidate)",
                 0x11 => "Sensitivity (strong candidate)",
                 0x12 => "Threshold (candidate)",
-                0x13 => "Play Mode (value 0 = Loop confirmed)",
+                0x13 => "Play Mode (code 0 = Loop; device-confirmed)",
                 0x14 => "Control Mode (weak candidate)",
                 0x15 => "Sound On/Off (candidate)",
                 0x16 => "Kit FX Level (candidate)",
@@ -136,7 +136,7 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Layer volume",
             0x02 => "Layer pan (candidate)",
-            0x09 => "Playback Mode (code 2 = Loop confirmed)",
+            0x09 => "Playback Mode (code 2 = Loop; device-confirmed)",
             0x10 => "Unidentified layer parameter (not the velocity-zone low byte)",
             0x19 => "Poly/Mono candidate (assignment-flag alternative weakened; polarity unresolved)",
             0x1A => "Fade setting A (candidate)",
