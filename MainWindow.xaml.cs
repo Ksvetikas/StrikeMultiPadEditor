@@ -312,6 +312,7 @@ public partial class MainWindow : Window
         SamplePickerCombo.SelectedItem = null;
         VelocityLowTextBox.Text = "";
         VelocityHighTextBox.Text = "";
+        LayerVolumeTextBox.Text = "";
         LayerEditStatusText.Text = "Select a candidate sound layer to edit.";
     }
 
@@ -365,6 +366,11 @@ public partial class MainWindow : Window
         VelocityLowTextBox.Text = layer.VelocityLow.ToString();
         VelocityHighTextBox.Text = layer.VelocityHigh.ToString();
 
+        StrikeParameter? volumeParameter =
+            layer.LayerParameters.FirstOrDefault(parameter => parameter.Id == 0x00);
+        LayerVolumeTextBox.Text =
+            volumeParameter?.Value.ToString() ?? "";
+
         SamplePickerCombo.SelectedItem =
             _catalogueSampleNameLookup.TryGetValue(
                 layer.SampleReference,
@@ -415,6 +421,35 @@ public partial class MainWindow : Window
             return;
         }
 
+        int? layerVolume = null;
+        if (!string.IsNullOrWhiteSpace(LayerVolumeTextBox.Text))
+        {
+            if (!int.TryParse(LayerVolumeTextBox.Text, out int parsedVolume) ||
+                parsedVolume < 0 || parsedVolume > 100)
+            {
+                MessageBox.Show(
+                    "Layer Volume must be a whole number from 0 to 100.",
+                    "Invalid Layer Volume",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            layerVolume = parsedVolume;
+        }
+
+        StrikeParameter? volumeParameter =
+            layer.LayerParameters.FirstOrDefault(parameter => parameter.Id == 0x00);
+        if (layerVolume.HasValue && volumeParameter == null)
+        {
+            MessageBox.Show(
+                "This layer has no identified volume parameter slot. The volume value was not changed.",
+                "Layer Volume Unavailable",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            return;
+        }
+
         WaveSampleNameMatch? selectedSample =
             SamplePickerCombo.SelectedItem as WaveSampleNameMatch;
 
@@ -442,6 +477,23 @@ public partial class MainWindow : Window
 
         kit.Data[layer.DataOffset + 2] = (byte)velocityLow;
         kit.Data[layer.DataOffset + 3] = (byte)velocityHigh;
+
+        if (layerVolume.HasValue && volumeParameter != null)
+        {
+            int volumeValueOffset =
+                layer.DataOffset + volumeParameter.RelativeOffset + 1;
+            if (volumeValueOffset < 0 || volumeValueOffset >= kit.Data.Length)
+            {
+                MessageBox.Show(
+                    "The layer volume parameter is outside the kit file.",
+                    "Layer Edit Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
+
+            kit.Data[volumeValueOffset] = (byte)layerVolume.Value;
+        }
 
         int recordNumber = layer.RecordNumber;
         string layerName = layer.LayerName;
