@@ -65,11 +65,22 @@ public static class StrikeParameterDecoder
 
     public static List<StrikeParameter> DecodeKitiTable(byte[] data, int kitiOffset)
     {
+        // Require a complete KITI record; otherwise a truncated record could
+        // accidentally borrow parameter bytes from the following structure.
+        if (data == null || kitiOffset < 0 ||
+            kitiOffset > data.Length - 0x180)
+            return new List<StrikeParameter>();
+
         return DecodeTable(data, kitiOffset + KitiParameterOffset, true);
     }
 
     public static List<StrikeParameter> DecodeLayerTable(byte[] data, int layerOffset)
     {
+        // A layer table is meaningful only inside a complete 0x60-byte block.
+        if (data == null || layerOffset < 0 ||
+            layerOffset > data.Length - 0x60)
+            return new List<StrikeParameter>();
+
         return DecodeTable(data, layerOffset + LayerParameterOffset, false);
     }
 
