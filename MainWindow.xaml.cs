@@ -450,6 +450,22 @@ public partial class MainWindow : Window
             return;
         }
 
+        int volumeValueOffset = -1;
+        if (layerVolume.HasValue && volumeParameter != null)
+        {
+            volumeValueOffset =
+                layer.DataOffset + volumeParameter.RelativeOffset + 1;
+            if (volumeValueOffset < 0 || volumeValueOffset >= kit.Data.Length)
+            {
+                MessageBox.Show(
+                    "The layer volume parameter is outside the kit file.",
+                    "Layer Edit Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
+        }
+
         WaveSampleNameMatch? selectedSample =
             SamplePickerCombo.SelectedItem as WaveSampleNameMatch;
 
@@ -478,22 +494,8 @@ public partial class MainWindow : Window
         kit.Data[layer.DataOffset + 2] = (byte)velocityLow;
         kit.Data[layer.DataOffset + 3] = (byte)velocityHigh;
 
-        if (layerVolume.HasValue && volumeParameter != null)
-        {
-            int volumeValueOffset =
-                layer.DataOffset + volumeParameter.RelativeOffset + 1;
-            if (volumeValueOffset < 0 || volumeValueOffset >= kit.Data.Length)
-            {
-                MessageBox.Show(
-                    "The layer volume parameter is outside the kit file.",
-                    "Layer Edit Error",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-                return;
-            }
-
+        if (layerVolume.HasValue)
             kit.Data[volumeValueOffset] = (byte)layerVolume.Value;
-        }
 
         int recordNumber = layer.RecordNumber;
         string layerName = layer.LayerName;
