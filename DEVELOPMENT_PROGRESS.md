@@ -199,3 +199,12 @@ Both substantive steps passed on the Windows runner using .NET 10:
 - **Run binary regression checks** — success, including the duplicate-parameter-ID refusal test.
 
 This verifies the shared offset resolver and current synthetic regression harness compile and pass in CI. It does not establish that duplicate IDs occur in valid device backups, nor does it replace testing edits through a real Strike MultiPad backup/device round trip. Local build remains unavailable because this environment has no .NET SDK installed.
+
+
+## Parameter-table record-boundary guard (2026-12-11)
+
+A further decoder review found that the table parser checked whether the 22 slots fit in the overall byte array, but did not independently require the complete containing record/block to be present. In a truncated input, a table could therefore be parsed even though its enclosing KITI record or layer block was incomplete.
+
+`DecodeKitiTable` now requires the full 0x180-byte KITI record at the supplied offset. `DecodeLayerTable` requires the full 0x60-byte layer block. Negative and out-of-range offsets return an empty parameter list rather than decoding partial data. This prevents a truncated structure from being interpreted using bytes that merely happen to remain in the file.
+
+The regression harness adds checks for a truncated KITI record whose table bytes alone would fit, a one-byte-short layer block, and invalid offsets. Existing valid-record parsing and metadata-preservation checks remain unchanged. Windows CI verification is pending for these source/test changes.
