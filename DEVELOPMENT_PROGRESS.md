@@ -408,3 +408,8 @@ CI note: run 48949668049 failed at commit 45c4dd8 because that commit's decoder 
 ## Editor UI update — Poly / Mono visibility (2026-12-12)
 
 Wave A and Wave B details now each display Poly / Mono from layer parameter ID 19. Stored value 1 is labelled Poly (directly corroborated by the matching Backup005 Lenny Kravitz Verse layer and device screenshot); value 0 is labelled Mono (complementary-value inference). This field remains read-only. Playback Mode display remains read-only and preserves all values; the UI now explains that code 2 = Loop is confirmed while other enum values remain unresolved. Regression tests now assert the user-visible display text for Loop, Poly, and inferred Mono. No raw metadata or diagnostic UI was added.
+
+
+## Pad Output fields added to the editor (2026-12-12)
+
+The selected KITI record's Pad Response panel now includes Kit FX Level (clearly marked candidate, KITI ID 16) and MIDI Note Output (KITI ID 08, documented field), alongside Sensitivity, Curve, Threshold and Fixed Level. They are read-only; no KITI setting write support was added. The UI continues to state that physical pad-to-KITI mapping is unverified.
