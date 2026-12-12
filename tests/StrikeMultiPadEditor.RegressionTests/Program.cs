@@ -73,6 +73,24 @@ static class RegressionTests
         Assert(!unknownPadMode.DisplayValue.Contains("Loop;"), "Only device-confirmed KITI Play Mode code 0 should be labelled Loop.");
         var padModeTwo = new StrikeParameter { Id = 0x13, Value = 2, IsKiti = true };
         Assert(padModeTwo.DisplayValue.Contains("mapping unverified"), "KITI Play Mode code 2 must remain unmapped even though layer Playback Mode code 2 is confirmed Loop.");
+
+        // Pad response controls are useful to show, but their binary mappings
+        // are not device-confirmed. Protect the UI from silently upgrading
+        // these candidates to confirmed labels.
+        Assert(StrikeParameterDecoder.GetMeaning(0x09, true).Contains("candidate"),
+            "KITI Curve must remain a candidate mapping.");
+        Assert(StrikeParameterDecoder.GetMeaning(0x10, true).Contains("candidate"),
+            "KITI Fixed Level must remain a candidate mapping.");
+        Assert(StrikeParameterDecoder.GetMeaning(0x11, true).Contains("candidate"),
+            "KITI Sensitivity must remain a candidate mapping.");
+        Assert(StrikeParameterDecoder.GetMeaning(0x12, true).Contains("candidate"),
+            "KITI Threshold must remain a candidate mapping.");
+        var normalCurve = new StrikeParameter { Id = 0x09, Value = 0, IsKiti = true };
+        Assert(normalCurve.DisplayValue.Contains("documented default; binary code candidate"),
+            "Curve code 0 may show the documented Normal default but must retain candidate status.");
+        var expCurve = new StrikeParameter { Id = 0x09, Value = 1, IsKiti = true };
+        Assert(expCurve.DisplayValue.Contains("menu-order candidate"),
+            "Non-default curve codes must remain menu-order candidates.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
