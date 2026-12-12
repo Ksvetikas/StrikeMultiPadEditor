@@ -303,11 +303,13 @@ public partial class MainWindow : Window
         WaveAVolumeText.Text = "—";
         WaveAPanText.Text = "—";
         WaveAPlaybackText.Text = "—";
+        WaveAPolyMonoText.Text = "—";
 
         WaveBSampleText.Text = "—";
         WaveBVolumeText.Text = "—";
         WaveBPanText.Text = "—";
         WaveBPlaybackText.Text = "—";
+        WaveBPolyMonoText.Text = "—";
 
         SamplePickerCombo.SelectedItem = null;
         VelocityLowTextBox.Text = "";
@@ -354,11 +356,13 @@ public partial class MainWindow : Window
         WaveAVolumeText.Text = FormatParameter(waveA?.LayerParameters, 0x00);
         WaveAPanText.Text = FormatParameter(waveA?.LayerParameters, 0x02);
         WaveAPlaybackText.Text = FormatParameter(waveA?.LayerParameters, 0x09);
+        WaveAPolyMonoText.Text = FormatParameter(waveA?.LayerParameters, 0x19);
 
         WaveBSampleText.Text = FormatSample(waveB);
         WaveBVolumeText.Text = FormatParameter(waveB?.LayerParameters, 0x00);
         WaveBPanText.Text = FormatParameter(waveB?.LayerParameters, 0x02);
         WaveBPlaybackText.Text = FormatParameter(waveB?.LayerParameters, 0x09);
+        WaveBPolyMonoText.Text = FormatParameter(waveB?.LayerParameters, 0x19);
 
         LoadLayerEditor(selectedLayer);
     }
