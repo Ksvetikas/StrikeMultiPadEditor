@@ -59,6 +59,12 @@ static class RegressionTests
     {
         Assert(StrikeParameterDecoder.GetMeaning(0x09, false).Contains("Loop code confirmed"), "Layer Playback Mode should report the confirmed Loop mapping.");
         Assert(StrikeParameterDecoder.GetMeaning(0x19, false).Contains("value 1 = Poly confirmed"), "Layer Poly/Mono should report the confirmed Poly mapping.");
+        var loop = new StrikeParameter { Id = 0x09, Value = 2, IsKiti = false };
+        var poly = new StrikeParameter { Id = 0x19, Value = 1, IsKiti = false };
+        var mono = new StrikeParameter { Id = 0x19, Value = 0, IsKiti = false };
+        Assert(loop.DisplayValue.Contains("Loop; confirmed"), "Layer Playback Mode code 2 should display confirmed Loop.");
+        Assert(poly.DisplayValue.Contains("Poly; confirmed"), "Layer Poly/Mono value 1 should display confirmed Poly.");
+        Assert(mono.DisplayValue.Contains("Mono; complementary value inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
