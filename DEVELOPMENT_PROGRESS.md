@@ -403,3 +403,8 @@ Decoding workflow for remaining controls: firmware 1.3 strings identify labels; 
 Highest-value remaining pad candidates are KITI IDs 11 Sensitivity, 12 Threshold, 10 Fixed Level, and 16 Kit FX Level. KITI IDs 0C, 0F, 13, 14, 15, 0E, and 17 have firmware/manual label or option-count clues, and the SONGS1.0 P4 screenshots show useful non-default settings, but record-to-control identity is still unresolved. Layer Pan/Fade/Priority candidates remain display-only without a non-default byte-to-screen match. No new parameter writes are enabled by this pass.
 
 CI note: run 48949668049 failed at commit 45c4dd8 because that commit's decoder referenced GetVelocityCurveName before the method was present in that exact commit. The current branch file now contains the method; a later commit must be verified by a fresh Windows build before calling the branch build-ready.
+
+
+## Editor UI update — Poly / Mono visibility (2026-12-12)
+
+Wave A and Wave B details now each display Poly / Mono from layer parameter ID 19. Stored value 1 is labelled Poly (directly corroborated by the matching Backup005 Lenny Kravitz Verse layer and device screenshot); value 0 is labelled Mono (complementary-value inference). This field remains read-only. Playback Mode display remains read-only and preserves all values; the UI now explains that code 2 = Loop is confirmed while other enum values remain unresolved. Regression tests now assert the user-visible display text for Loop, Poly, and inferred Mono. No raw metadata or diagnostic UI was added.
