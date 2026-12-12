@@ -358,6 +358,7 @@ public partial class MainWindow : Window
             FormatParameter(selectedLayer.PositionParameters, 0x16);
         PadMidiNoteText.Text =
             FormatParameter(selectedLayer.PositionParameters, 0x08);
+        // KITI ID 13 is pad-level Play Mode, distinct from each layer's ID 09 Playback Mode.
         PadPlayModeText.Text =
             FormatParameter(selectedLayer.PositionParameters, 0x13);
 
