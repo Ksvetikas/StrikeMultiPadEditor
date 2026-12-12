@@ -32,7 +32,7 @@ public sealed class StrikeParameter
                     ? "0 (Loop; device-confirmed pad-level Play Mode)"
                     : $"{Value} (pad-level Play Mode code; mapping unverified)";
             if (IsKiti && Id == 0x09)
-                return $"{Value} ({GetVelocityCurveName(Value)})";
+                return $"{Value} ({StrikeParameterDecoder.GetVelocityCurveName(Value)})";
             if (!IsKiti && Id == 0x09)
                 return Value switch
                 {

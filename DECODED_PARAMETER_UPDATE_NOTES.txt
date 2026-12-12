@@ -1180,3 +1180,43 @@ statement that the Loop/Poly numeric mappings were not corroborated.
 - The exact Backup005 Lenny Kravitz Verse layer is matched to the user screenshot: ID 09 = 2 is Loop; ID 19 = 1 is Poly. These are now shown as confirmed in decoder descriptions. ID 19 = 0 is Mono by complement of the two-state field, but remains explicitly marked inferred.
 - Layer Playback Mode 0, 1 and 5 remain candidate mappings. The manual's documented choices and the paired code-5 pattern support One Shot, Alter and Round Robin respectively, but only code 2 = Loop has direct screenshot-to-backup confirmation.
 - Factory SD resources and Backup005 remain separate sources: factory kit files provide reference kits/catalogue data, not the user's kit state.
+
+
+SYSTEMPARA.STP STRUCTURE REVIEW (2026-12-12)
+--------------------------------------------
+The factory SD-card SETUP/systempara.stp was reconstructed from the checked-in
+systempara_TextExport. Its manifest verifies the exact 18,816-byte source and
+SHA-256 3D44E75FAD9B3EADB6C92E853032AE8CDE4C62DA16510B844119C4F01F28B41C.
+The binary begins with ASCII signature SETH. It contains no readable ASCII
+setting names beyond that signature.
+
+Structural observations from the complete file:
+- Non-zero bytes cluster in repeated regions; large zero-filled gaps separate
+  groups. The layout is not a flat list of 4-byte values.
+- The first 0x500 bytes contain a header/configuration region with several
+  aligned 32-bit-looking values and repeated small tables.
+- From 0x0580 onward, similar numeric blocks recur at 0x400-byte intervals
+  (0x0580, 0x0980, 0x0D80, 0x1180, 0x1580, 0x1980, 0x1D80, 0x2180,
+  0x2580, 0x2980, 0x2D80, 0x3180, 0x3580, 0x3980, 0x3D80, 0x4180,
+  0x4580). Several blocks have matching field positions but different
+  numeric values, suggesting repeated per-channel or per-function parameter
+  groups. The exact owner and units are not yet established.
+- The 4-byte sequences often have their value in the first two bytes and
+  zero padding in the last two (for example 00 64 00 00, 01 F4 00 00,
+  03 E8 00 00). This is an observed representation only; do not assume all
+  fields are big-endian integers or milliseconds without corroboration.
+- The file appears to be global system/setup configuration, not the KITI or
+  layer parameter table format. Do not copy these offsets or values into the
+  kit editor's per-pad/per-layer parameter decoder.
+
+Useful next comparison: obtain another systempara.stp after changing one
+known global device setting (for example display brightness or trigger
+configuration) while keeping all other settings unchanged. A byte-level
+diff against this factory default can assign meaning to a changed field.
+
+SOURCE-TO-UI CORRECTION:
+The Backup005 screenshot match supports Layer ID 09 value 2 = Loop and
+Layer ID 19 value 1 = Poly for the matching Lenny Kravitz Verse layer.
+Other Playback Mode enum values remain unresolved. The editor must preserve
+them unless separately confirmed. KITI Curve ID 09 remains a display-only
+candidate mapping based on the manual's menu order and default value.
