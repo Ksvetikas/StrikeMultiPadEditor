@@ -66,6 +66,8 @@ static class RegressionTests
         Assert(poly.DisplayValue.Contains("Poly; confirmed"), "Layer Poly/Mono value 1 should display confirmed Poly.");
         Assert(StrikeParameterDecoder.GetMeaning(0x19, false).Contains("value 0 = Mono inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
         Assert(mono.DisplayValue.Contains("Mono; complementary value inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
+        var padLoop = new StrikeParameter { Id = 0x13, Value = 0, IsKiti = true };
+        Assert(padLoop.DisplayValue.Contains("Loop; device-confirmed pad-level Play Mode"), "KITI Play Mode value 0 should display confirmed pad-level Loop.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
