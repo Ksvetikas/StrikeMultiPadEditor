@@ -300,6 +300,7 @@ public partial class MainWindow : Window
         PadFixedLevelText.Text = "—";
         PadKitFxLevelText.Text = "—";
         PadMidiNoteText.Text = "—";
+        PadPlayModeText.Text = "—";
 
         WaveASampleText.Text = "—";
         WaveAVolumeText.Text = "—";
@@ -357,6 +358,8 @@ public partial class MainWindow : Window
             FormatParameter(selectedLayer.PositionParameters, 0x16);
         PadMidiNoteText.Text =
             FormatParameter(selectedLayer.PositionParameters, 0x08);
+        PadPlayModeText.Text =
+            FormatParameter(selectedLayer.PositionParameters, 0x13);
 
         WaveASampleText.Text = FormatSample(waveA);
         WaveAVolumeText.Text = FormatParameter(waveA?.LayerParameters, 0x00);
