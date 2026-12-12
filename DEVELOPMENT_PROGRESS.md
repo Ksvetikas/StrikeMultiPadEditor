@@ -348,3 +348,21 @@ Normal default. All 1,584 KITI records store 0. Decoder display now calls
 value 0 the documented-default candidate and codes 1–5 menu-order
 candidates, rather than presenting the numeric mapping as proven.
 No non-default values exist in Backup005 to confirm the enum order.
+
+
+### User-supplied settings screenshots and SD-card cross-check (2026-12-12)
+
+- Lenny Kravitz U002, Pad P9, Wave A "Verse" visibly has Playback Mode
+  Loop, Poly/Mono Poly, and Start Click ON. Loop and Poly therefore coexist
+  in the displayed device state; do not assume Loop permanently forces Mono.
+- The same pad shows Sensitivity 24, Curve Normal, Threshold 04, Fixed
+  Level 080, Kit FX Level 040, and MIDI Note Output Bb1-046.
+- SONGS1.0 Pad P4 shows Curve Normal, Threshold 04, Fixed Level 080,
+  Play Mode Audio Master, Play Beat 1/4, Stop Mode Solid Dim, Stop Beat 1/4,
+  Kit FX Level 000, and Audio Output Phone Only.
+- The supplied SD-card KIT/002.kit is "Cash Money Kit", not the
+  screenshot's U002 "Lenny Kravitz". Do not treat those as the same kit
+  based only on the U002 slot label. The screenshot and Backup005 Lenny
+  Kravitz text export are consistent for Verse's Loop + Poly state, but
+  numeric layer codes remain non-writable pending an exact matching kit
+  binary or controlled before/after backup.
