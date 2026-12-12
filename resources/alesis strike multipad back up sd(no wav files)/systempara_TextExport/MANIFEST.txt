@@ -1,0 +1,27 @@
+STRIKE MULTIPAD - REVERSIBLE BINARY TEXT EXPORT
+================================================
+Original filename: systempara.stp
+Original length: 18816 bytes
+Original SHA-256: 3D44E75FAD9B3EADB6C92E853032AE8CDE4C62DA16510B844119C4F01F28B41C
+Encoding: Base64 (standard RFC 4648 alphabet)
+Source bytes per part: 262144
+Each part file contains one Base64 line and decodes to the exact byte range stated below.
+Part numbering starts at 1. Offsets are zero-based and refer to the original file.
+
+PART | ORIGINAL OFFSET | SOURCE LENGTH | PART SHA-256 | FILE
+0001 | 0 | 18816 | 3D44E75FAD9B3EADB6C92E853032AE8CDE4C62DA16510B844119C4F01F28B41C | part_0001.b64.txt
+
+Total parts: 1
+Total exported source bytes: 18816
+Verified combined SHA-256: 3D44E75FAD9B3EADB6C92E853032AE8CDE4C62DA16510B844119C4F01F28B41C
+Verification: PASS
+
+RECONSTRUCTION
+1. Read the part files in ascending numeric order.
+2. Base64-decode each file.
+3. Concatenate the decoded bytes without adding separators.
+4. Verify the resulting file length and SHA-256 against the values above.
+
+IMPORTANT
+The original binary was opened read-only and was not modified.
+Do not edit, reformat, or rename the part files. Keep this manifest with all parts.
