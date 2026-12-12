@@ -1100,3 +1100,37 @@ interpretation.
 Official source:
 https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
 Relevant pages: 13 (Pad > Feel > Curve) and 19 (Sound > Mix > Pan).
+
+
+SCREENSHOT CROSS-CHECK (USER-SUPPLIED, 2026-12-12)
+-------------------------------------------------
+The supplied device collage adds visible settings for two kits:
+
+- Lenny Kravitz, User kit U002, Pad P9, Wave A sample "Verse":
+  the Mode page visibly shows Playback Mode = Loop, Poly/Mono = Poly,
+  and Start Click = ON. This proves that Loop and Poly can coexist in
+  the displayed device state. The manual's statement that selecting Loop
+  automatically changes Poly/Mono to Mono must not be treated as a
+  permanent constraint that prevents Poly being selected afterward.
+- The same Lenny Kravitz Pad P9 Feel page shows Sensitivity 24,
+  Curve Normal, Threshold 04, and Fixed Level 080.
+- Its Output page shows Kit FX Level 040 and MIDI Note Output Bb1-046.
+- SONGS1.0 Pad P4 screenshots show Feel Curve Normal, Threshold 04,
+  Fixed Level 080; Light Play Mode Audio Master, Play Beat 1/4,
+  Stop Mode Solid Dim, Stop Beat 1/4; Output Kit FX Level 000.
+  The Output screenshot also shows Audio Output Phone Only.
+- The SONGS1.0 Pad P4 Group page appears to show Sync Group 1 and
+  Sync Mode Together. Treat this as a visual reading, not a binary mapping.
+
+Important source distinction:
+- In the supplied SD-card folder, KIT/002.kit decodes to the kit name
+  "Cash Money Kit", whereas the screenshot header says U002 Lenny Kravitz.
+  Therefore KIT/002.kit is not a matching binary counterpart to this
+  screenshot. Do not join screenshot values to that file by slot number.
+- The earlier Backup005 text export has a Lenny Kravitz "Verse" layer
+  correlated with Layer ID 09 value 2 and Layer ID 19 value 1. The
+  screenshot's Loop + Poly state is consistent with those values, but
+  because the supplied SD-card KIT/002.kit is a different kit, this
+  screenshot alone does not close the numeric mapping. Keep Layer ID 09
+  and ID 19 non-writable until the exact matching Lenny Kravitz kit file
+  or a controlled before/after backup is available.
