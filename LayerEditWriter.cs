@@ -17,7 +17,6 @@ public static class LayerEditWriter
         int velocityHigh,
         int? sampleIndex,
         int? layerVolume,
-        int? playbackMode,
         out string error)
     {
         error = string.Empty;
@@ -51,12 +50,6 @@ public static class LayerEditWriter
             return false;
         }
 
-        if (playbackMode.HasValue && playbackMode.Value != 0x02)
-        {
-            error = "Only the device-confirmed Loop playback value (2) can be written.";
-            return false;
-        }
-
         int? volumeValueOffset = null;
         if (layerVolume.HasValue)
         {
@@ -67,18 +60,6 @@ public static class LayerEditWriter
                 return false;
             }
             volumeValueOffset = offset;
-        }
-
-        int? playbackValueOffset = null;
-        if (playbackMode.HasValue)
-        {
-            if (!StrikeParameterDecoder.TryGetValueOffset(
-                    data, layerOffset, false, 0x09, out int offset))
-            {
-                error = "The playback parameter slot is missing or ambiguous.";
-                return false;
-            }
-            playbackValueOffset = offset;
         }
 
         // All validation and parameter-slot resolution is complete.
@@ -95,8 +76,6 @@ public static class LayerEditWriter
         if (volumeValueOffset.HasValue)
             data[volumeValueOffset.Value] = (byte)layerVolume!.Value;
 
-        if (playbackValueOffset.HasValue)
-            data[playbackValueOffset.Value] = 0x02;
 
         return true;
     }
