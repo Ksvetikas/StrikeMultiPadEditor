@@ -317,3 +317,19 @@ a commit-order mismatch, not a decoder or edit-writer defect.
 Atomic layer-edit writer commits have since triggered runs #32 and #33. They
 are the relevant pending verification for the new write path and regression
 coverage.
+
+
+## Playback-mode evidence correction and safe preservation (2026-12-12)
+
+Reconciled the two separate Loop controls against the user's clarification:
+KITI position parameter ID 13 code 0 = Loop is confirmed for pad-level Play
+Mode. The earlier Lenny Kravitz statement does not confirm Layer ID 09 code
+2 = Loop, because it referred to pad-level Play Mode rather than the
+sample-level Playback Mode.
+
+Updated decoder wording so Layer ID 09 codes 0, 1, 2, and 5 remain candidate
+mappings. Disabled the sample-level Playback Mode edit selector and removed
+playback writes from LayerEditWriter. The editor now preserves the existing
+raw value while still allowing the validated sample-reference, velocity,
+and Layer Volume edits. Regression tests assert that the playback value byte
+is unchanged by those edits.
