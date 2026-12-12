@@ -412,6 +412,20 @@
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
 
+                                        <TextBlock Text="Kit FX Level (candidate)"
+                                                   Foreground="#8995A5"/>
+                                        <TextBlock x:Name="PadKitFxLevelText"
+                                                   Text="Not decoded"
+                                                   Foreground="White"
+                                                   Margin="0,2,0,8"/>
+
+                                        <TextBlock Text="MIDI Note Output"
+                                                   Foreground="#8995A5"/>
+                                        <TextBlock x:Name="PadMidiNoteText"
+                                                   Text="Not decoded"
+                                                   Foreground="White"
+                                                   Margin="0,2,0,8"/>
+
 
                                     </StackPanel>
 
