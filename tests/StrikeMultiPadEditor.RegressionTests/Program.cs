@@ -161,7 +161,7 @@ static class RegressionTests
         int[] allowedOffsets =
         {
             layerOffset, layerOffset + 1, layerOffset + 2, layerOffset + 3,
-            layerOffset + 0x09, layerOffset + 0x0D
+            layerOffset + 0x09
         };
         for (int i = 0; i < data.Length; i++)
             if (!allowedOffsets.Contains(i))
