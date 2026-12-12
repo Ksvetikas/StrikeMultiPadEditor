@@ -375,11 +375,9 @@ public partial class MainWindow : Window
 
         StrikeParameter? playbackParameter =
             layer.LayerParameters.FirstOrDefault(parameter => parameter.Id == 0x09);
-        LayerPlaybackCombo.IsEnabled =
-            KitGrid.SelectedItem is KitFile selectedKit &&
-            FindLayerParameterValueOffset(layer, selectedKit.Data, 0x09).HasValue;
-        LayerPlaybackCombo.SelectedIndex =
-            playbackParameter?.Value == 0x02 ? 1 : 0;
+        // Playback Mode codes are not fully decoded. Preserve the stored value.
+        LayerPlaybackCombo.IsEnabled = false;
+        LayerPlaybackCombo.SelectedIndex = 0;
 
         SamplePickerCombo.SelectedItem =
             _catalogueSampleNameLookup.TryGetValue(
@@ -452,9 +450,6 @@ public partial class MainWindow : Window
             SamplePickerCombo.SelectedItem as WaveSampleNameMatch;
 
         int? sampleIndex = selectedSample?.SampleIndex;
-        int? playbackMode =
-            LayerPlaybackCombo.SelectedIndex == 1 ? 0x02 : null;
-
         if (!LayerEditWriter.TryApply(
                 kit.Data,
                 layer.DataOffset,
@@ -462,7 +457,6 @@ public partial class MainWindow : Window
                 velocityHigh,
                 sampleIndex,
                 layerVolume,
-                playbackMode,
                 out string editError))
         {
             MessageBox.Show(
