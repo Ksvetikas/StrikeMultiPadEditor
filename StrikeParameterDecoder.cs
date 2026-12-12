@@ -39,14 +39,14 @@ public sealed class StrikeParameter
                     0 => "0 (OneShot candidate; common default)",
                     5 => "5 (RoundRobin; strong candidate)",
                     1 => "1 (Alter candidate; menu-order inference)",
-                    2 => "2 (Loop candidate; mapping unconfirmed)",
+                    2 => "2 (Loop; confirmed by Backup005 and device screenshot)",
                     _ => $"{Value} (unknown Playback Mode code)"
                 };
             if (!IsKiti && Id == 0x19)
                 return Value switch
                 {
-                    0 => "0 (Poly/Mono candidate; polarity unresolved)",
-                    1 => "1 (Poly/Mono candidate; polarity unresolved)",
+                    0 => "0 (Mono; complementary value inferred)",
+                    1 => "1 (Poly; confirmed by Backup005 and device screenshot)",
                     _ => $"{Value} (unknown binary option)"
                 };
             return Value.ToString();
@@ -197,9 +197,9 @@ public static class StrikeParameterDecoder
         {
             0x00 => "Layer volume",
             0x02 => "Layer pan (candidate)",
-            0x09 => "Playback Mode (candidate; numeric codes unconfirmed)",
+            0x09 => "Playback Mode (code 2 = Loop confirmed; other codes remain candidates)",
             0x10 => "Unidentified layer parameter (not the velocity-zone low byte)",
-            0x19 => "Poly/Mono candidate (assignment-flag alternative weakened; polarity unresolved)",
+            0x19 => "Poly/Mono (value 1 = Poly confirmed; value 0 = Mono inferred)",
             0x1A => "Fade setting A (candidate)",
             0x1B => "Fade setting B (candidate)",
             0x1C => "Priority (candidate)",

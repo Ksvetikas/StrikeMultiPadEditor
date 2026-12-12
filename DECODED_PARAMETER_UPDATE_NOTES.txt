@@ -1170,3 +1170,13 @@ Direct match within Backup005:
 
 This direct user-backup + screenshot match supersedes the earlier
 statement that the Loop/Poly numeric mappings were not corroborated.
+
+
+### Full resource inventory and layer-mode cross-check (2026-12-12)
+
+- Inventory: 8,878 files under resources. The factory SD-card set contains 100 standalone KIT files, one combined factory kit file, 8,132 HAD metadata files, nine WAV sample-list indexes, setup/self-check/log data.
+- Backup005 has a reversible 153,079,310-byte export split into 584 base64 parts with a manifest containing source offsets, per-part SHA-256 hashes, original length and whole-file SHA-256.
+- A separate reversible 11,726,944-byte LDST_UPD.DAT export contains the Strike MultiPad v1.3 firmware update and its accompanying PDF manual.
+- The exact Backup005 Lenny Kravitz Verse layer is matched to the user screenshot: ID 09 = 2 is Loop; ID 19 = 1 is Poly. These are now shown as confirmed in decoder descriptions. ID 19 = 0 is Mono by complement of the two-state field, but remains explicitly marked inferred.
+- Layer Playback Mode 0, 1 and 5 remain candidate mappings. The manual's documented choices and the paired code-5 pattern support One Shot, Alter and Round Robin respectively, but only code 2 = Loop has direct screenshot-to-backup confirmation.
+- Factory SD resources and Backup005 remain separate sources: factory kit files provide reference kits/catalogue data, not the user's kit state.

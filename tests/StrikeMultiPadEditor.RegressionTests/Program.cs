@@ -11,6 +11,7 @@ static class RegressionTests
     static int Main()
     {
         Run("parameter table decoding and metadata retention", ParameterTableDecoding);
+        Run("confirmed layer mode display labels", ConfirmedLayerModeDisplayLabels);
         Run("record-bounded parameter table decoding", RecordBoundedParameterTableDecoding);
         Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
         Run("atomic layer editing and byte preservation", AtomicLayerEditing);
@@ -52,6 +53,12 @@ static class RegressionTests
             "Layer parameter relative offset mismatch.");
         Assert(decoded[1].RawHex == "00 55 66 77",
             "Second slot raw bytes mismatch.");
+    }
+
+    private static void ConfirmedLayerModeDisplayLabels()
+    {
+        Assert(StrikeParameterDecoder.GetMeaning(0x09, false).Contains("Loop code confirmed"), "Layer Playback Mode should report the confirmed Loop mapping.");
+        Assert(StrikeParameterDecoder.GetMeaning(0x19, false).Contains("value 1 = Poly confirmed"), "Layer Poly/Mono should report the confirmed Poly mapping.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
