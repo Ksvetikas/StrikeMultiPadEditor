@@ -429,6 +429,7 @@
                                         <TextBlock Text="Pad Play Mode"
                                                    Foreground="#8995A5"/>
                                         <TextBlock x:Name="PadPlayModeText"
+                                                   ToolTip="Device-confirmed pad-level mode; separate from Wave A/B Playback Mode."
                                                    Text="Not decoded"
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
