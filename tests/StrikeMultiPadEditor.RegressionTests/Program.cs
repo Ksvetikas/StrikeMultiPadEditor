@@ -146,7 +146,7 @@ static class RegressionTests
 
         byte[] before = (byte[])data.Clone();
         Assert(LayerEditWriter.TryApply(
-            data, layerOffset, 12, 110, 0x1234, 75, 0x02, out string error),
+            data, layerOffset, 12, 110, 0x1234, 75, out string error),
             $"A valid layer edit should succeed: {error}");
 
         Assert(data[layerOffset] == 0x12 && data[layerOffset + 1] == 0x34,
@@ -155,8 +155,8 @@ static class RegressionTests
             "Velocity boundaries were not written.");
         Assert(data[layerOffset + 0x09] == 75,
             "Layer volume was not updated.");
-        Assert(data[layerOffset + 0x0D] == 0x02,
-            "Confirmed Loop playback value was not written.");
+        Assert(data[layerOffset + 0x0D] == before[layerOffset + 0x0D],
+            "Unverified playback-mode value must be preserved.");
 
         int[] allowedOffsets =
         {
@@ -174,27 +174,13 @@ static class RegressionTests
                data[layerOffset + 0x0F] == 0xD4,
             "Parameter metadata must remain unchanged.");
 
-        // Duplicate playback IDs make the requested edit ambiguous. The
-        // writer must reject the whole operation without partial changes.
-        data[layerOffset + 0x10] = 0x09;
-        data[layerOffset + 0x11] = 0x00;
-        byte[] ambiguousBefore = (byte[])data.Clone();
+        // Invalid velocity must reject the whole operation without
+        // changing any of the layer bytes.
+        byte[] invalidBefore = (byte[])data.Clone();
         Assert(!LayerEditWriter.TryApply(
-            data, layerOffset, 0, 127, 0x2222, 1, 0x02, out _),
-            "Duplicate playback parameter IDs must reject the edit.");
-        Assert(data.SequenceEqual(ambiguousBefore),
-            "A rejected edit must not partially modify the kit.");
-
-        Assert(!LayerEditWriter.TryApply(
-            data, layerOffset, 0, 127, null, null, 0x01, out _),
-            "Unconfirmed playback values must not be writable.");
-        Assert(data.SequenceEqual(ambiguousBefore),
-            "An unsupported playback value must leave kit data unchanged.");
-
-        Assert(!LayerEditWriter.TryApply(
-            data, layerOffset, 90, 20, null, null, null, out _),
+            data, layerOffset, 90, 20, null, null, out _),
             "An invalid velocity range must be rejected.");
-        Assert(data.SequenceEqual(ambiguousBefore),
+        Assert(data.SequenceEqual(invalidBefore),
             "Invalid velocity input must leave kit data unchanged.");
     }
 
