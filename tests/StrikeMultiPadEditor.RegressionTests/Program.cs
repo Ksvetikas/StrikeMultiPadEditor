@@ -64,7 +64,7 @@ static class RegressionTests
         var mono = new StrikeParameter { Id = 0x19, Value = 0, IsKiti = false };
         Assert(loop.DisplayValue.Contains("Loop; confirmed"), "Layer Playback Mode code 2 should display confirmed Loop.");
         Assert(poly.DisplayValue.Contains("Poly; confirmed"), "Layer Poly/Mono value 1 should display confirmed Poly.");
-        Assert(!StrikeParameterDecoder.GetMeaning(0x19, false).Contains("not yet proven"), "Poly/Mono meaning must not contradict the confirmed value mapping.");
+        Assert(StrikeParameterDecoder.GetMeaning(0x19, false).Contains("value 0 = Mono inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
         Assert(mono.DisplayValue.Contains("Mono; complementary value inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
     }
 
