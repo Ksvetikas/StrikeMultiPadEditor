@@ -1240,3 +1240,8 @@ Factory SD resources are reference data only. Backup005.bkf and its derived Lenn
 5. systempara.stp is a separate global setup structure. Its repeated 0x400-byte groups are not KITI/layer records. Do not expose its fields as kit controls without a controlled before/after systempara comparison.
 
 No new writes are enabled by this evidence reconciliation. Preserve unknown bytes and all parameter metadata.
+
+
+## Editor UI follow-up: per-layer Poly / Mono display (2026-12-12)
+
+The selected sound-layer details now show a separate Poly / Mono row for Wave A and Wave B, decoded from Layer parameter ID 19. Value 1 displays Poly (confirmed by the matching Backup005 Lenny Kravitz Verse layer and device screenshot); value 0 displays Mono as an explicitly inferred complementary value. The display is read-only: no Poly/Mono writer was added. The Playback row label now states that code 2 = Loop is confirmed while other codes remain preserved. Regression coverage checks all three display labels. This is a practical editor setting display, not a diagnostic/raw-byte panel.
