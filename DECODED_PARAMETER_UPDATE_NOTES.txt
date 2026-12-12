@@ -1220,3 +1220,23 @@ Layer ID 19 value 1 = Poly for the matching Lenny Kravitz Verse layer.
 Other Playback Mode enum values remain unresolved. The editor must preserve
 them unless separately confirmed. KITI Curve ID 09 remains a display-only
 candidate mapping based on the manual's menu order and default value.
+
+
+## Evidence reconciliation and current decoding priorities (2026-12-12)
+
+The later Backup005 + user screenshot match above is authoritative and supersedes earlier provisional paragraphs in this file:
+- Layer ID 09 value 2 = Playback Mode Loop for the matching Lenny Kravitz Verse layer.
+- Layer ID 19 value 1 = Poly for that same layer. Value 0 = Mono is the complementary value of the two-choice field, but remains an inference until directly observed on-device.
+- Loop and Poly coexist in the screenshot; do not encode the manual's automatic Loop-to-Mono behavior as a permanent constraint.
+- Keep other Layer ID 09 codes (0, 1, 5) as candidates. Code 5 remains a strong RoundRobin candidate from the paired-layer pattern and official FAQ, not yet a direct screenshot confirmation.
+
+Factory SD resources are reference data only. Backup005.bkf and its derived Lenny Kravitz reports are the user's settings dataset. Never join factory kit files to user screenshots by kit slot number.
+
+### Parameter decoding priority from all supplied resources
+1. Use the firmware 1.3 strings to establish human-readable control labels, then the manual to establish allowed choices/ranges, then Backup005 + screenshots to verify actual binary IDs/values. Firmware strings alone do not identify byte offsets.
+2. KITI IDs 11 (Sensitivity), 12 (Threshold), 10 (Fixed Level), and 16 (Kit FX Level) are the highest-value remaining pad-setting candidates because the firmware contains exact labels and Backup005 has meaningful value patterns. Their association with individual visible pads remains limited by unresolved KITI-record-to-hardware-control mapping.
+3. KITI IDs 0C, 0F, 13, 14, 15, 0E and 17 remain candidates. The SONGS1.0 P4 screenshots provide non-default visible settings (Sync Group 1, Play Mode Audio Master, Stop Mode Solid Dim, Play/Stop Beat 1/4, Sound/Output choices) but must not be assigned to binary IDs until the matching KITC record is located reliably.
+4. Layer ID 02 Pan, IDs 1A/1B Fade, and ID 1C Priority remain display-only candidates without a non-default binary/screenshot pair.
+5. systempara.stp is a separate global setup structure. Its repeated 0x400-byte groups are not KITI/layer records. Do not expose its fields as kit controls without a controlled before/after systempara comparison.
+
+No new writes are enabled by this evidence reconciliation. Preserve unknown bytes and all parameter metadata.
