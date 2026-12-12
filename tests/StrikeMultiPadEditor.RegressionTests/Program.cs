@@ -68,6 +68,9 @@ static class RegressionTests
         Assert(mono.DisplayValue.Contains("Mono; complementary value inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
         var padLoop = new StrikeParameter { Id = 0x13, Value = 0, IsKiti = true };
         Assert(padLoop.DisplayValue.Contains("Loop; device-confirmed pad-level Play Mode"), "KITI Play Mode value 0 should display confirmed pad-level Loop.");
+        var unknownPadMode = new StrikeParameter { Id = 0x13, Value = 1, IsKiti = true };
+        Assert(unknownPadMode.DisplayValue.Contains("mapping unverified"), "Unverified KITI Play Mode codes must not be assigned a guessed mode.");
+        Assert(!unknownPadMode.DisplayValue.Contains("Loop;"), "Only device-confirmed KITI Play Mode code 0 should be labelled Loop.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
