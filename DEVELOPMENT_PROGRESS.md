@@ -333,3 +333,18 @@ playback writes from LayerEditWriter. The editor now preserves the existing
 raw value while still allowing the validated sample-reference, velocity,
 and Layer Volume edits. Regression tests assert that the playback value byte
 is unchanged by those edits.
+
+
+## Additional manual cross-checks (2026-12-12)
+
+Cross-checked the existing Pan and Curve candidates against the official
+User Guide. Layer ID 02 = Pan is strengthened by the documented
+L15–Center–R15 range, exact firmware UI label, and stored default value 15
+in all 3,168 layer records. Its metadata and non-default encoding remain
+unverified, so no edit path is added.
+
+KITI ID 09 = Curve is strengthened by the documented six-choice list and
+Normal default. All 1,584 KITI records store 0. Decoder display now calls
+value 0 the documented-default candidate and codes 1–5 menu-order
+candidates, rather than presenting the numeric mapping as proven.
+No non-default values exist in Backup005 to confirm the enum order.
