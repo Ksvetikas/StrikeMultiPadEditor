@@ -71,6 +71,8 @@ static class RegressionTests
         var unknownPadMode = new StrikeParameter { Id = 0x13, Value = 1, IsKiti = true };
         Assert(unknownPadMode.DisplayValue.Contains("mapping unverified"), "Unverified KITI Play Mode codes must not be assigned a guessed mode.");
         Assert(!unknownPadMode.DisplayValue.Contains("Loop;"), "Only device-confirmed KITI Play Mode code 0 should be labelled Loop.");
+        var padModeTwo = new StrikeParameter { Id = 0x13, Value = 2, IsKiti = true };
+        Assert(padModeTwo.DisplayValue.Contains("mapping unverified"), "KITI Play Mode code 2 must remain unmapped even though layer Playback Mode code 2 is confirmed Loop.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
