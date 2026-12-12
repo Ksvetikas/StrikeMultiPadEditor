@@ -343,7 +343,7 @@ public partial class MainWindow : Window
             selectedLayer.LayerName;
 
         PadParameterStatusText.Text =
-            "Stored KITI and layer fields decoded. Physical pad mapping remains unverified.";
+            "Pad settings shown for this KITI record; Wave A/B playback and Poly/Mono are shown per sample layer. Physical pad mapping remains unverified.";
 
         PadSensitivityText.Text =
             FormatParameter(selectedLayer.PositionParameters, 0x11);
