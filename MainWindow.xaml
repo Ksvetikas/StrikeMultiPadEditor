@@ -384,21 +384,21 @@
                                                    FontSize="11"
                                                    Margin="0,0,0,10"/>
 
-                                        <TextBlock Text="Sensitivity"
+                                        <TextBlock Text="Sensitivity (strong candidate)"
                                                    Foreground="#8995A5"/>
                                         <TextBlock x:Name="PadSensitivityText"
                                                    Text="Not decoded"
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
 
-                                        <TextBlock Text="Curve"
+                                        <TextBlock Text="Curve (candidate)"
                                                    Foreground="#8995A5"/>
                                         <TextBlock x:Name="PadCurveText"
                                                    Text="Not decoded"
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
 
-                                        <TextBlock Text="Threshold"
+                                        <TextBlock Text="Threshold (candidate)"
                                                    Foreground="#8995A5"/>
                                         <TextBlock x:Name="PadThresholdText"
                                                    Text="Not decoded"
@@ -422,6 +422,13 @@
                                         <TextBlock Text="MIDI Note Output"
                                                    Foreground="#8995A5"/>
                                         <TextBlock x:Name="PadMidiNoteText"
+                                                   Text="Not decoded"
+                                                   Foreground="White"
+                                                   Margin="0,2,0,8"/>
+
+                                        <TextBlock Text="Pad Play Mode"
+                                                   Foreground="#8995A5"/>
+                                        <TextBlock x:Name="PadPlayModeText"
                                                    Text="Not decoded"
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
