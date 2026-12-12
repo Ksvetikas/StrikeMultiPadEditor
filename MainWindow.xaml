@@ -445,9 +445,16 @@
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
 
-                                        <TextBlock Text="Playback"
+                                        <TextBlock Text="Playback Mode"
                                                    Foreground="#8995A5"/>
                                         <TextBlock x:Name="WaveAPlaybackText"
+                                                   Text="Not decoded"
+                                                   Foreground="White"
+                                                   Margin="0,2,0,8"/>
+
+                                        <TextBlock Text="Poly / Mono"
+                                                   Foreground="#8995A5"/>
+                                        <TextBlock x:Name="WaveAPolyMonoText"
                                                    Text="Not decoded"
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
@@ -483,9 +490,16 @@
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
 
-                                        <TextBlock Text="Playback"
+                                        <TextBlock Text="Playback Mode"
                                                    Foreground="#8995A5"/>
                                         <TextBlock x:Name="WaveBPlaybackText"
+                                                   Text="Not decoded"
+                                                   Foreground="White"
+                                                   Margin="0,2,0,8"/>
+
+                                        <TextBlock Text="Poly / Mono"
+                                                   Foreground="#8995A5"/>
+                                        <TextBlock x:Name="WaveBPolyMonoText"
                                                    Text="Not decoded"
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
@@ -560,7 +574,7 @@
                                         </StackPanel>
 
                                         <StackPanel Margin="0,8,0,0">
-                                            <TextBlock Text="Playback Mode (numeric codes not yet decoded)"
+                                            <TextBlock Text="Playback Mode (Loop code 2 confirmed; other codes preserved)"
                                                        Foreground="#8995A5"
                                                        Margin="0,0,0,4"/>
                                             <ComboBox x:Name="LayerPlaybackCombo"
