@@ -57,7 +57,7 @@ static class RegressionTests
 
     private static void ConfirmedLayerModeDisplayLabels()
     {
-        Assert(StrikeParameterDecoder.GetMeaning(0x09, false).Contains("Loop code confirmed"), "Layer Playback Mode should report the confirmed Loop mapping.");
+        Assert(StrikeParameterDecoder.GetMeaning(0x09, false).Contains("code 2 = Loop confirmed"), "Layer Playback Mode should report the confirmed Loop mapping.");
         Assert(StrikeParameterDecoder.GetMeaning(0x19, false).Contains("value 1 = Poly confirmed"), "Layer Poly/Mono should report the confirmed Poly mapping.");
         var loop = new StrikeParameter { Id = 0x09, Value = 2, IsKiti = false };
         var poly = new StrikeParameter { Id = 0x19, Value = 1, IsKiti = false };
