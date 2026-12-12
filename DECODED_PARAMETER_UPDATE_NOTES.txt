@@ -1134,3 +1134,39 @@ Important source distinction:
   screenshot alone does not close the numeric mapping. Keep Layer ID 09
   and ID 19 non-writable until the exact matching Lenny Kravitz kit file
   or a controlled before/after backup is available.
+
+
+SOURCE CORRECTION: FACTORY SD FILES VS BACKUP005 (2026-12-12)
+------------------------------------------------------------
+The user clarified that the files under
+resources/alesis strike multipad back up sd(no wav files) are factory
+files. Backup005.bkf is the user's own device backup containing user kits
+and sampler settings. These are separate datasets and must not be joined
+by kit slot number.
+
+The earlier note stating that factory KIT/002.kit ("Cash Money Kit")
+does not match screenshot U002 ("Lenny Kravitz") is true but irrelevant
+to the screenshot comparison. It must not be used to disqualify Backup005
+as the screenshot source.
+
+Direct match within Backup005:
+- Backup005_SampleReferenceResults/Lenny Kravitz -_AllLayerData.txt
+  explicitly identifies source backup Backup005.bkf and kit
+  "Lenny Kravitz -.kit".
+- Its first listed assigned layer has sample name "Verse", matching
+  the user screenshot's Lenny Kravitz Pad P9 Wave A sample "Verse".
+- That Verse layer stores Layer ID 09 = 2 and Layer ID 19 = 1:
+  raw bytes 09 02 00 05 and 19 01 00 01.
+- The screenshot's Mode page visibly reports Playback Mode = Loop and
+  Poly/Mono = Poly. This directly confirms, for the matching Verse layer,
+  Layer ID 09 value 2 = Loop and Layer ID 19 value 1 = Poly.
+- Do not infer the mappings for other Playback Mode codes (0, 1, 5)
+  from this one screenshot. Keep them separately qualified.
+- The screenshot's Feel page shows Sensitivity 24, Curve Normal,
+  Threshold 04, Fixed Level 080. Backup005's Lenny Kravitz report has
+  matching candidate fields in KITI position parameters, but do not
+  assert that all four displayed values belong to the same exact KITI
+  position until physical pad/record ordering is established.
+
+This direct user-backup + screenshot match supersedes the earlier
+statement that the Loop/Poly numeric mappings were not corroborated.
