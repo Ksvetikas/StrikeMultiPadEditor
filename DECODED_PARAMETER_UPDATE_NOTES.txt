@@ -1076,3 +1076,27 @@ The editor's playback selector is now disabled and says it preserves the
 stored value. LayerEditWriter no longer accepts or writes a playback-mode
 argument. Regression coverage verifies that edits to sample reference,
 velocity boundaries, and layer volume leave the playback-mode byte unchanged.
+
+
+## Sound Mix Pan and Velocity Curve cross-check (2026-12-12)
+
+The official User Guide's Sound > Mix table documents Pan as
+`L15–Center–R15`. The firmware 1.3 resource export contains the exact
+`Pan:` label. Across all 3,168 layer parameter tables in Backup005,
+Layer ID 02 stores value 15 with metadata 00 20. Value 15 is consistent
+with the documented Center setting, strengthening Layer ID 02 as the
+per-wave Pan candidate. The metadata byte is not yet understood as an
+exact endpoint/count, and Backup005 contains no non-default pan values.
+Keep the mapping as a candidate; do not enable writes.
+
+The User Guide's Pad > Feel table lists the six Velocity Curve choices in
+this order: Normal, Exp1, Exp2, Log1, Log2, Loud. It states Normal is the
+default. All 1,584 KITI records in Backup005 store ID 09 value 0, consistent
+with Normal. The decoder now formats value 0 as the documented-default
+candidate and codes 1–5 as menu-order candidates. No non-default curve
+code is present to verify numeric order, so this remains display-only
+interpretation.
+
+Official source:
+https://cdn.inmusicbrands.com/alesis/StrikeMultipad/strike-multipad-user-guide-v1_0.pdf
+Relevant pages: 13 (Pad > Feel > Curve) and 19 (Sound > Mix > Pan).
