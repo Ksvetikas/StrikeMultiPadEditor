@@ -392,3 +392,14 @@ position until pad-to-record ordering is established.
 - The exact Backup005 Lenny Kravitz Verse layer is matched to the user screenshot: ID 09 = 2 is Loop; ID 19 = 1 is Poly. These are now shown as confirmed in decoder descriptions. ID 19 = 0 is Mono by complement of the two-state field, but remains explicitly marked inferred.
 - Layer Playback Mode 0, 1 and 5 remain candidate mappings. The manual's documented choices and the paired code-5 pattern support One Shot, Alter and Round Robin respectively, but only code 2 = Loop has direct screenshot-to-backup confirmation.
 - Factory SD resources and Backup005 remain separate sources: factory kit files provide reference kits/catalogue data, not the user's kit state.
+
+
+## Resource-based decoding continuation — evidence reconciliation (2026-12-12)
+
+The detailed notes now explicitly reconcile older provisional statements with the direct user evidence. The matching Backup005 Lenny Kravitz Verse layer and screenshot confirm Layer ID 09 value 2 = Loop and Layer ID 19 value 1 = Poly. The screenshot demonstrates Loop and Poly coexist. Layer ID 19 value 0 = Mono is complementary/inferred, not directly observed. Other Playback Mode values remain candidates; code 5 is a strong RoundRobin candidate, not confirmed.
+
+Decoding workflow for remaining controls: firmware 1.3 strings identify labels; the official manual supplies choices/ranges; Backup005 provides real stored values; screenshots provide visible settings. These sources must be joined only when the exact kit/record/layer identity is established. Factory SD kits are reference material and must not be matched to user screenshots by slot number. The systempara.stp SETH file is global setup data, not a kit/layer parameter table; its repeated 0x400-byte groups need a controlled before/after global-setting backup before any field is named.
+
+Highest-value remaining pad candidates are KITI IDs 11 Sensitivity, 12 Threshold, 10 Fixed Level, and 16 Kit FX Level. KITI IDs 0C, 0F, 13, 14, 15, 0E, and 17 have firmware/manual label or option-count clues, and the SONGS1.0 P4 screenshots show useful non-default settings, but record-to-control identity is still unresolved. Layer Pan/Fade/Priority candidates remain display-only without a non-default byte-to-screen match. No new parameter writes are enabled by this pass.
+
+CI note: run 48949668049 failed at commit 45c4dd8 because that commit's decoder referenced GetVelocityCurveName before the method was present in that exact commit. The current branch file now contains the method; a later commit must be verified by a fresh Windows build before calling the branch build-ready.
