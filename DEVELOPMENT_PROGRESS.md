@@ -366,3 +366,19 @@ No non-default values exist in Backup005 to confirm the enum order.
   Kravitz text export are consistent for Verse's Loop + Poly state, but
   numeric layer codes remain non-writable pending an exact matching kit
   binary or controlled before/after backup.
+
+### Source clarification and direct screenshot match (2026-12-12)
+
+The factory SD-card files and Backup005 are separate sources. Factory files
+are reference data only; Backup005.bkf is the user's own backup and contains
+their user kits and sampler settings. Do not compare screenshots to factory
+KIT slot numbers.
+
+The Backup005 Lenny Kravitz layer report identifies the exact user backup,
+the Lenny Kravitz user kit, and an assigned layer named "Verse". The screenshot
+shows Lenny Kravitz Pad P9 Wave A "Verse" with Playback Mode Loop and
+Poly/Mono Poly. The matching Backup005 Verse layer stores Layer ID 09 = 2
+and Layer ID 19 = 1. This directly confirms Layer ID 09 value 2 = Loop and
+Layer ID 19 value 1 = Poly for this layer. Other Playback Mode codes remain
+unconfirmed. Feel-page values should not be assigned to a specific KITI
+position until pad-to-record ordering is established.
