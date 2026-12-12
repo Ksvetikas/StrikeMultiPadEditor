@@ -1245,3 +1245,8 @@ No new writes are enabled by this evidence reconciliation. Preserve unknown byte
 ## Editor UI follow-up: per-layer Poly / Mono display (2026-12-12)
 
 The selected sound-layer details now show a separate Poly / Mono row for Wave A and Wave B, decoded from Layer parameter ID 19. Value 1 displays Poly (confirmed by the matching Backup005 Lenny Kravitz Verse layer and device screenshot); value 0 displays Mono as an explicitly inferred complementary value. The display is read-only: no Poly/Mono writer was added. The Playback row label now states that code 2 = Loop is confirmed while other codes remain preserved. Regression coverage checks all three display labels. This is a practical editor setting display, not a diagnostic/raw-byte panel.
+
+
+## Pad Feel / Output fields surfaced in editor (2026-12-12)
+
+The selected KITI record's existing Pad Response panel now also displays Kit FX Level (candidate, KITI ID 16) and MIDI Note Output (KITI ID 08). The latter is the documented MIDI note output field; the former remains a candidate mapping and is visibly labelled as such. Existing Sensitivity, Curve, Threshold, and Fixed Level values remain qualified by their decoder meanings. These are read-only displays; no new KITI writer was added. The KITI-record-to-physical-pad relationship remains unverified, so the editor continues to identify the selected KITI record rather than claiming a hardware pad number.
