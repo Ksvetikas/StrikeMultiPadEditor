@@ -32,9 +32,7 @@ public sealed class StrikeParameter
                     ? "0 (Loop; device-confirmed pad-level Play Mode)"
                     : $"{Value} (pad-level Play Mode code; mapping unverified)";
             if (IsKiti && Id == 0x09)
-                return Value == 0
-                    ? "0 (Normal curve candidate)"
-                    : $"{Value} (curve code; mapping unverified)";
+                return $"{Value} ({GetVelocityCurveName(Value)})";
             if (!IsKiti && Id == 0x09)
                 return Value switch
                 {
@@ -238,7 +236,7 @@ public static class StrikeParameterDecoder
         return id switch
         {
             0x00 => "Strong match to documented Sound > Mix > Volume (000–100)",
-            0x02 => "Layer pan candidate only; all 3,168 records store 15 with metadata 00 20, so this backup has no variation to prove the control mapping",
+            0x02 => "Layer Pan candidate strengthened by the manual's L15–Center–R15 range and firmware 1.3 UI label. All 3,168 layers store 15, consistent with Center. Metadata 00 20 is not yet fully interpreted and no non-default value occurs in Backup005, so retain candidate status and do not write this field",
             0x09 => "Playback Mode is supported by the exact firmware 1.3 UI label. Alesis' official Strike MultiPad FAQ lists four layer modes: OneShot, Alter, Loop, and RoundRobin, and says RoundRobin automatically sets both layers to RoundRobin. Backup005 has 3,148 records at code 0, 17 at code 1, one at code 2, and two at code 5. Code 5 is a strong RoundRobin candidate because both assigned layers in CUSTOM DRUMS position 6 carry code 5, matching the official paired-layer rule. Codes 0, 1, 2, and 5 remain candidate numeric mappings; no layer-mode code is safe to write from the available evidence. The pad-level KITI ID 13 Loop setting is separate",
             0x10 => "Unidentified layer parameter. The firmware label \"Velocity Low:\" is better matched to byte +02 in the four-byte layer header, which directly precedes the high-bound byte and forms observed velocity zones. Layer parameter ID 10 is always 0 with metadata 00 7F in Backup005; do not label it Velocity Low",
             0x19 => "Poly/Mono is now the stronger candidate: firmware 1.3 contains the exact label \"Poly/Mono:\" and metadata 00 01 fits two choices. Crucially, both complete KITC dumps contain many unassigned layers with value 1 (CUSTOM DRUMS: 21; Lenny Kravitz: 28), so value 1 is not simply an assigned-layer flag. The 47 zero values in the full backup remain confined to one Empty KITH template. Lenny Kravitz Verse (Playback Mode code 2 = confirmed Loop) also stores 1; Alesis says Loop forces Mono, which is consistent with 1=Mono if code 2 is Loop. ID mapping and 0/1 polarity are not yet proven",
@@ -253,12 +251,12 @@ public static class StrikeParameterDecoder
     {
         return value switch
         {
-            0 => "Normal",
-            1 => "Exp1",
-            2 => "Exp2",
-            3 => "Log1",
-            4 => "Log2",
-            5 => "Loud",
+            0 => "Normal (documented default; binary code candidate)",
+            1 => "Exp1 (menu-order candidate)",
+            2 => "Exp2 (menu-order candidate)",
+            3 => "Log1 (menu-order candidate)",
+            4 => "Log2 (menu-order candidate)",
+            5 => "Loud (menu-order candidate)",
             _ => "Unknown curve code"
         };
     }
