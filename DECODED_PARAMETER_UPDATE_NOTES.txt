@@ -1052,3 +1052,27 @@ explicitly selects the code-2 candidate option. Further enum decoding
 requires a controlled device setting change followed by a fresh backup.
 
 Development checkpoint and next steps are recorded in DEVELOPMENT_PROGRESS.md.
+
+
+## Playback-mode enum status reconciliation (2026-12-12)
+
+A final review of the user's earlier clarification found that the Lenny
+Kravitz statement that all pads use Loop referred to the pad-level KITI
+Play Mode field (ID 13), not the per-layer Playback Mode field (ID 09).
+Therefore, KITI ID 13 value 0 = Loop remains device-confirmed, but the
+sample-level ID 09 value-to-mode mapping is not confirmed by that statement.
+The Verse sample name and its stored code 2 are correlation only.
+
+Current layer ID 09 evidence:
+- ID 09 is the layer Playback Mode slot.
+- Code 5 is a strong RoundRobin candidate because both assigned layers in
+  the CUSTOM DRUMS example carry 5, matching Alesis' paired-layer behavior.
+- Codes 0, 1, and 2 remain candidates; none is confirmed by the available
+  backup and user clarification.
+- No sample-level playback enum value should currently be written by the
+  editor. The original raw value must be preserved.
+
+The editor's playback selector is now disabled and says it preserves the
+stored value. LayerEditWriter no longer accepts or writes a playback-mode
+argument. Regression coverage verifies that edits to sample reference,
+velocity boundaries, and layer volume leave the playback-mode byte unchanged.
