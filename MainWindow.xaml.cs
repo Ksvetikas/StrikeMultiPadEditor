@@ -373,8 +373,6 @@ public partial class MainWindow : Window
         LayerVolumeTextBox.Text =
             volumeParameter?.Value.ToString() ?? "";
 
-        StrikeParameter? playbackParameter =
-            layer.LayerParameters.FirstOrDefault(parameter => parameter.Id == 0x09);
         // Playback Mode codes are not fully decoded. Preserve the stored value.
         LayerPlaybackCombo.IsEnabled = false;
         LayerPlaybackCombo.SelectedIndex = 0;
@@ -484,26 +482,6 @@ public partial class MainWindow : Window
             "Changes applied in memory. Export the edited kit to save them to a file.";
         StatusText.Text =
             $"Edited KITI record {recordNumber}, {layerName}.";
-    }
-
-    private static int? FindLayerParameterValueOffset(
-        CandidateLayer layer,
-        byte[] kitData,
-        byte parameterId)
-    {
-        // Require the decoded layer to contain the parameter, then resolve
-        // its current on-disk slot independently before allowing a write.
-        if (!layer.LayerParameters.Any(item => item.Id == parameterId))
-            return null;
-
-        return StrikeParameterDecoder.TryGetValueOffset(
-            kitData,
-            layer.DataOffset,
-            false,
-            parameterId,
-            out int valueOffset)
-                ? valueOffset
-                : null;
     }
 
     private void SaveEditedKit_Click(
