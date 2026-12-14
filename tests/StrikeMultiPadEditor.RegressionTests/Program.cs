@@ -158,6 +158,13 @@ static class RegressionTests
                stopModeConfidence.Contains("not device-confirmed"),
             "Factory Stop Mode codes must remain menu-order candidates, not confirmed labels.");
 
+        string controlModeConfidence = DecodeParameterForConfidence(0x14, 6, true).Confidence;
+        Assert(controlModeConfidence.Contains("2,400 entries") &&
+               controlModeConfidence.Contains("KITI positions 17 and 19") &&
+               controlModeConfidence.Contains("Looper Rec and Looper Play/Stop") &&
+               controlModeConfidence.Contains("not device-confirmed"),
+            "Factory Control Mode patterns must support menu-order candidates without confirming the enum.");
+
         string padModeConfidence = DecodeParameterForConfidence(0x13, 0, true).Confidence;
         Assert(padModeConfidence.Contains("value 0 (2,371)") &&
                padModeConfidence.Contains("Code 1 and codes 2–7 remain unmapped"),
