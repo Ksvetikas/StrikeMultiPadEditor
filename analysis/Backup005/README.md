@@ -838,3 +838,31 @@ A direct byte-level validation pass was made against the actual numbered factory
 This does not prove that the factory files contain no corresponding settings; it proves that the previous scan's assumption that the Backup005 KITI parameter-table interpretation could be applied directly to these factory .kit files has not been validated. The earlier factory .kit value-domain and co-occurrence tables—including the apparent ID 0C groups and Beat-field pair counts—must therefore be treated as withdrawn, not as evidence for parameter meanings or enum values. The decoder confidence text has been corrected accordingly. Factory files remain useful reference material, but must first be structurally decoded in their own file format before they can corroborate Backup005 parameter IDs.
 
 For ID 0C, the remaining defensible evidence is: Backup005 stores zero in all 1,584 KITI records; metadata 00 10 is compatible with either Sync Group (Off plus groups 1–16) or the 17 documented Logo/Play/Stop Color choices; and firmware 1.3 contains the relevant UI labels. The Sync Group interpretation remains a candidate, not a confirmed mapping. No writes are enabled.
+
+
+## Factory preset KITH/KITI structure and layer-table cross-check (2026-12-14)
+
+Factory files use a distinct layout from the Backup005 BKF payloads. Standalone numbered files such as `KIT/010.kit` are 9,990 bytes and begin with `KITH 02 60`; the file contains five complete `KITI 01 80 00 00` records. The combined `BACKUP/KIT/STRIKE_PRESET_KIT.fac` is 1,008,828 bytes and contains 24 `KITH` signatures, 586 literal `KITI` tokens, and 535 complete `KITI 01 80 00 00` records. The 51 other literal `KITI` tokens do not match the established complete-record signature and are excluded from this cross-check.
+
+The Backup005 KITI parameter-table offset `+0x28` must not be applied to factory KITI records. In the 535 complete factory records, a repeated four-byte layer-parameter sequence appears in the first layer region at relative offsets `+0x97`, `+0x9B`, `+0x9F`, `+0xA3`, `+0xA7`, and `+0xAB`. The sequence contains IDs `10`, `18`, `19`, `1A`, `1B`, and `1C` respectively. The offsets and metadata are consistent across the records where each entry occurs; this is a factory layer-table cross-check, not evidence that the Backup005 KITI pad-parameter table is present in the same location.
+
+Observed factory layer entries:
+
+| Layer ID | Occurrences | Values | Metadata |
+|---|---:|---|---|
+| `10` | 108 | `0: 108` | `00 7F` |
+| `18` | 162 | `0: 144`; other values 80–174 | `00 FF` |
+| `19` | 215 | `0: 13`; `1: 202` | `00 01` |
+| `1A` | 269 | `0: 268`; `10: 1` | `00 64` |
+| `1B` | 320 | `0: 318`; `60: 1`; `100: 1` | `00 64` |
+| `1C` | 372 | `0: 371`; `2: 1` | `00 02` |
+
+Interpretation:
+- Layer ID `19` independently contains both binary values in factory data. The screenshot still directly confirms only value `1 = Poly`; value `0 = Mono` remains an inferred complementary value.
+- Layer IDs `1A` and `1B` are strengthened as the Fade In / Fade Out pair by their fixed positions, metadata `00 64`, observed nonzero values, and firmware labels. Their order remains unresolved.
+- Layer ID `1C` is strengthened as a Priority candidate by its fixed position, metadata `00 02`, and one non-default value `2`. No Low/Medium/High numeric order is confirmed.
+- Layer ID `10` is a real layer-table entry distinct from the velocity-zone low byte, but its meaning remains unknown.
+- Layer ID `18` varies and has metadata `00 FF`, but no meaning is assigned.
+- The same factory scan found no `0C ?? 00 10` pattern anywhere in the 535 complete KITI records or the 24 KITH header regions. This does not prove that Sync Group is absent; the field may use another encoding or live elsewhere. ID `0C` remains ambiguous between Sync Group and LED Color.
+
+The earlier aggregate factory `.kit` parameter-value scan and Beat-field co-occurrence claims remain withdrawn. This corrected cross-check uses only the exact factory signatures and the fixed layer-entry positions described above. No unverified setting has been enabled for writing.
