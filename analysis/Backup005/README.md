@@ -943,10 +943,13 @@ labels or enable writes.
 
 Across the 2,400 KITI records, the joint value counts for IDs `0E` and
 `17` are: `0/0` in 560 records, `1/0` in 40 records, and
-`40/40` in 1,800 records. Both carry metadata `00 10`. This is
-consistent with a related Play Beat / Stop Beat pair, but does not
-establish which ID is which or what value 40 represents. Leave both
-unmapped and read-only.
+`40/40` in 1,800 records. Both carry metadata `00 10`. Value 40 fills
+all 24 positions in 75 KITH blocks: all 70 blocks named `Empty` plus
+five named blocks. In the other 25 named kits, ID `0E` uses only 0/1
+and ID `17` is 0 throughout. This supports a related Play Beat /
+Stop Beat pair and suggests 40 is an unused/default sentinel, but does
+not establish which ID is which or map 0/1 to the four documented beat
+divisions. Leave both unmapped and read-only.
 
 ### Factory layer-parameter tables
 
