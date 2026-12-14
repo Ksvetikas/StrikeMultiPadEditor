@@ -119,7 +119,7 @@ static class RegressionTests
 
         string playbackConfidence = DecodeParameterForConfidence(0x09, 2, false).Confidence;
         Assert(playbackConfidence.Contains("4,800 layer entries") &&
-               playbackConfidence.Contains("code 2 corroborates") &&
+               playbackConfidence.Contains("code 2 independently corroborates") &&
                playbackConfidence.Contains("code 4 remains unmapped"),
             "Factory playback data must corroborate Loop without guessing the other enum codes.");
 
