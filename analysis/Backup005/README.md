@@ -886,7 +886,7 @@ The committed factory source is
 | `11` | `01 20` | 4, 5, 8, 10, 16, 20, 22, 24, 30, 32 | Sensitivity candidate; exact range and ID mapping remain unverified. |
 | `12` | `00 20` | 4 in all 2,400 | Threshold candidate, consistent with the documented default. |
 | `13` | `00 07` | 0: 2,371; 1: 29 | Pad Play Mode: value 0 = Loop is device-confirmed; value 1 remains unmapped. |
-| `14` | `00 0D` | 0: 2,342; 5: 1; 6: 25; 7: 25; 8: 3; 11: 4 | Control Mode remains a candidate; numeric labels are unknown. |
+| `14` | `00 0D` | 0: 2,342; 5: 1; 6: 25; 7: 25; 8: 3; 11: 4 | Strong Control Mode candidate; observed values fit menu-order codes, but labels are not device-confirmed. |
 | `15` | `00 01` | 0 in all 2,400 | Sound On/Off candidate; factory data does not show the other state. |
 | `16` | `00 7F` | 0: 344; 40: 1,823; other observed values span 4–127 | Kit FX Level candidate strongly supported by the firmware label and 0–127 values. |
 | `17` | `00 10` | 0: 600; 40: 1,800 | Play Beat / Stop Beat pair candidate; control order and value 40 remain unknown. |
@@ -910,6 +910,22 @@ prove it or eliminate color grouping. Do not assign numeric group labels
 beyond the raw values or enable writes without a controlled device-side
 comparison. KITI positions are logical record positions; their
 physical-control mapping remains unverified.
+
+#### ID 14: Control Mode menu-order cross-check
+
+The manual's Control Mode menu lists Off, Next Kit, Previous Kit,
+Click On/Off, Tap Tempo, Panic, Looper Rec, Looper Play/Stop,
+Kit FX 1 On/Off, Kit FX 2 On/Off, Kit FX 3 On/Off, and MST FX On/Off.
+Factory ID 14 values are 0, 5, 6, 7, 8, and 11. In 25 named kits,
+KITI position 17 stores value 6 and position 19 stores value 7; these
+records also carry MIDI note values 57 and 126, respectively. This
+repeated pairing is consistent with the menu-order assignments
+6 = Looper Rec and 7 = Looper Play/Stop. The less common values 5,
+8, and 11 likewise fit Panic, Kit FX 1 On/Off, and MST FX On/Off by
+menu order. This strongly supports ID 14 as Control Mode, but does not
+prove the numeric mapping: keep the display numeric and read-only until
+a controlled device-side comparison confirms it. KITI positions are
+logical record positions, not confirmed physical-control assignments.
 
 #### ID 0F: Stop Mode candidate values
 
