@@ -12,6 +12,7 @@ static class RegressionTests
     {
         Run("parameter table decoding and metadata retention", ParameterTableDecoding);
         Run("confirmed layer mode display labels", ConfirmedLayerModeDisplayLabels);
+        Run("KITI Sync Group remains an unconfirmed candidate", KitiSyncGroupCandidate);
         Run("record-bounded parameter table decoding", RecordBoundedParameterTableDecoding);
         Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
         Run("atomic layer editing and byte preservation", AtomicLayerEditing);
@@ -91,6 +92,16 @@ static class RegressionTests
         var expCurve = new StrikeParameter { Id = 0x09, Value = 1, IsKiti = true };
         Assert(expCurve.DisplayValue.Contains("menu-order candidate"),
             "Non-default curve codes must remain menu-order candidates.");
+    }
+
+    private static void KitiSyncGroupCandidate()
+    {
+        string meaning = StrikeParameterDecoder.GetMeaning(0x0C, true);
+        Assert(meaning.Contains("Sync Group") && meaning.Contains("candidate"),
+            "KITI ID 0C should be presented as a Sync Group candidate.");
+        var groupOne = new StrikeParameter { Id = 0x0C, Value = 1, IsKiti = true };
+        Assert(groupOne.DisplayValue == "1",
+            "KITI ID 0C values must remain numeric until the enum is confirmed.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
