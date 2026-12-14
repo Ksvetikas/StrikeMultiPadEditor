@@ -340,27 +340,27 @@ static class RegressionTests
         Assert(kitiCount == 2_400 && layerCount == 4_800,
             "Factory KITI and dual-layer table totals changed.");
 
-        Assert(syncGroupValues.GetValueOrDefault(0) == 2_231 &&
-               syncGroupValues.GetValueOrDefault(1) == 163 &&
-               syncGroupValues.GetValueOrDefault(2) == 3 &&
-               syncGroupValues.GetValueOrDefault(3) == 3,
+        Assert(syncGroupValues.GetValueOrDefault((byte)0) == 2_231 &&
+               syncGroupValues.GetValueOrDefault((byte)1) == 163 &&
+               syncGroupValues.GetValueOrDefault((byte)2) == 3 &&
+               syncGroupValues.GetValueOrDefault((byte)3) == 3,
             "Factory KITI ID 0C value distribution changed.");
 
-        Assert(controlModeValues.GetValueOrDefault(0) == 2_342 &&
-               controlModeValues.GetValueOrDefault(5) == 1 &&
-               controlModeValues.GetValueOrDefault(6) == 25 &&
-               controlModeValues.GetValueOrDefault(7) == 25 &&
-               controlModeValues.GetValueOrDefault(8) == 3 &&
-               controlModeValues.GetValueOrDefault(11) == 4,
+        Assert(controlModeValues.GetValueOrDefault((byte)0) == 2_342 &&
+               controlModeValues.GetValueOrDefault((byte)5) == 1 &&
+               controlModeValues.GetValueOrDefault((byte)6) == 25 &&
+               controlModeValues.GetValueOrDefault((byte)7) == 25 &&
+               controlModeValues.GetValueOrDefault((byte)8) == 3 &&
+               controlModeValues.GetValueOrDefault((byte)11) == 4,
             "Factory KITI ID 14 value distribution changed.");
 
-        Assert(layerPanValues.GetValueOrDefault(15) == 4_634 &&
+        Assert(layerPanValues.GetValueOrDefault((byte)15) == 4_634 &&
                layerPanValues.Keys.Min() == 0 &&
                layerPanValues.Keys.Max() == 30,
             "Factory Layer ID 02 pan domain changed.");
 
-        Assert(layerPlaybackValues.GetValueOrDefault(0) == 4_204 &&
-               layerPlaybackValues.GetValueOrDefault(2) == 122 &&
+        Assert(layerPlaybackValues.GetValueOrDefault((byte)0) == 4_204 &&
+               layerPlaybackValues.GetValueOrDefault((byte)2) == 122 &&
                layerPlaybackValues.GetValueOrDefault(4) == 474,
             "Factory Layer ID 09 playback distribution changed.");
     }
