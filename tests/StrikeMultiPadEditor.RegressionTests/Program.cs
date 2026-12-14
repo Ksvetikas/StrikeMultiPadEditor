@@ -309,6 +309,9 @@ static class RegressionTests
                     "Factory KITI ID 0C metadata changed.");
                 Assert(controlMode.Metadata1 == 0x00 && controlMode.Metadata2 == 0x0D,
                     "Factory KITI ID 14 metadata changed.");
+                Assert(playBeat.Metadata1 == 0x00 && playBeat.Metadata2 == 0x10 &&
+                       stopBeat.Metadata1 == 0x00 && stopBeat.Metadata2 == 0x10,
+                    "Factory LED beat-field metadata changed.");
 
                 CountValue(syncGroupValues, syncGroup.Value);
                 CountValue(controlModeValues, controlMode.Value);
