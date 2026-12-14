@@ -127,7 +127,7 @@ static class RegressionTests
         Assert(syncGroupConfidence.Contains("2,400 KITI ID 0C entries") &&
                syncGroupConfidence.Contains("Latin Loops") &&
                syncGroupConfidence.Contains("Synth Loops") &&
-               syncGroupConfidence.Contains("read-only"),
+               syncGroupConfidence.Contains("writes disabled"),
             "KITI ID 0C must remain ambiguous and read-only after the factory-format cross-check.");
 
         string polyConfidence = DecodeParameterForConfidence(0x19, 1, false).Confidence;
