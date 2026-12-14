@@ -758,3 +758,30 @@ This pass establishes value domains only. It does not identify physical
 pad mappings, assign factory kit slots to screenshots, or authorize
 writes to candidate fields. A controlled device-side before/after backup
 remains necessary for confirmation.
+
+
+## Factory Beat-field co-occurrence scan (2026-12-14)
+
+A second read-only pass decoded the KITI parameter tables in all 100 numbered
+factory kit files. Each file contains 24 KITI records, giving 2,400 records
+for this comparison. Factory kits remain reference material only.
+
+The candidate Beat fields co-occur as follows:
+
+| KITI ID 0E | KITI ID 17 | Records |
+|---:|---:|---:|
+| 0 | 0 | 337 |
+| 1 | 0 | 23 |
+| 40 | 40 | 2,040 |
+
+Marginal counts: ID 0E = 0 (337), 1 (23), 40 (2,040); ID 17 = 0 (360),
+40 (2,040). Thus the fields match in 2,377 of 2,400 records. Every mismatch
+has ID 0E = 1 and ID 17 = 0; no record has the reverse combination.
+
+This is stronger evidence that IDs 0E and 17 form a related Play Beat / Stop
+Beat pair than the earlier value-domain scan alone. It does not establish
+which ID is Play Beat, which is Stop Beat, or what values 0, 1, and 40 mean.
+In particular, do not label value 40 as 1/4 based only on co-occurrence or
+assume value 1 is an enabled/disabled state. Keep both fields read-only and
+unmapped until an exact screenshot-to-record match or another independent
+source establishes their semantics.
