@@ -150,7 +150,8 @@ static class RegressionTests
         string beatConfidence = DecodeParameterForConfidence(0x0E, 0, true).Confidence;
         Assert(beatConfidence.Contains("0/0 (560)") &&
                beatConfidence.Contains("40/40 (1,800)") &&
-               beatConfidence.Contains("code meanings remain unknown"),
+               beatConfidence.Contains("75 KITH blocks") &&
+               beatConfidence.Contains("numeric beat-division codes remain unknown"),
             "Factory Play Beat / Stop Beat candidates must remain unordered and unmapped.");
 
         string stopModeConfidence = DecodeParameterForConfidence(0x0F, 1, true).Confidence;
