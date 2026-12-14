@@ -149,8 +149,14 @@ static class RegressionTests
         string beatConfidence = DecodeParameterForConfidence(0x0E, 0, true).Confidence;
         Assert(beatConfidence.Contains("0/0 (560)") &&
                beatConfidence.Contains("40/40 (1,800)") &&
-               beatConfidence.Contains("meaning of 40"),
+               beatConfidence.Contains("code meanings remain unknown"),
             "Factory Play Beat / Stop Beat candidates must remain unordered and unmapped.");
+
+        string stopModeConfidence = DecodeParameterForConfidence(0x0F, 1, true).Confidence;
+        Assert(stopModeConfidence.Contains("six documented choices") &&
+               stopModeConfidence.Contains("menu-order inference") &&
+               stopModeConfidence.Contains("not device-confirmed"),
+            "Factory Stop Mode codes must remain menu-order candidates, not confirmed labels.");
 
         string padModeConfidence = DecodeParameterForConfidence(0x13, 0, true).Confidence;
         Assert(padModeConfidence.Contains("value 0 (2,371)") &&
