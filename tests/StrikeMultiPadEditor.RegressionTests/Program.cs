@@ -14,6 +14,7 @@ static class RegressionTests
         Run("confirmed layer mode display labels", ConfirmedLayerModeDisplayLabels);
         Run("KITI Sync Group remains an unconfirmed candidate", KitiSyncGroupCandidate);
         Run("factory preset layer evidence retains candidate confidence", FactoryPresetLayerEvidenceConfidence);
+        Run("factory preset aligned KITH/KITI and layer tables", FactoryPresetAlignedEvidence);
         Run("record-bounded parameter table decoding", RecordBoundedParameterTableDecoding);
         Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
         Run("atomic layer editing and byte preservation", AtomicLayerEditing);
@@ -197,6 +198,149 @@ static class RegressionTests
         Assert(priorityConfidence.Contains("value 2 (8)") &&
                priorityConfidence.Contains("remain unverified"),
             "Priority value 2 must remain unmapped despite its factory occurrence.");
+    }
+
+    private static void FactoryPresetAlignedEvidence()
+    {
+        string relativePath = Path.Combine(
+            "resources",
+            "alesis strike multipad back up sd(no wav files)",
+            "BACKUP",
+            "KIT",
+            "STRIKE_PRESET_KIT.fac");
+
+        string? root = Directory.GetCurrentDirectory();
+        string? factoryPath = null;
+        while (root != null)
+        {
+            string candidate = Path.Combine(root, relativePath);
+            if (File.Exists(candidate))
+            {
+                factoryPath = candidate;
+                break;
+            }
+
+            root = Directory.GetParent(root)?.FullName;
+        }
+
+        Assert(factoryPath != null,
+            "The committed factory preset reference file must be available to regression tests.");
+
+        byte[] data = File.ReadAllBytes(factoryPath!);
+        Assert(data.Length == 992_288,
+            "Factory preset file length changed; review the structural parser before updating evidence.");
+
+        var kithOffsets = new List<int>();
+        for (int offset = 0; offset <= data.Length - 4; offset++)
+        {
+            if (data[offset] == (byte)'K' &&
+                data[offset + 1] == (byte)'I' &&
+                data[offset + 2] == (byte)'T' &&
+                data[offset + 3] == (byte)'H')
+            {
+                kithOffsets.Add(offset);
+            }
+        }
+
+        Assert(kithOffsets.Count == 100,
+            "Expected 100 factory KITH blocks.");
+        for (int i = 0; i < kithOffsets.Count; i++)
+        {
+            Assert(kithOffsets[i] == kithOffsets[0] + i * 0x2660,
+                $"Factory KITH block {i} is not at the expected fixed stride.");
+            Assert(data[kithOffsets[i] + 4] == 0x02 &&
+                   data[kithOffsets[i] + 5] == 0x60,
+                $"Factory KITH block {i} has an unexpected header signature.");
+        }
+
+        var syncGroupValues = new Dictionary<byte, int>();
+        var controlModeValues = new Dictionary<byte, int>();
+        var layerPanValues = new Dictionary<byte, int>();
+        var layerPlaybackValues = new Dictionary<byte, int>();
+        int kitiCount = 0;
+        int layerCount = 0;
+
+        static void CountValue(Dictionary<byte, int> counts, byte value)
+        {
+            counts[value] = counts.GetValueOrDefault(value) + 1;
+        }
+
+        for (int kit = 0; kit < kithOffsets.Count; kit++)
+        {
+            int kithOffset = kithOffsets[kit];
+            for (int position = 0; position < 24; position++)
+            {
+                int kitiOffset = kithOffset + 0x260 + position * 0x180;
+                Assert(data[kitiOffset] == (byte)'K' &&
+                       data[kitiOffset + 1] == (byte)'I' &&
+                       data[kitiOffset + 2] == (byte)'T' &&
+                       data[kitiOffset + 3] == (byte)'I' &&
+                       data[kitiOffset + 4] == 0x01 &&
+                       data[kitiOffset + 5] == 0x80 &&
+                       data[kitiOffset + 6] == 0x00 &&
+                       data[kitiOffset + 7] == 0x00,
+                    $"Factory KITI record {kit}:{position} has an unexpected signature.");
+
+                List<StrikeParameter> padParameters =
+                    StrikeParameterDecoder.DecodeKitiTable(data, kitiOffset);
+                StrikeParameter syncGroup = padParameters.Single(x => x.Id == 0x0C);
+                StrikeParameter controlMode = padParameters.Single(x => x.Id == 0x14);
+
+                Assert(syncGroup.Metadata1 == 0x00 && syncGroup.Metadata2 == 0x10,
+                    "Factory KITI ID 0C metadata changed.");
+                Assert(controlMode.Metadata1 == 0x00 && controlMode.Metadata2 == 0x0D,
+                    "Factory KITI ID 14 metadata changed.");
+
+                CountValue(syncGroupValues, syncGroup.Value);
+                CountValue(controlModeValues, controlMode.Value);
+                kitiCount++;
+
+                foreach (int layerRelativeOffset in new[] { 0x80, 0xE0 })
+                {
+                    List<StrikeParameter> layerParameters =
+                        StrikeParameterDecoder.DecodeLayerTable(
+                            data, kitiOffset + layerRelativeOffset);
+                    StrikeParameter pan = layerParameters.Single(x => x.Id == 0x02);
+                    StrikeParameter playback = layerParameters.Single(x => x.Id == 0x09);
+
+                    Assert(pan.Metadata1 == 0x00 && pan.Metadata2 == 0x20,
+                        "Factory Layer ID 02 metadata changed.");
+                    Assert(playback.Metadata1 == 0x00 && playback.Metadata2 == 0x05,
+                        "Factory Layer ID 09 metadata changed.");
+
+                    CountValue(layerPanValues, pan.Value);
+                    CountValue(layerPlaybackValues, playback.Value);
+                    layerCount++;
+                }
+            }
+        }
+
+        Assert(kitiCount == 2_400 && layerCount == 4_800,
+            "Factory KITI and dual-layer table totals changed.");
+
+        Assert(syncGroupValues.GetValueOrDefault(0) == 2_231 &&
+               syncGroupValues.GetValueOrDefault(1) == 163 &&
+               syncGroupValues.GetValueOrDefault(2) == 3 &&
+               syncGroupValues.GetValueOrDefault(3) == 3,
+            "Factory KITI ID 0C value distribution changed.");
+
+        Assert(controlModeValues.GetValueOrDefault(0) == 2_342 &&
+               controlModeValues.GetValueOrDefault(5) == 1 &&
+               controlModeValues.GetValueOrDefault(6) == 25 &&
+               controlModeValues.GetValueOrDefault(7) == 25 &&
+               controlModeValues.GetValueOrDefault(8) == 3 &&
+               controlModeValues.GetValueOrDefault(11) == 4,
+            "Factory KITI ID 14 value distribution changed.");
+
+        Assert(layerPanValues.GetValueOrDefault(15) == 4_634 &&
+               layerPanValues.Keys.Min() == 0 &&
+               layerPanValues.Keys.Max() == 30,
+            "Factory Layer ID 02 pan domain changed.");
+
+        Assert(layerPlaybackValues.GetValueOrDefault(0) == 4_204 &&
+               layerPlaybackValues.GetValueOrDefault(2) == 122 &&
+               layerPlaybackValues.GetValueOrDefault(4) == 474,
+            "Factory Layer ID 09 playback distribution changed.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
