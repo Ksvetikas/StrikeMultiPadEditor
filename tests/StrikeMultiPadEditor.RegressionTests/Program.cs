@@ -386,7 +386,7 @@ static class RegressionTests
 
         Assert(layerPlaybackValues.GetValueOrDefault((byte)0) == 4_204 &&
                layerPlaybackValues.GetValueOrDefault((byte)2) == 122 &&
-               layerPlaybackValues.GetValueOrDefault(4) == 474,
+               layerPlaybackValues.GetValueOrDefault((byte)4) == 474,
             "Factory Layer ID 09 playback distribution changed.");
     }
 
