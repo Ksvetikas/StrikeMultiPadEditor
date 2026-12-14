@@ -829,3 +829,12 @@ to a device screenshot or to confirmed physical pad identities. Therefore:
   before/after comparison or an exact screenshot-to-record match resolves it.
 
 The candidate was strengthened, but not promoted to confirmed status.
+
+
+## Factory .kit parameter-scan validation correction (2026-12-14)
+
+A direct byte-level validation pass was made against the actual numbered factory files rather than relying on the earlier aggregate report. The application's KitDecoder.FindKitiStructures signature is the eight-byte sequence 4B 49 54 49 01 80 00 00. Applying that exact signature to both 001.kit and 010.kit finds five complete 0x180-byte KITI records per file, at the same offsets. In the first record of 010.kit, the 22 four-byte slots beginning at the established +0x28 offset contain no ID 0C entry and do not show the expected ID-based parameter-table pattern.
+
+This does not prove that the factory files contain no corresponding settings; it proves that the previous scan's assumption that the Backup005 KITI parameter-table interpretation could be applied directly to these factory .kit files has not been validated. The earlier factory .kit value-domain and co-occurrence tables—including the apparent ID 0C groups and Beat-field pair counts—must therefore be treated as withdrawn, not as evidence for parameter meanings or enum values. The decoder confidence text has been corrected accordingly. Factory files remain useful reference material, but must first be structurally decoded in their own file format before they can corroborate Backup005 parameter IDs.
+
+For ID 0C, the remaining defensible evidence is: Backup005 stores zero in all 1,584 KITI records; metadata 00 10 is compatible with either Sync Group (Off plus groups 1–16) or the 17 documented Logo/Play/Stop Color choices; and firmware 1.3 contains the relevant UI labels. The Sync Group interpretation remains a candidate, not a confirmed mapping. No writes are enabled.
