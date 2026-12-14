@@ -263,6 +263,9 @@ static class RegressionTests
         int layerCount = 0;
         int beatSentinelKits = 0;
         int configuredBeatKits = 0;
+        int controlLooperRecPositions = 0;
+        int controlLooperPlayStopPositions = 0;
+        int pairedControlKits = 0;
 
         static void CountValue(Dictionary<byte, int> counts, byte value)
         {
@@ -274,6 +277,8 @@ static class RegressionTests
             int kithOffset = kithOffsets[kit];
             int beatSentinelRecords = 0;
             int configuredBeatRecords = 0;
+            bool hasLooperRec = false;
+            bool hasLooperPlayStop = false;
             for (int position = 0; position < 24; position++)
             {
                 int kitiOffset = kithOffset + 0x260 + position * 0x180;
@@ -291,6 +296,7 @@ static class RegressionTests
                     StrikeParameterDecoder.DecodeKitiTable(data, kitiOffset);
                 StrikeParameter syncGroup = padParameters.Single(x => x.Id == 0x0C);
                 StrikeParameter controlMode = padParameters.Single(x => x.Id == 0x14);
+                StrikeParameter midiNote = padParameters.Single(x => x.Id == 0x08);
                 StrikeParameter playBeat = padParameters.Single(x => x.Id == 0x0E);
                 StrikeParameter stopBeat = padParameters.Single(x => x.Id == 0x17);
 
@@ -306,6 +312,18 @@ static class RegressionTests
 
                 CountValue(syncGroupValues, syncGroup.Value);
                 CountValue(controlModeValues, controlMode.Value);
+
+                if (position == 17 && controlMode.Value == 6 && midiNote.Value == 57)
+                {
+                    hasLooperRec = true;
+                    controlLooperRecPositions++;
+                }
+                if (position == 19 && controlMode.Value == 7 && midiNote.Value == 126)
+                {
+                    hasLooperPlayStop = true;
+                    controlLooperPlayStopPositions++;
+                }
+
                 kitiCount++;
 
                 foreach (int layerRelativeOffset in new[] { 0x80, 0xE0 })
@@ -327,6 +345,9 @@ static class RegressionTests
                 }
             }
 
+            if (hasLooperRec && hasLooperPlayStop)
+                pairedControlKits++;
+
             if (beatSentinelRecords == 24)
                 beatSentinelKits++;
             else if (configuredBeatRecords == 24)
@@ -337,6 +358,10 @@ static class RegressionTests
 
         Assert(beatSentinelKits == 75 && configuredBeatKits == 25,
             "Factory beat-field sentinel pattern changed.");
+        Assert(controlLooperRecPositions == 25 &&
+               controlLooperPlayStopPositions == 25 &&
+               pairedControlKits == 25,
+            "Factory Control Mode Looper Rec / Looper Play-Stop pair changed.");
         Assert(kitiCount == 2_400 && layerCount == 4_800,
             "Factory KITI and dual-layer table totals changed.");
 
