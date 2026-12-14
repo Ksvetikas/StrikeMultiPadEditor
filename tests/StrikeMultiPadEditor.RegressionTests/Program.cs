@@ -13,6 +13,7 @@ static class RegressionTests
         Run("parameter table decoding and metadata retention", ParameterTableDecoding);
         Run("confirmed layer mode display labels", ConfirmedLayerModeDisplayLabels);
         Run("KITI Sync Group remains an unconfirmed candidate", KitiSyncGroupCandidate);
+        Run("factory preset layer evidence retains candidate confidence", FactoryPresetLayerEvidenceConfidence);
         Run("record-bounded parameter table decoding", RecordBoundedParameterTableDecoding);
         Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
         Run("atomic layer editing and byte preservation", AtomicLayerEditing);
@@ -102,6 +103,34 @@ static class RegressionTests
         var groupOne = new StrikeParameter { Id = 0x0C, Value = 1, IsKiti = true };
         Assert(groupOne.DisplayValue == "1",
             "KITI ID 0C values must remain numeric until the enum is confirmed.");
+    }
+
+    private static void FactoryPresetLayerEvidenceConfidence()
+    {
+        string syncGroupConfidence = new StrikeParameter { Id = 0x0C, Value = 0, IsKiti = true }.Confidence;
+        Assert(syncGroupConfidence.Contains("535 exact KITI records") &&
+               syncGroupConfidence.Contains("read-only"),
+            "KITI ID 0C must remain ambiguous and read-only after the factory-format cross-check.");
+
+        string polyConfidence = new StrikeParameter { Id = 0x19, Value = 1, IsKiti = false }.Confidence;
+        Assert(polyConfidence.Contains("202 records") &&
+               polyConfidence.Contains("Mono remains an inferred"),
+            "Factory evidence must corroborate Poly/Mono without upgrading Mono to confirmed.");
+
+        string fadeMeaning = StrikeParameterDecoder.GetMeaning(0x1A, false);
+        Assert(fadeMeaning.Contains("paired candidate") &&
+               fadeMeaning.Contains("order unresolved"),
+            "Fade In/Out labels must retain their unresolved order.");
+
+        string fadeConfidence = new StrikeParameter { Id = 0x1B, Value = 60, IsKiti = false }.Confidence;
+        Assert(fadeConfidence.Contains("320 times") &&
+               fadeConfidence.Contains("remains unresolved"),
+            "Factory fade values must strengthen the pair without assigning field order.");
+
+        string priorityConfidence = new StrikeParameter { Id = 0x1C, Value = 2, IsKiti = false }.Confidence;
+        Assert(priorityConfidence.Contains("value 2 (1)") &&
+               priorityConfidence.Contains("remain unverified"),
+            "Priority value 2 must remain unmapped despite its factory occurrence.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
