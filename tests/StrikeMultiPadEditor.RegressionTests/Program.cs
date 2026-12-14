@@ -130,6 +130,41 @@ static class RegressionTests
                syncGroupConfidence.Contains("writes disabled"),
             "KITI ID 0C must remain ambiguous and read-only after the factory-format cross-check.");
 
+        string curveConfidence = DecodeParameterForConfidence(0x09, 2, true).Confidence;
+        Assert(curveConfidence.Contains("2,400 KITI ID 09 entries") &&
+               curveConfidence.Contains("metadata differs"),
+            "Factory Curve values must not be assigned menu labels or merged with Backup005 metadata.");
+
+        string fixedLevelConfidence = DecodeParameterForConfidence(0x10, 80, true).Confidence;
+        Assert(fixedLevelConfidence.Contains("2,400 entries") &&
+               fixedLevelConfidence.Contains("127 (25)") &&
+               fixedLevelConfidence.Contains("remain candidates"),
+            "Factory Fixed Level values must strengthen the candidate without confirming the mapping.");
+
+        string sensitivityConfidence = DecodeParameterForConfidence(0x11, 16, true).Confidence;
+        Assert(sensitivityConfidence.Contains("metadata 01 20") &&
+               sensitivityConfidence.Contains("exact range and ID mapping remain unverified"),
+            "Factory Sensitivity values must retain candidate status.");
+
+        string beatConfidence = DecodeParameterForConfidence(0x0E, 0, true).Confidence;
+        Assert(beatConfidence.Contains("0/0 (560)") &&
+               beatConfidence.Contains("40/40 (1,800)") &&
+               beatConfidence.Contains("meaning of 40"),
+            "Factory Play Beat / Stop Beat candidates must remain unordered and unmapped.");
+
+        string padModeConfidence = DecodeParameterForConfidence(0x13, 0, true).Confidence;
+        Assert(padModeConfidence.Contains("value 0 (2,371)") &&
+               padModeConfidence.Contains("Code 1 and codes 2–7 remain unmapped"),
+            "Factory pad Play Mode value 1 must not receive a guessed label.");
+
+        string kitFxConfidence = DecodeParameterForConfidence(0x16, 40, true).Confidence;
+        Assert(kitFxConfidence.Contains("value 40 is dominant (1,823 entries)") &&
+               kitFxConfidence.Contains("remains a candidate"),
+            "Factory Kit FX Level values must strengthen but not confirm the ID.");
+
+        Assert(StrikeParameterDecoder.GetMeaning(0x02, true).Contains("candidate"),
+            "KITI ID 02 must remain distinct from the Layer ID 02 Pan candidate.");
+
         string polyConfidence = DecodeParameterForConfidence(0x19, 1, false).Confidence;
         Assert(polyConfidence.Contains("4,384") &&
                polyConfidence.Contains("Mono remains an inferred"),
