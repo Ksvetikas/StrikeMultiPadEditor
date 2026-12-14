@@ -132,6 +132,17 @@ static class RegressionTests
                syncGroupConfidence.Contains("writes disabled"),
             "KITI ID 0C must remain ambiguous and read-only after the factory-format cross-check.");
 
+        string kitLevelConfidence = DecodeParameterForConfidence(0x00, 90, true).Confidence;
+        Assert(kitLevelConfidence.Contains("2,400 KITI ID 00 entries") &&
+               kitLevelConfidence.Contains("2,375") &&
+               kitLevelConfidence.Contains("default 90"),
+            "Factory Kit Level values must corroborate the documented range and default.");
+
+        string midiNoteConfidence = DecodeParameterForConfidence(0x08, 60, true).Confidence;
+        Assert(midiNoteConfidence.Contains("2,400 KITI ID 08 entries") &&
+               midiNoteConfidence.Contains("36–127"),
+            "Factory MIDI Note Output values must corroborate the documented field.");
+
         string curveConfidence = DecodeParameterForConfidence(0x09, 2, true).Confidence;
         Assert(curveConfidence.Contains("2,400 KITI ID 09 entries") &&
                curveConfidence.Contains("metadata differs"),
