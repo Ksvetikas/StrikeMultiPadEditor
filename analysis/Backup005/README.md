@@ -881,7 +881,7 @@ The committed factory source is
 | `09` | `00 04` | 0: 2,272; 2: 128 | Curve candidate. Factory metadata differs from Backup005 (`00 05`); numeric curve labels remain unverified. |
 | `0C` | `00 10` | 0: 2,231; 1: 163; 2: 3; 3: 3 | Strong Sync Group candidate; LED Color is not fully excluded. See the kit-pattern cross-check below. |
 | `0E` | `00 10` | 0: 560; 1: 40; 40: 1,800 | Play Beat / Stop Beat pair candidate; control order and value 40 remain unknown. |
-| `0F` | `00 05` | 0: 2,173; 1: 165; 2: 42; 3: 20 | Stop Mode candidate; documented choices exceed the observed code set. |
+| `0F` | `00 05` | 0: 2,173; 1: 165; 2: 42; 3: 20 | Strong Stop Mode candidate; values 0–3 fit the first four manual choices in menu order, but that code mapping is not device-confirmed. |
 | `10` | `00 7F` | 0: 2,350; 60: 1; 80: 24; 127: 25 | Fixed Level candidate; values fit an Off / 0–127 domain. |
 | `11` | `01 20` | 4, 5, 8, 10, 16, 20, 22, 24, 30, 32 | Sensitivity candidate; exact range and ID mapping remain unverified. |
 | `12` | `00 20` | 4 in all 2,400 | Threshold candidate, consistent with the documented default. |
@@ -910,6 +910,16 @@ prove it or eliminate color grouping. Do not assign numeric group labels
 beyond the raw values or enable writes without a controlled device-side
 comparison. KITI positions are logical record positions; their
 physical-control mapping remains unverified.
+
+#### ID 0F: Stop Mode candidate values
+
+The user guide lists six pad LED Stop Mode choices in this order:
+Off, Solid Dim, Solid Medium, Solid Bright, BPM Pulse, BPM Pong.
+Factory ID 0F values are 0, 1, 2, and 3. Mapping those four codes to
+the first four menu choices is a plausible menu-order inference only;
+there is no controlled device comparison to confirm it. Codes 4 and 5
+do not occur in this factory set. Do not display these as confirmed
+labels or enable writes.
 
 #### IDs 0E and 17: paired beat fields
 
