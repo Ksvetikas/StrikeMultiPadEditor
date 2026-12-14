@@ -900,13 +900,16 @@ layer blocks at those positions use Layer Playback Mode code 2 (Loop).
 In `Synth Loops`, positions 0–8 store ID `0C` value 1 and likewise
 use Loop playback in both layers.
 
-The grouping of loop-playing positions into repeated values strongly
-favors Sync Group over an arbitrary color choice. It does not completely
-exclude LED Color, because color grouping could also be intentional.
-Keep the field as a strong Sync Group candidate, but do not assign
-numeric group labels beyond the raw values or enable writes without a
-controlled device-side comparison. KITI positions are logical record
-positions; their physical-control mapping remains unverified.
+The repeated values across the loop-focused kits are consistent with
+Sync Group use, but LED Color remains a viable alternative. Across all
+169 nonzero ID 0C records, the paired layer Playback Mode values are
+0/0 in 133 records, 4/4 in 6, 2/0 in 3, and 2/2 in 27. Thus nonzero
+ID 0C is not exclusive to Loop-mode entries; code 4 is also unmapped.
+The factory patterns strengthen Sync Group as a candidate, but do not
+prove it or eliminate color grouping. Do not assign numeric group labels
+beyond the raw values or enable writes without a controlled device-side
+comparison. KITI positions are logical record positions; their
+physical-control mapping remains unverified.
 
 #### IDs 0E and 17: paired beat fields
 
