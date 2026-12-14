@@ -1250,3 +1250,81 @@ The selected sound-layer details now show a separate Poly / Mono row for Wave A 
 ## Pad Feel / Output fields surfaced in editor (2026-12-12)
 
 The selected KITI record's existing Pad Response panel now also displays Kit FX Level (candidate, KITI ID 16) and MIDI Note Output (KITI ID 08). The latter is the documented MIDI note output field; the former remains a candidate mapping and is visibly labelled as such. Existing Sensitivity, Curve, Threshold, and Fixed Level values remain qualified by their decoder meanings. These are read-only displays; no new KITI writer was added. The KITI-record-to-physical-pad relationship remains unverified, so the editor continues to identify the selected KITI record rather than claiming a hardware pad number.
+
+
+CORRECTION — ALIGNED FACTORY PRESET PARSE (2026-12-14)
+======================================================
+
+The earlier factory scan that reported 535 KITI records and no matching
+KITI ID 0C / metadata 00 10 was based on an incorrect record-boundary and
+slot-alignment assumption. That count, the apparent +0x8B/+0x8F layer
+slots, and the absence claim are withdrawn.
+
+The committed STRIKE_PRESET_KIT.fac is 992,288 bytes and contains 100
+KITH blocks at 0x2660-byte strides. Each block contains 24 KITI records
+starting at KITH +0x260, with 0x180-byte strides: 2,400 KITI records
+total. The KITI parameter table is at KITI +0x28. Each KITI contains
+two 0x60-byte layer blocks at +0x80 and +0xE0; each layer parameter
+table starts at layer +0x08, giving 4,800 layer tables.
+
+Corrected KITI observations:
+- ID 00 / metadata 00 64: values 50 (3), 80 (19), 90 (2,375), 99 (3);
+  supports Kit Level, with 90 as the documented default.
+- ID 02 / metadata 00 1F: value 15 in all 2,400; still only a KITI Pan
+  candidate, separate from Layer ID 02.
+- ID 08 / metadata 00 7F: MIDI note values span 36–127.
+- ID 09 / metadata 00 04: values 0 (2,272), 2 (128); Curve candidate.
+  Factory metadata differs from Backup005 metadata 00 05.
+- ID 0C / metadata 00 10: values 0 (2,231), 1 (163), 2 (3), 3 (3).
+  In Latin Loops, KITI positions 0–2 store 3, positions 3–5 store 2,
+  and positions 6–8 store 1; both layer blocks at those positions use
+  Playback Mode code 2. Synth Loops uses value 1 at positions 0–8 and
+  also uses code 2 in both layer blocks. This strengthens Sync Group
+  as a candidate, but does not exclude LED Color. Across all nonzero
+  ID 0C records, layer mode pairs are 0/0 (133), 4/4 (6), 2/0 (3),
+  and 2/2 (27); nonzero values are therefore not exclusive to Loop.
+  Keep ID 0C ambiguous and read-only.
+- IDs 0E and 17 / metadata 00 10: ID 0E values 0 (560), 1 (40),
+  40 (1,800); ID 17 values 0 (600), 40 (1,800). Joint counts are
+  0/0 (560), 1/0 (40), and 40/40 (1,800). Play Beat / Stop Beat
+  remains a pair candidate; order and value 40 are unknown.
+- ID 0F / metadata 00 05: values 0 (2,173), 1 (165), 2 (42), 3 (20);
+  Stop Mode candidate, numeric labels unknown.
+- ID 10 / metadata 00 7F: values 0 (2,350), 60 (1), 80 (24), 127 (25);
+  supports Fixed Level as a candidate.
+- ID 11 / metadata 01 20: observed values 4, 5, 8, 10, 16, 20, 22,
+  24, 30, 32; Sensitivity candidate.
+- ID 12 / metadata 00 20: value 4 in all 2,400; Threshold candidate.
+- ID 13 / metadata 00 07: values 0 (2,371), 1 (29); value 0 = Loop
+  remains device-confirmed; code 1 remains unmapped.
+- ID 14 / metadata 00 0D: values 0 (2,342), 5 (1), 6 (25), 7 (25),
+  8 (3), 11 (4); Control Mode remains a weak candidate.
+- ID 15 / metadata 00 01: value 0 in all 2,400; Sound On/Off candidate.
+- ID 16 / metadata 00 7F: values span 0–127, with 40 in 1,823
+  entries; Kit FX Level candidate.
+- ID 17 is included in the paired beat-field observation above.
+
+Corrected layer observations (4,800 entries combined):
+- ID 00 / metadata 00 64: values span 0–100; 90 occurs 4,432 times,
+  strongly supporting Layer Volume.
+- ID 02 / metadata 00 20: values span 0–30; 15 occurs 4,634 times.
+  This matches the manual's L15–Center–R15 Pan scale and strongly
+  supports Layer Pan. Keep it read-only pending device-side comparison.
+- ID 09 / metadata 00 05: values 0 (4,204), 2 (122), 4 (474).
+  Code 2 independently corroborates screenshot-confirmed Loop; code 4
+  remains unmapped.
+- ID 10 / metadata 00 7F: value 0 in all 4,800; separate from the
+  Velocity Low header byte, meaning unknown.
+- ID 18 / metadata 00 FF: value 0 in 4,365 entries; the first layer
+  block has nonzero values 80–174, while the second has 158 values 255;
+  meaning unknown.
+- ID 19 / metadata 00 01: value 0 (416), value 1 (4,384). Value 1 =
+  Poly is screenshot-confirmed; value 0 = Mono remains inferred.
+- ID 1A / metadata 00 64: value 0 (4,778), 10 (22).
+- ID 1B / metadata 00 64: value 0 (4,770), 60 (20), 100 (10).
+  IDs 1A/1B remain the Fade In/Out pair; order unresolved.
+- ID 1C / metadata 00 02: value 0 (4,792), 2 (8). Priority candidate;
+  numeric labels unverified.
+
+All candidate/read-only boundaries remain in force. No new parameter
+writes or diagnostic UI have been enabled by this analysis.
