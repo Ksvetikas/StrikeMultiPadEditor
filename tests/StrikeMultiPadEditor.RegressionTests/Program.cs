@@ -107,6 +107,12 @@ static class RegressionTests
 
     private static void FactoryPresetLayerEvidenceConfidence()
     {
+        string playbackConfidence = new StrikeParameter { Id = 0x09, Value = 2, IsKiti = false }.Confidence;
+        Assert(playbackConfidence.Contains("53 Layer ID 09 entries") &&
+               playbackConfidence.Contains("code 2 corroborates") &&
+               playbackConfidence.Contains("code 4 remains unmapped"),
+            "Factory playback data must corroborate Loop without guessing the other enum codes.");
+
         string syncGroupConfidence = new StrikeParameter { Id = 0x0C, Value = 0, IsKiti = true }.Confidence;
         Assert(syncGroupConfidence.Contains("535 exact KITI records") &&
                syncGroupConfidence.Contains("read-only"),
