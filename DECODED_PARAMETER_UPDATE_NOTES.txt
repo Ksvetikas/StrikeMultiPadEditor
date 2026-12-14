@@ -1328,3 +1328,20 @@ Corrected layer observations (4,800 entries combined):
 
 All candidate/read-only boundaries remain in force. No new parameter
 writes or diagnostic UI have been enabled by this analysis.
+
+
+ADDITIONAL CONTROL-MODE CROSS-CHECK (2026-12-14)
+===============================================
+
+The corrected 2,400-record factory KITI parse strengthens ID 14 as Control
+Mode. The values are 0 (2,342), 5 (1), 6 (25), 7 (25), 8 (3), and 11 (4),
+with metadata 00 0D. In 25 named kits, KITI position 17 stores code 6 and
+position 19 stores code 7; their MIDI Note Output values are 57 and 126.
+These values fit the manual's Control Mode menu-order entries Looper Rec
+and Looper Play/Stop. Codes 5, 8, and 11 also fit Panic, Kit FX 1 On/Off,
+and MST FX On/Off by menu order. This is strong structural corroboration,
+not device confirmation. Metadata 00 0D leaves possible codes 12–13
+beyond the 12 documented choices; neither occurs in this factory set.
+Keep the values numeric and read-only pending controlled device comparison.
+The KITI position numbers are logical record positions and are not mapped
+to physical controls.
