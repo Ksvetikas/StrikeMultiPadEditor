@@ -260,6 +260,8 @@ static class RegressionTests
         var layerPlaybackValues = new Dictionary<byte, int>();
         int kitiCount = 0;
         int layerCount = 0;
+        int beatSentinelKits = 0;
+        int configuredBeatKits = 0;
 
         static void CountValue(Dictionary<byte, int> counts, byte value)
         {
@@ -269,6 +271,8 @@ static class RegressionTests
         for (int kit = 0; kit < kithOffsets.Count; kit++)
         {
             int kithOffset = kithOffsets[kit];
+            int beatSentinelRecords = 0;
+            int configuredBeatRecords = 0;
             for (int position = 0; position < 24; position++)
             {
                 int kitiOffset = kithOffset + 0x260 + position * 0x180;
@@ -286,6 +290,13 @@ static class RegressionTests
                     StrikeParameterDecoder.DecodeKitiTable(data, kitiOffset);
                 StrikeParameter syncGroup = padParameters.Single(x => x.Id == 0x0C);
                 StrikeParameter controlMode = padParameters.Single(x => x.Id == 0x14);
+                StrikeParameter playBeat = padParameters.Single(x => x.Id == 0x0E);
+                StrikeParameter stopBeat = padParameters.Single(x => x.Id == 0x17);
+
+                if (playBeat.Value == 40 && stopBeat.Value == 40)
+                    beatSentinelRecords++;
+                else if (playBeat.Value <= 1 && stopBeat.Value == 0)
+                    configuredBeatRecords++;
 
                 Assert(syncGroup.Metadata1 == 0x00 && syncGroup.Metadata2 == 0x10,
                     "Factory KITI ID 0C metadata changed.");
@@ -314,8 +325,17 @@ static class RegressionTests
                     layerCount++;
                 }
             }
+
+            if (beatSentinelRecords == 24)
+                beatSentinelKits++;
+            else if (configuredBeatRecords == 24)
+                configuredBeatKits++;
+            else
+                Assert(false, $"Factory KITH block {kit} has an unexpected Play Beat / Stop Beat pattern.");
         }
 
+        Assert(beatSentinelKits == 75 && configuredBeatKits == 25,
+            "Factory beat-field sentinel pattern changed.");
         Assert(kitiCount == 2_400 && layerCount == 4_800,
             "Factory KITI and dual-layer table totals changed.");
 
