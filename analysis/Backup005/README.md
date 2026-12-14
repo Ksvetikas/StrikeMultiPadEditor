@@ -871,3 +871,30 @@ The earlier aggregate factory `.kit` parameter-value scan and Beat-field co-occu
 ## Factory Playback Mode cross-check (2026-12-14)
 
 The factory layer-entry sequence also exposes Layer ID `09` at relative offset `+0x93`, with metadata `00 05`, in 53 of the 535 complete factory KITI records. The observed values are `0` in 48 records, `2` in one record, and `4` in four records. The factory value `2` independently corroborates the Backup005 screenshot-confirmed mapping `Layer Playback Mode code 2 = Loop`. Factory value `4` has no established meaning; it is not assigned to RoundRobin or any other mode. This does not resolve the other enum codes or make layer Playback Mode writable.
+
+
+
+## Earlier factory layer-table slots: unresolved structure (2026-12-14)
+
+The fixed four-byte sequence in the factory KITI layer region begins before
+the previously identified Layer ID 09 entry at relative offset `+0x93`.
+The two preceding slots have been inventoried, but their IDs and metadata
+do not yet support reliable setting names:
+
+| Relative slot | Observed IDs | Metadata observations | Current interpretation |
+|---|---|---|---|
+| `+0x8B` | `00`, `0C`, `16`, `18`, `40`, `80` | Most entries with ID `16` carry `19 00`. The two observed ID `0C` entries also carry `19 00`. | Unresolved factory field/slot; no UI setting assigned. |
+| `+0x8F` | `00`, `40`, `83` | Metadata varies, including `08 02`, `00 00`, and `00 01`. | Unresolved factory field/slot; no UI setting assigned. |
+
+These observations are from the fixed slot positions in the 535 complete
+factory KITI records, not from the Backup005 KITI parameter table. In
+particular, the two factory ID `0C` entries at `+0x8B` are not a match
+for the Backup005 KITI ID `0C` candidate: their metadata is `19 00`,
+whereas Backup005 carries `00 10`. They must not be used to confirm Sync
+Group, LED Color, or any other setting.
+
+IDs `40`, `80`, and `83` are retained as raw structural observations
+only. No names, enum meanings, write support, or relationship to physical
+pads are inferred from their byte values. The factory layer-table
+cross-check remains limited to the entries whose fixed positions and
+independent evidence are described above.
