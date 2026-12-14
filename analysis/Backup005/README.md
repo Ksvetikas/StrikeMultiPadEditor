@@ -923,10 +923,11 @@ repeated pairing is consistent with the menu-order assignments
 6 = Looper Rec and 7 = Looper Play/Stop. The less common values 5,
 8, and 11 likewise fit Panic, Kit FX 1 On/Off, and MST FX On/Off by
 menu order. This strongly supports ID 14 as Control Mode, but does not
-prove the numeric mapping. Metadata 00 0D leaves possible codes 12–13
-beyond the 12 documented choices; neither occurs in this factory set.
-Keep the display numeric and read-only until a controlled device-side
-comparison confirms the mapping. KITI positions are logical record
+prove the numeric mapping. Metadata 00 0D does not directly match a simple 0–11 domain for the
+12 documented choices if interpreted as an upper bound; its semantics
+are not established, so this discrepancy remains open. Keep the display
+numeric and read-only until a controlled device-side comparison confirms
+the mapping. KITI positions are logical record
 positions, not confirmed physical-control assignments.
 
 #### ID 0F: Stop Mode candidate values
