@@ -177,8 +177,8 @@ public static class StrikeParameterDecoder
                 0x00 => "Kit Level",
                 0x02 => "Pan (candidate)",
                 0x08 => "MIDI Note Output",
-                0x0C => "Sync Group (strong candidate; LED Color alternative unresolved)",
-                0x0E => "Play Beat / Stop Beat (paired candidate; order unresolved; factory co-occurrence cross-check)",
+                0x0C => "Sync Group / LED Color (unresolved candidate)",
+                0x0E => "Play Beat / Stop Beat (paired candidate; order unresolved)",
                 0x0F => "Stop Mode (candidate)",
                 0x09 => "Curve (candidate)",
                 0x10 => "Fixed Level (candidate)",
@@ -188,7 +188,7 @@ public static class StrikeParameterDecoder
                 0x14 => "Control Mode (weak candidate)",
                 0x15 => "Sound On/Off (candidate)",
                 0x16 => "Kit FX Level (candidate)",
-                0x17 => "Play Beat / Stop Beat (paired candidate; order unresolved; factory co-occurrence cross-check)",
+                0x17 => "Play Beat / Stop Beat (paired candidate; order unresolved)",
                 _ => "Unidentified KITI parameter"
             };
         }
@@ -200,8 +200,8 @@ public static class StrikeParameterDecoder
             0x09 => "Playback Mode (code 2 = Loop confirmed; other codes remain candidates)",
             0x10 => "Unidentified layer parameter (not the velocity-zone low byte)",
             0x19 => "Poly/Mono (value 1 = Poly confirmed; value 0 = Mono inferred)",
-            0x1A => "Fade setting A (candidate)",
-            0x1B => "Fade setting B (candidate)",
+            0x1A => "Fade In / Fade Out (paired candidate; order unresolved)",
+            0x1B => "Fade In / Fade Out (paired candidate; order unresolved)",
             0x1C => "Priority (candidate)",
             // The remaining layer IDs are retained without assigning names.
             _ => "Unidentified layer parameter"
@@ -217,7 +217,7 @@ public static class StrikeParameterDecoder
                 0x00 => "Matches documented Kit Level range and default (0–100; default 90)",
                 0x02 => "Pan candidate; all records store 15 with metadata 00 1F, but this backup has no variation to prove the control mapping",
                 0x08 => "Matches documented per-control MIDI Note Output field (000–127)",
-                0x0C => "Unconfirmed Sync Group / LED Color field. Backup005 stores value 0 in all 1,584 KITI records. Metadata 00 10 fits both the documented Sync Group Off + 1–16 domain and the 17 Logo/Play/Stop Color choices. The previously reported factory .kit value distribution and grouped pattern are withdrawn pending parser validation: direct checks of factory files 001.kit and 010.kit find five complete KITI signatures per file, and the expected +0x28 parameter table in those records does not contain ID 0C. Do not infer values or write this field",
+                0x0C => "Unconfirmed Sync Group / LED Color field. Backup005 stores value 0 in all 1,584 KITI records; metadata 00 10 is compatible with both Sync Group (Off + groups 1–16) and the 17 Logo/Play/Stop Color choices. The corrected factory-format scan finds no ID 0C with metadata 00 10 in 535 exact KITI records or in 24 KITH headers. This absence does not prove the setting is absent or identify an alternate encoding. Keep the field ambiguous and read-only",
                 0x0E => "Play Beat / Stop Beat pair candidate based on firmware 1.3 UI labels only. The previously reported factory .kit co-variation is withdrawn pending parser validation; direct checks show that the assumed KITI +0x28 parameter layout does not expose these IDs in factory files. The Backup005 values do not establish which ID is Play versus Stop or the meanings of values. Keep unmapped and read-only",
                 0x0F => "Stop Mode candidate supported by the exact firmware 1.3 UI label \"Stop Mode:\" and metadata 00 05, which is consistent with six documented choices. Backup005 has only value 0. The previously reported factory .kit values are withdrawn pending parser validation; no numeric labels are established",
                 0x09 => "Curve candidate supported by the exact firmware 1.3 UI label \"Curve:\". The manual lists six curve choices; Backup005 stores only 0, consistent with the Normal default. The prior factory .kit value variation is withdrawn pending parser validation; the ID and other code mappings are not device-verified",
@@ -239,10 +239,10 @@ public static class StrikeParameterDecoder
             0x02 => "Layer Pan candidate strengthened by the manual's L15–Center–R15 range and firmware 1.3 UI label. All 3,168 layers store 15, consistent with Center. Metadata 00 20 is not yet fully interpreted and no non-default value occurs in Backup005, so retain candidate status and do not write this field",
             0x09 => "Playback Mode is supported by the exact firmware 1.3 UI label. Alesis' official Strike MultiPad FAQ lists four layer modes: OneShot, Alter, Loop, and RoundRobin, and says RoundRobin automatically sets both layers to RoundRobin. Backup005 has 3,148 records at code 0, 17 at code 1, one at code 2, and two at code 5. Code 5 is a strong RoundRobin candidate because both assigned layers in CUSTOM DRUMS position 6 carry code 5, matching the official paired-layer rule. Codes 0, 1, 2, and 5 remain candidate numeric mappings; no layer-mode code is safe to write from the available evidence. The pad-level KITI ID 13 Loop setting is separate",
             0x10 => "Unidentified layer parameter. The firmware label \"Velocity Low:\" is better matched to byte +02 in the four-byte layer header, which directly precedes the high-bound byte and forms observed velocity zones. Layer parameter ID 10 is always 0 with metadata 00 7F in Backup005; do not label it Velocity Low",
-            0x19 => "Poly/Mono mapping is screenshot-confirmed against Backup005: Layer ID 19 value 1 = Poly. The Lenny Kravitz Verse layer shows Playback Mode Loop and Poly together, proving that selecting Loop may initially set Mono but Poly can subsequently be selected. Value 0 = Mono remains an inferred complementary value, not directly screenshot-confirmed. Firmware 1.3 contains the exact Poly/Mono label and metadata 00 01 fits the two choices.",
-            0x1A => "Fade In/Out pair candidate; firmware contains exact labels \"Fade In:\" and \"Fade Out:\". Metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
-            0x1B => "Fade In/Out pair candidate; firmware contains exact labels \"Fade In:\" and \"Fade Out:\". metadata 00 64 matches the documented 0–100 range, but all values are zero and this ID's role is unproven",
-            0x1C => "Priority candidate strengthened by the exact firmware 1.3 UI label \"Priority:\". all 3,168 layers store 0 with metadata 00 02. The metadata matches the three documented Low/Medium/High choices; 0 may be Low, but no non-default value is present to confirm the mapping",
+            0x19 => "Poly/Mono mapping is screenshot-confirmed against Backup005: Layer ID 19 value 1 = Poly. The Lenny Kravitz Verse layer shows Playback Mode Loop and Poly together, proving that selecting Loop may initially set Mono but Poly can subsequently be selected. Factory preset data independently contains Layer ID 19 values 0 (13 records) and 1 (202 records), always metadata 00 01, supporting a two-state field. Value 0 = Mono remains an inferred complementary value, not directly screenshot-confirmed.",
+            0x1A => "Fade In/Out pair candidate strengthened by factory preset data: Layer ID 1A occurs 269 times, with values 0 (268) and 10 (1), always metadata 00 64. This fits the documented 0–100 range and the firmware labels Fade In / Fade Out; which ID is Fade In versus Fade Out remains unresolved.",
+            0x1B => "Fade In/Out pair candidate strengthened by factory preset data: Layer ID 1B occurs 320 times, with values 0 (318), 60 (1), and 100 (1), always metadata 00 64. This fits the documented 0–100 range and the firmware labels Fade In / Fade Out; which ID is Fade In versus Fade Out remains unresolved.",
+            0x1C => "Priority candidate strengthened by the exact firmware 1.3 UI label Priority. Factory preset data contains Layer ID 1C 372 times, with value 0 (371) and value 2 (1), always metadata 00 02. This supports a three-choice field, but the numeric labels (including whether 0 = Low and 2 = High) remain unverified.",
             _ => "Unknown"
         };
     }
