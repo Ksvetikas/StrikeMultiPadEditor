@@ -866,3 +866,8 @@ Interpretation:
 - The same factory scan found no `0C ?? 00 10` pattern anywhere in the 535 complete KITI records or the 24 KITH header regions. This does not prove that Sync Group is absent; the field may use another encoding or live elsewhere. ID `0C` remains ambiguous between Sync Group and LED Color.
 
 The earlier aggregate factory `.kit` parameter-value scan and Beat-field co-occurrence claims remain withdrawn. This corrected cross-check uses only the exact factory signatures and the fixed layer-entry positions described above. No unverified setting has been enabled for writing.
+
+
+## Factory Playback Mode cross-check (2026-12-14)
+
+The factory layer-entry sequence also exposes Layer ID `09` at relative offset `+0x93`, with metadata `00 05`, in 53 of the 535 complete factory KITI records. The observed values are `0` in 48 records, `2` in one record, and `4` in four records. The factory value `2` independently corroborates the Backup005 screenshot-confirmed mapping `Layer Playback Mode code 2 = Loop`. Factory value `4` has no established meaning; it is not assigned to RoundRobin or any other mode. This does not resolve the other enum codes or make layer Playback Mode writable.
