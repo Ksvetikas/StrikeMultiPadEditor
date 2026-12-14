@@ -840,61 +840,123 @@ This does not prove that the factory files contain no corresponding settings; it
 For ID 0C, the remaining defensible evidence is: Backup005 stores zero in all 1,584 KITI records; metadata 00 10 is compatible with either Sync Group (Off plus groups 1–16) or the 17 documented Logo/Play/Stop Color choices; and firmware 1.3 contains the relevant UI labels. The Sync Group interpretation remains a candidate, not a confirmed mapping. No writes are enabled.
 
 
-## Factory preset KITH/KITI structure and layer-table cross-check (2026-12-14)
+## Corrected factory preset structure and parameter cross-check (2026-12-14)
 
-Factory files use a distinct layout from the Backup005 BKF payloads. Standalone numbered files such as `KIT/010.kit` are 9,990 bytes and begin with `KITH 02 60`; the file contains five complete `KITI 01 80 00 00` records. The combined `BACKUP/KIT/STRIKE_PRESET_KIT.fac` is 1,008,828 bytes and contains 24 `KITH` signatures, 586 literal `KITI` tokens, and 535 complete `KITI 01 80 00 00` records. The 51 other literal `KITI` tokens do not match the established complete-record signature and are excluded from this cross-check.
+The earlier factory scans used an incorrect record-boundary/alignment assumption.
+Their 535-record count, the claimed leading layer slots at `+0x8B/+0x8F`,
+and the conclusion that factory KITI ID `0C` was absent with metadata
+`00 10` are withdrawn. The scan below uses the actual repeated KITH/KITI
+boundaries and the four-byte table alignment verified against both layer
+blocks in each KITI record.
 
-The Backup005 KITI parameter-table offset `+0x28` must not be applied to factory KITI records. In the 535 complete factory records, a repeated four-byte layer-parameter sequence appears in the first layer region at relative offsets `+0x97`, `+0x9B`, `+0x9F`, `+0xA3`, `+0xA7`, and `+0xAB`. The sequence contains IDs `10`, `18`, `19`, `1A`, `1B`, and `1C` respectively. The offsets and metadata are consistent across the records where each entry occurs; this is a factory layer-table cross-check, not evidence that the Backup005 KITI pad-parameter table is present in the same location.
+### Container and record boundaries
 
-Observed factory layer entries:
+The committed factory source is
+`resources/alesis strike multipad back up sd(no wav files)/BACKUP/KIT/STRIKE_PRESET_KIT.fac`
+(992,288 bytes; Git blob
+`9a2157035db6addfd0d39ade8725441edfdbf9aa`).
 
-| Layer ID | Occurrences | Values | Metadata |
-|---|---:|---|---|
-| `10` | 108 | `0: 108` | `00 7F` |
-| `18` | 162 | `0: 144`; other values 80–174 | `00 FF` |
-| `19` | 215 | `0: 13`; `1: 202` | `00 01` |
-| `1A` | 269 | `0: 268`; `10: 1` | `00 64` |
-| `1B` | 320 | `0: 318`; `60: 1`; `100: 1` | `00 64` |
-| `1C` | 372 | `0: 371`; `2: 1` | `00 02` |
+- It contains 100 `KITH` blocks at a fixed stride of 9,824 bytes
+  (`0x2660`). The first 30 contain named factory kits; the remaining
+  70 are named `Empty`.
+- Each KITH block contains 24 complete `KITI 01 80 00 00` records.
+  The first KITI begins at KITH +`0x260`; records have a `0x180` stride.
+  This yields 2,400 KITI records.
+- The KITI pad-parameter table is at KITI +`0x28`, with 22 four-byte
+  slots. This is the same table offset used by the Backup005 decoder.
+- Each KITI contains two `0x60` layer blocks, beginning at KITI +`0x80`
+  and +`0xE0`. Their 22-slot parameter tables begin eight bytes into
+  each layer block. Across 2,400 KITI records, this yields 4,800 layer
+  parameter tables.
+- The table entries below were counted at these aligned locations, not
+  by searching for isolated ID bytes elsewhere in the file.
 
-Interpretation:
-- Layer ID `19` independently contains both binary values in factory data. The screenshot still directly confirms only value `1 = Poly`; value `0 = Mono` remains an inferred complementary value.
-- Layer IDs `1A` and `1B` are strengthened as the Fade In / Fade Out pair by their fixed positions, metadata `00 64`, observed nonzero values, and firmware labels. Their order remains unresolved.
-- Layer ID `1C` is strengthened as a Priority candidate by its fixed position, metadata `00 02`, and one non-default value `2`. No Low/Medium/High numeric order is confirmed.
-- Layer ID `10` is a real layer-table entry distinct from the velocity-zone low byte, but its meaning remains unknown.
-- Layer ID `18` varies and has metadata `00 FF`, but no meaning is assigned.
-- The same factory scan found no `0C ?? 00 10` pattern anywhere in the 535 complete KITI records or the 24 KITH header regions. This does not prove that Sync Group is absent; the field may use another encoding or live elsewhere. ID `0C` remains ambiguous between Sync Group and LED Color.
+### Factory KITI pad-parameter table
 
-The earlier aggregate factory `.kit` parameter-value scan and Beat-field co-occurrence claims remain withdrawn. This corrected cross-check uses only the exact factory signatures and the fixed layer-entry positions described above. No unverified setting has been enabled for writing.
-
-
-## Factory Playback Mode cross-check (2026-12-14)
-
-The factory layer-entry sequence also exposes Layer ID `09` at relative offset `+0x93`, with metadata `00 05`, in 53 of the 535 complete factory KITI records. The observed values are `0` in 48 records, `2` in one record, and `4` in four records. The factory value `2` independently corroborates the Backup005 screenshot-confirmed mapping `Layer Playback Mode code 2 = Loop`. Factory value `4` has no established meaning; it is not assigned to RoundRobin or any other mode. This does not resolve the other enum codes or make layer Playback Mode writable.
-
-
-
-## Earlier factory layer-table slots: unresolved structure (2026-12-14)
-
-The fixed four-byte sequence in the factory KITI layer region begins before
-the previously identified Layer ID 09 entry at relative offset `+0x93`.
-The two preceding slots have been inventoried, but their IDs and metadata
-do not yet support reliable setting names:
-
-| Relative slot | Observed IDs | Metadata observations | Current interpretation |
+| ID | Metadata | Factory values | Assessment |
 |---|---|---|---|
-| `+0x8B` | `00`, `0C`, `16`, `18`, `40`, `80` | Most entries with ID `16` carry `19 00`. The two observed ID `0C` entries also carry `19 00`. | Unresolved factory field/slot; no UI setting assigned. |
-| `+0x8F` | `00`, `40`, `83` | Metadata varies, including `08 02`, `00 00`, and `00 01`. | Unresolved factory field/slot; no UI setting assigned. |
+| `00` | `00 64` | 50: 3; 80: 19; 90: 2,375; 99: 3 | Strong Kit Level match; 90 is the documented default. |
+| `02` | `00 1F` | 15 in all 2,400 | Pan remains only a candidate in the KITI namespace; no variation. Do not conflate with Layer ID 02. |
+| `08` | `00 7F` | MIDI note values span 36–127 | Supports the documented MIDI Note Output field. |
+| `09` | `00 04` | 0: 2,272; 2: 128 | Curve candidate. Factory metadata differs from Backup005 (`00 05`); numeric curve labels remain unverified. |
+| `0C` | `00 10` | 0: 2,231; 1: 163; 2: 3; 3: 3 | Strong Sync Group candidate; LED Color is not fully excluded. See the kit-pattern cross-check below. |
+| `0E` | `00 10` | 0: 560; 1: 40; 40: 1,800 | Play Beat / Stop Beat pair candidate; control order and value 40 remain unknown. |
+| `0F` | `00 05` | 0: 2,173; 1: 165; 2: 42; 3: 20 | Stop Mode candidate; documented choices exceed the observed code set. |
+| `10` | `00 7F` | 0: 2,350; 60: 1; 80: 24; 127: 25 | Fixed Level candidate; values fit an Off / 0–127 domain. |
+| `11` | `01 20` | 4, 5, 8, 10, 16, 20, 22, 24, 30, 32 | Sensitivity candidate; exact range and ID mapping remain unverified. |
+| `12` | `00 20` | 4 in all 2,400 | Threshold candidate, consistent with the documented default. |
+| `13` | `00 07` | 0: 2,371; 1: 29 | Pad Play Mode: value 0 = Loop is device-confirmed; value 1 remains unmapped. |
+| `14` | `00 0D` | 0: 2,342; 5: 1; 6: 25; 7: 25; 8: 3; 11: 4 | Control Mode remains a candidate; numeric labels are unknown. |
+| `15` | `00 01` | 0 in all 2,400 | Sound On/Off candidate; factory data does not show the other state. |
+| `16` | `00 7F` | 0: 344; 40: 1,823; other observed values span 4–127 | Kit FX Level candidate strongly supported by the firmware label and 0–127 values. |
+| `17` | `00 10` | 0: 600; 40: 1,800 | Play Beat / Stop Beat pair candidate; control order and value 40 remain unknown. |
 
-These observations are from the fixed slot positions in the 535 complete
-factory KITI records, not from the Backup005 KITI parameter table. In
-particular, the two factory ID `0C` entries at `+0x8B` are not a match
-for the Backup005 KITI ID `0C` candidate: their metadata is `19 00`,
-whereas Backup005 carries `00 10`. They must not be used to confirm Sync
-Group, LED Color, or any other setting.
+#### ID 0C: Sync Group versus LED Color
 
-IDs `40`, `80`, and `83` are retained as raw structural observations
-only. No names, enum meanings, write support, or relationship to physical
-pads are inferred from their byte values. The factory layer-table
-cross-check remains limited to the entries whose fixed positions and
-independent evidence are described above.
+The factory data changes the assessment materially. In the named
+`Latin Loops` kit, KITI positions 0–2 store ID `0C` value 3,
+positions 3–5 store value 2, and positions 6–8 store value 1. Both
+layer blocks at those positions use Layer Playback Mode code 2 (Loop).
+In `Synth Loops`, positions 0–8 store ID `0C` value 1 and likewise
+use Loop playback in both layers.
+
+The grouping of loop-playing positions into repeated values strongly
+favors Sync Group over an arbitrary color choice. It does not completely
+exclude LED Color, because color grouping could also be intentional.
+Keep the field as a strong Sync Group candidate, but do not assign
+numeric group labels beyond the raw values or enable writes without a
+controlled device-side comparison. KITI positions are logical record
+positions; their physical-control mapping remains unverified.
+
+#### IDs 0E and 17: paired beat fields
+
+Across the 2,400 KITI records, the joint value counts for IDs `0E` and
+`17` are: `0/0` in 560 records, `1/0` in 40 records, and
+`40/40` in 1,800 records. Both carry metadata `00 10`. This is
+consistent with a related Play Beat / Stop Beat pair, but does not
+establish which ID is which or what value 40 represents. Leave both
+unmapped and read-only.
+
+### Factory layer-parameter tables
+
+Each KITI contributes two layer tables. The same nine IDs occur in
+both tables at fixed four-byte slots. Counts below combine all 4,800
+layer tables.
+
+| Layer ID | Metadata | Factory values | Assessment |
+|---|---|---|---|
+| `00` | `00 64` | 0–100; value 90 in 4,432 entries | Strong Layer Volume match. |
+| `02` | `00 20` | 0–30; value 15 in 4,634 entries | Strong Layer Pan candidate; matches L15–Center–R15. |
+| `09` | `00 05` | 0: 4,204; 2: 122; 4: 474 | Code 2 independently corroborates screenshot-confirmed Loop. Code 4 remains unknown. |
+| `10` | `00 7F` | 0 in all 4,800 | Real layer-table entry, distinct from Velocity Low header byte; meaning unknown. |
+| `18` | `00 FF` | 0: 4,365; nonzero values occur in both layer positions | Meaning unknown. |
+| `19` | `00 01` | 0: 416; 1: 4,384 | 1 = Poly is screenshot-confirmed; 0 = Mono remains inferred. |
+| `1A` | `00 64` | 0: 4,778; 10: 22 | Fade In / Fade Out pair candidate; order unresolved. |
+| `1B` | `00 64` | 0: 4,770; 60: 20; 100: 10 | Fade In / Fade Out pair candidate; order unresolved. |
+| `1C` | `00 02` | 0: 4,792; 2: 8 | Priority candidate; Low/Medium/High numeric labels remain unknown. |
+
+For Layer ID `18`, the nonzero distribution differs by layer position:
+the first layer block contains values 80–174, while the second contains
+158 entries at 255. This is not enough to assign a setting name.
+
+Layer ID `02` is especially informative: the factory values span 0–30
+and cluster at 15, matching the guide's L15–Center–R15 pan scale.
+Backup005 stores 15 in all 3,168 layer tables. This is a strong mapping,
+but no Pan write support has been enabled; retain the device-side
+verification boundary.
+
+### Corrections to earlier factory claims
+
+- The earlier 535-record count was incorrect. The verified structure is
+  100 KITH blocks × 24 KITI records = 2,400 KITI records and 4,800 layer
+  tables.
+- The earlier apparent factory layer slots at +`0x8B` and +`0x8F`
+  were a three-byte alignment error. The aligned first layer entries are
+  Layer IDs `00` at +`0x88`, `02` at +`0x8C`, and `09` at
+  +`0x90`.
+- The earlier claim that factory KITI ID `0C` with metadata `00 10`
+  was absent is withdrawn. The correctly aligned KITI table contains
+  ID `0C` in all 2,400 records with that metadata.
+- No numeric enum labels are inferred solely from frequency or factory
+  occurrence. Unverified fields remain read-only, and no UI diagnostic
+  panels or raw byte views are added.
