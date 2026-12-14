@@ -149,8 +149,7 @@ static class RegressionTests
             "Factory Sensitivity values must retain candidate status.");
 
         string beatConfidence = DecodeParameterForConfidence(0x0E, 0, true).Confidence;
-        Assert(beatConfidence.Contains("0/0 (560)") &&
-               beatConfidence.Contains("40/40 (1,800)") &&
+        Assert(beatConfidence.Contains("values 0 (560), 1 (40), and 40 (1,800)") &&
                beatConfidence.Contains("75 KITH blocks") &&
                beatConfidence.Contains("numeric beat-division codes remain unknown"),
             "Factory Play Beat / Stop Beat candidates must remain unordered and unmapped.");
