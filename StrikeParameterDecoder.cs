@@ -177,7 +177,7 @@ public static class StrikeParameterDecoder
                 0x00 => "Kit Level",
                 0x02 => "Pan (candidate)",
                 0x08 => "MIDI Note Output",
-                0x0C => "Sync Group / LED Color (unresolved candidate)",
+                0x0C => "Sync Group (strong candidate; LED Color alternative not excluded)",
                 0x0E => "Play Beat / Stop Beat (paired candidate; order unresolved)",
                 0x0F => "Stop Mode (candidate)",
                 0x09 => "Curve (candidate)",
@@ -215,7 +215,7 @@ public static class StrikeParameterDecoder
             return id switch
             {
                 0x00 => "Matches documented Kit Level range and default (0–100; default 90)",
-                0x02 => "Pan candidate; all records store 15 with metadata 00 1F, but this backup has no variation to prove the control mapping",
+                0x02 => "KITI Pan candidate only: all 2,400 factory records and all 1,584 Backup005 records store 15, with factory metadata 00 1F. This is consistent with a centered value but gives no variation; do not conflate this KITI field with the independently supported Layer ID 02 Pan candidate.",
                 0x08 => "Matches documented per-control MIDI Note Output field (000–127)",
                 0x0C => "Strong Sync Group candidate, but LED Color is not fully excluded. The corrected factory preset contains 2,400 KITI ID 0C entries with metadata 00 10: values 0 (2,231), 1 (163), 2 (3), and 3 (3). In Latin Loops, KITI positions 0–2 use group value 3, positions 3–5 use 2, and positions 6–8 use 1; all corresponding layer Playback Mode entries are code 2 (Loop). Synth Loops uses value 1 across positions 0–8, also with Loop playback. This pattern favors Sync Group, but cannot alone rule out color grouping. Backup005 stores only 0 in all 1,584 KITI records. Keep enum labels and writes disabled pending device-side confirmation.",
                 0x0E => "Play Beat / Stop Beat pair candidate based on firmware 1.3 UI labels. The corrected factory preset contains 2,400 ID 0E entries (metadata 00 10): values 0 (560), 1 (40), and 40 (1,800). ID 17 has values 0 (600) and 40 (1,800); the paired values co-occur as 0/0 (560), 1/0 (40), and 40/40 (1,800). This supports a related pair but does not establish which ID is Play versus Stop or the meaning of 40. Keep unmapped and read-only.",
