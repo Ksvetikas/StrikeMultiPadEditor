@@ -178,8 +178,8 @@ public static class StrikeParameterDecoder
                 0x02 => "Pan (candidate)",
                 0x08 => "MIDI Note Output",
                 0x0C => "Sync Group (strong candidate; LED Color alternative not excluded)",
-                0x0E => "Play Beat / Stop Beat (paired candidate; order unresolved)",
-                0x0F => "Stop Mode (strong candidate; numeric labels unverified)",
+                0x0E => "LED Play Beat / Stop Beat (paired candidate; order unresolved)",
+                0x0F => "LED Stop Mode (strong candidate; numeric labels unverified)",
                 0x09 => "Curve (candidate)",
                 0x10 => "Fixed Level (candidate)",
                 0x11 => "Sensitivity (strong candidate)",
@@ -188,7 +188,7 @@ public static class StrikeParameterDecoder
                 0x14 => "Control Mode (weak candidate)",
                 0x15 => "Sound On/Off (candidate)",
                 0x16 => "Kit FX Level (candidate)",
-                0x17 => "Play Beat / Stop Beat (paired candidate; order unresolved)",
+                0x17 => "LED Play Beat / Stop Beat (paired candidate; order unresolved)",
                 _ => "Unidentified KITI parameter"
             };
         }
