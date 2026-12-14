@@ -178,7 +178,7 @@ public static class StrikeParameterDecoder
                 0x02 => "Pan (candidate)",
                 0x08 => "MIDI Note Output",
                 0x0C => "Sync Group (stronger candidate; LED color alternative unresolved)",
-                0x0E => "Play Beat / Stop Beat (paired candidate; order unresolved)",
+                0x0E => "Play Beat / Stop Beat (paired candidate; order unresolved; factory co-occurrence cross-check)",
                 0x0F => "Stop Mode (candidate)",
                 0x09 => "Curve (candidate)",
                 0x10 => "Fixed Level (candidate)",
@@ -188,7 +188,7 @@ public static class StrikeParameterDecoder
                 0x14 => "Control Mode (weak candidate)",
                 0x15 => "Sound On/Off (candidate)",
                 0x16 => "Kit FX Level (candidate)",
-                0x17 => "Play Beat / Stop Beat (paired candidate; order unresolved)",
+                0x17 => "Play Beat / Stop Beat (paired candidate; order unresolved; factory co-occurrence cross-check)",
                 _ => "Unidentified KITI parameter"
             };
         }
@@ -227,7 +227,7 @@ public static class StrikeParameterDecoder
                 0x13 => "Pad-level Play Mode confirmed by the exact firmware 1.3 UI label and the user's device confirmation: value 0 = Loop. Factory kits also contain value 1, but its meaning is not established. Codes 1–7 remain unmapped; firmware resource strings do not establish numeric order",
                 0x14 => "All records store 0 with metadata 00 0D. The 14-value domain is close to, but does not exactly match, the documented Control Mode choices; weak candidate only",
                 0x15 => "Sound On/Off candidate strengthened by the firmware 1.3 UI label \"Sound:\". Metadata 00 01 gives two states; Backup005 stores only 0, so the ID and polarity are not device-verified",
-                0x17 => "Play Beat / Stop Beat pair candidate strengthened by firmware 1.3 UI labels. ID 0E and ID 17 both store 40 with metadata 00 10; which ID is Play versus Stop is unknown",
+                0x17 => "Play Beat / Stop Beat pair candidate strengthened by firmware 1.3 UI labels. Across 2,400 KITI records in 100 factory kits, ID 17 is 0 in 360 records and 40 in 2,040; it equals ID 0E in 2,377 records, with the only 23 mismatches being ID 0E = 1 and ID 17 = 0. This supports a paired Beat-setting interpretation, but the control order and value meanings remain unknown",
                 0x16 => "Kit FX Level candidate strengthened by the exact firmware 1.3 UI label \"Kit FX Level:\". 1,581 records store 40 and three store 0; metadata is 00 7F. The three exceptions include two CUSTOM DRUMS positions and one Empty KITC position; binary ID remains unverified",
                 _ => "Unknown"
             };
