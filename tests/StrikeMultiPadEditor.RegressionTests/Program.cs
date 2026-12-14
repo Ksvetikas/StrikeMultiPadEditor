@@ -107,21 +107,31 @@ static class RegressionTests
 
     private static void FactoryPresetLayerEvidenceConfidence()
     {
+        string volumeConfidence = DecodeParameterForConfidence(0x00, 90, false).Confidence;
+        Assert(volumeConfidence.Contains("4,800 layer entries") && volumeConfidence.Contains("4,432 entries"),
+            "Factory layer data must support the 0-100 Layer Volume mapping.");
+
+        string panConfidence = DecodeParameterForConfidence(0x02, 15, false).Confidence;
+        Assert(panConfidence.Contains("4,800 layer entries") && panConfidence.Contains("0–30") && panConfidence.Contains("4,634 entries"),
+            "Factory layer data must support the L15-Center-R15 Pan scale without enabling writes.");
+        Assert(StrikeParameterDecoder.GetMeaning(0x02, false).Contains("strong candidate"),
+            "Layer Pan must retain candidate status until device-side confirmation.");
+
         string playbackConfidence = DecodeParameterForConfidence(0x09, 2, false).Confidence;
-        Assert(playbackConfidence.Contains("53 Layer ID 09 entries") &&
+        Assert(playbackConfidence.Contains("4,800 layer entries") &&
                playbackConfidence.Contains("code 2 corroborates") &&
                playbackConfidence.Contains("code 4 remains unmapped"),
             "Factory playback data must corroborate Loop without guessing the other enum codes.");
 
         string syncGroupConfidence = DecodeParameterForConfidence(0x0C, 0, true).Confidence;
-        Assert(syncGroupConfidence.Contains("535 exact KITI records") &&
-               syncGroupConfidence.Contains("two ID 0C entries") &&
-               syncGroupConfidence.Contains("metadata 19 00") &&
+        Assert(syncGroupConfidence.Contains("2,400 KITI ID 0C entries") &&
+               syncGroupConfidence.Contains("Latin Loops") &&
+               syncGroupConfidence.Contains("Synth Loops") &&
                syncGroupConfidence.Contains("read-only"),
             "KITI ID 0C must remain ambiguous and read-only after the factory-format cross-check.");
 
         string polyConfidence = DecodeParameterForConfidence(0x19, 1, false).Confidence;
-        Assert(polyConfidence.Contains("202 records") &&
+        Assert(polyConfidence.Contains("4,384") &&
                polyConfidence.Contains("Mono remains an inferred"),
             "Factory evidence must corroborate Poly/Mono without upgrading Mono to confirmed.");
 
@@ -131,12 +141,12 @@ static class RegressionTests
             "Fade In/Out labels must retain their unresolved order.");
 
         string fadeConfidence = DecodeParameterForConfidence(0x1B, 60, false).Confidence;
-        Assert(fadeConfidence.Contains("320 times") &&
+        Assert(fadeConfidence.Contains("4,800 times") &&
                fadeConfidence.Contains("remains unresolved"),
             "Factory fade values must strengthen the pair without assigning field order.");
 
         string priorityConfidence = DecodeParameterForConfidence(0x1C, 2, false).Confidence;
-        Assert(priorityConfidence.Contains("value 2 (1)") &&
+        Assert(priorityConfidence.Contains("value 2 (8)") &&
                priorityConfidence.Contains("remain unverified"),
             "Priority value 2 must remain unmapped despite its factory occurrence.");
     }
