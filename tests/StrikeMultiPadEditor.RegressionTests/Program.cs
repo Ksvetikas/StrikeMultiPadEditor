@@ -115,6 +115,8 @@ static class RegressionTests
 
         string syncGroupConfidence = DecodeParameterForConfidence(0x0C, 0, true).Confidence;
         Assert(syncGroupConfidence.Contains("535 exact KITI records") &&
+               syncGroupConfidence.Contains("two ID 0C entries") &&
+               syncGroupConfidence.Contains("metadata 19 00") &&
                syncGroupConfidence.Contains("read-only"),
             "KITI ID 0C must remain ambiguous and read-only after the factory-format cross-check.");
 
