@@ -785,3 +785,47 @@ In particular, do not label value 40 as 1/4 based only on co-occurrence or
 assume value 1 is an enabled/disabled state. Keep both fields read-only and
 unmapped until an exact screenshot-to-record match or another independent
 source establishes their semantics.
+
+
+## KITI ID 0C: Sync Group candidate cross-check (2026-12-14)
+
+The official user guide describes Sync Group as a pad-group setting with
+values Off and 1-16. It separately documents 17 color choices for Logo Color,
+Play Color, and Stop Color. The firmware 1.3 string resources contain the
+labels `Sync Group`, `Logo Color`, `Play Color`, and `Stop Color`.
+
+A full read-only scan of the 100 numbered factory kits (24 KITI records per
+file; 2,400 records total) found this ID 0C value distribution:
+
+| Value | Records |
+|---:|---:|
+| 0 | 2,231 |
+| 1 | 163 |
+| 2 | 3 |
+| 3 | 3 |
+
+No value above 3 occurs in the factory corpus. All entries use metadata
+`00 10`, consistent with a 0-16 domain. Backup005 stores value 0 in all
+1,584 KITI records.
+
+The most suggestive pattern is factory kit 010: KITI records 1-3 store 3,
+records 4-6 store 2, and records 7-9 store 1. This looks like three sets of
+three records assigned to three groups. Other early factory kits also assign
+value 1 to small sets of records. The remaining factory corpus is mostly or
+entirely value 0. This distribution is consistent with Sync Group where 0 is
+Off and 1-3 are groups 1-3.
+
+However, it is not conclusive. The manual's 17 color choices also fit the
+same 0-16 numeric domain, and a color field could produce repeated values
+across sets of pads. The grouped records have not been independently matched
+to a device screenshot or to confirmed physical pad identities. Therefore:
+
+- ID 0C is now a **strong Sync Group candidate**, not a confirmed mapping.
+- Value 0 = Off and values 1-3 = Sync Groups 1-3 are plausible numeric
+  interpretations, but remain unverified.
+- The alternative that ID 0C stores one of the LED color settings remains
+  open.
+- Keep ID 0C read-only and display its values numerically until a controlled
+  before/after comparison or an exact screenshot-to-record match resolves it.
+
+The candidate was strengthened, but not promoted to confirmed status.
