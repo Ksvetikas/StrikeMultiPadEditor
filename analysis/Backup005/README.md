@@ -706,3 +706,55 @@ found in this scan. This does not rule out indirect branches through the
 table, computed branches, Thumb-state code, or other reference forms.
 The pointer region's owner and purpose remain unresolved; it still has no
 demonstrated relationship to the pad-level Play Mode setting.
+
+## Factory kit value-domain cross-check (2026-12-14)
+
+A read-only scan of all 100 numbered factory files in
+`resources/alesis strike multipad back up sd(no wav files)/KIT/`
+was compared with the KITI parameter-table layout established from
+Backup005. The factory files were used only as reference data; no
+factory kit number was equated with a user kit or screenshot identity.
+
+The scan found these distinct value domains in the KITI parameter tables:
+
+| KITI ID | Current candidate | Values observed in the 100 factory files |
+|---|---|---|
+| 0C | Sync Group / LED Color unresolved | 0, 1, 2, 3 |
+| 0E | Play Beat / Stop Beat pair, order unresolved | 0, 1, 40 |
+| 0F | Stop Mode | 0, 1, 2, 3 |
+| 09 | Curve | 0, 2 |
+| 10 | Fixed Level | 0, 60, 80, 127 |
+| 11 | Sensitivity | 4, 5, 8, 10, 16, 20, 22, 24, 30, 32 |
+| 13 | Pad-level Play Mode | 0, 1 |
+| 14 | Control Mode (weak candidate) | 0, 5, 6, 7, 8, 11 |
+| 16 | Kit FX Level | 0, 4, 5, 10, 15, 16, 17, 20, 22, 23, 24, 25, 26, 27, 30, 33, 34, 35, 36, 38, 40, 41, 45, 50, 54, 55, 60, 63, 70, 78, 80, 127 |
+
+Interpretation:
+
+- KITI ID 10 is strengthened as a Fixed Level candidate: factory values
+  include 0 and several nonzero levels up to 127, consistent with an
+  Off/fixed-velocity control and its 0x7F metadata ceiling. This is not
+  yet a controlled device confirmation.
+- KITI ID 11 is strengthened as a Sensitivity candidate: the factory
+  values occupy the documented 4-32 range and include non-default values.
+  The ID-to-control association remains a candidate.
+- KITI ID 0F is strengthened as Stop Mode: factory data uses codes 0-3,
+  within the six-choice domain suggested by metadata 00 05 and the manual.
+  Codes 4-5 were not observed, so no enum labels are assigned.
+- KITI ID 13 value 1 is present in factory kits. The user's device
+  confirmation still establishes only value 0 = Loop. Value 1 and the
+  remaining codes are unmapped; the firmware string order is not used as
+  a numeric enum.
+- KITI ID 0C remains ambiguous. Values 0-3 are compatible with the
+  beginning of either a Sync Group or color domain; they do not resolve
+  the two candidate controls.
+- KITI IDs 0E and 17 both vary, but their values do not establish which
+  is Play Beat versus Stop Beat or what value 40 represents.
+- KITI ID 09 has only values 0 and 2 in this factory corpus. This adds
+  variation but does not prove the six Curve enum codes or the mapping
+  of value 2.
+
+This pass establishes value domains only. It does not identify physical
+pad mappings, assign factory kit slots to screenshots, or authorize
+writes to candidate fields. A controlled device-side before/after backup
+remains necessary for confirmation.
