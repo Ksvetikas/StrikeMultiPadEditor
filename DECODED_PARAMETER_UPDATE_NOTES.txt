@@ -1345,3 +1345,12 @@ beyond the 12 documented choices; neither occurs in this factory set.
 Keep the values numeric and read-only pending controlled device comparison.
 The KITI position numbers are logical record positions and are not mapped
 to physical controls.
+
+
+## Terminology correction — KITI position Play Mode (2026-12-15)
+
+KITI parameter ID 0x13 is a KITI-position Play Mode field. The stored
+value 0 = Loop is device-confirmed. This field is separate from the
+per-layer Playback Mode at layer ID 0x09, where value 2 = Loop is
+device-confirmed. Do not describe KITI ID 0x13 as a global kit-wide
+setting, and do not conflate the two IDs.
