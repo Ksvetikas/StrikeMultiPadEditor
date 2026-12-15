@@ -168,8 +168,8 @@ static class RegressionTests
 
         string beatConfidence = DecodeParameterForConfidence(0x0E, 0, true).Confidence;
         Assert(beatConfidence.Contains("values 0 (560), 1 (40), and 40 (1,800)") &&
-               beatConfidence.Contains("75 KITH blocks") &&
-               beatConfidence.Contains("numeric beat-division codes remain unknown"),
+               beatConfidence.Contains("33 distinct files (792 KITI positions)") &&
+               beatConfidence.Contains("neither the ID order nor beat-division codes are known"),
             "Factory Play Beat / Stop Beat candidates must remain unordered and unmapped.");
 
         string stopModeConfidence = DecodeParameterForConfidence(0x0F, 1, true).Confidence;
@@ -209,8 +209,8 @@ static class RegressionTests
             "Fade In/Out labels must retain their unresolved order.");
 
         string fadeConfidence = DecodeParameterForConfidence(0x1B, 60, false).Confidence;
-        Assert(fadeConfidence.Contains("4,800 times") &&
-               fadeConfidence.Contains("remains unresolved"),
+        Assert(fadeConfidence.Contains("Factory values: 0 (4,770), 60 (20), 100 (10)") &&
+               fadeConfidence.Contains("ID-to-label order remains unresolved"),
             "Factory fade values must strengthen the pair without assigning field order.");
 
         string priorityConfidence = DecodeParameterForConfidence(0x1C, 2, false).Confidence;
