@@ -380,6 +380,10 @@ static class RegressionTests
                     layerIndex++;
                     layerCount++;
                 }
+
+                if (positionLayerAssigned[0] && positionLayerAssigned[1] &&
+                    positionPlaybackModes[0] == 4 && positionPlaybackModes[1] == 4)
+                    code4PairedAssignedPositions++;
             }
 
             if (hasLooperRec && hasLooperPlayStop)
