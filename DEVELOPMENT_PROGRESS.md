@@ -66,7 +66,7 @@ Code 5 is a strong RoundRobin candidate because both layers of the same CUSTOM D
 
 Code 0 is a OneShot candidate. Codes 1 and 2 plausibly correspond to Alter and Loop by menu order, but that is not independently established. The Lenny Kravitz export associates code 2 with sample Verse and code 1 with BigBen; sample names alone do not prove their playback modes.
 
-**Correction to the editor work on this branch:** an earlier UI implementation labelled code 2 as “confirmed Loop”. That wording overstated the evidence. Code 2 must be shown as a *Loop candidate (unconfirmed)*. Do not treat it as confirmed, and do not assign names to codes 0, 1, or 2 as proven enum mappings until a controlled device edit/fresh-backup comparison confirms them. The current control only offers preserving the current raw value or explicitly writing candidate code 2; it does not offer unverified alternate codes.
+**Correction to the editor work on this branch:** an earlier UI implementation labelled code 2 as “confirmed Loop”. That wording overstated the evidence. Code 2 must be shown as a *Loop candidate (unconfirmed)*. Do not treat it as confirmed, and do not assign names to codes 0, 1, or 2 as proven enum mappings until a controlled device edit/fresh-backup comparison confirms them. The current playback selector is disabled and contains only the preserve-current-value option. Playback Mode is displayed read-only; no playback-mode write is currently implemented.
 
 ## Editor implementation checkpoint
 
