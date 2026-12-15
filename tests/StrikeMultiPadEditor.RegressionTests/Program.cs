@@ -216,7 +216,7 @@ static class RegressionTests
             "Factory fade values must strengthen the pair without assigning field order.");
 
         string priorityConfidence = DecodeParameterForConfidence(0x1C, 2, false).Confidence;
-        Assert(priorityConfidence.Contains("value 2 (8)") &&
+        Assert(priorityConfidence.Contains("values 0 (4,792), 2 (8)") &&
                priorityConfidence.Contains("remain unverified"),
             "Priority value 2 must remain unmapped despite its factory occurrence.");
     }
