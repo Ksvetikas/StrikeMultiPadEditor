@@ -744,3 +744,26 @@ remains read-only and is not offered as a writer option. The decoder's
 confidence text and display label now identify the combined factory +
 user-kit evidence; regression assertions protect the paired-position
 and no-single-layer conditions.
+
+## SD collection decoder update — Windows CI checkpoint (2026-12-15)
+
+The decoder confidence text now includes the user KIT cross-check for
+KITI IDs 0x0E/0x17 and Layer IDs 0x1A/0x1B/0x1C. Layer Playback Mode
+code 4 is now described as supported by both factory and user-kit
+paired-layer structure, while remaining explicitly a read-only candidate.
+
+The regression expectations were updated to match the expanded evidence
+text. Intermediate CI attempts built successfully but failed on stale
+string assertions (first the revised Play/Stop Beat wording, then the
+revised Priority wording); these were assertion-text mismatches, not
+compiler errors or discovered binary regressions. The final Windows
+workflow run [49503429318](https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/49503429318)
+for test/code commit `2cd175caf4cd75aa1921964a940e092bb467795a`
+completed successfully:
+- Build WPF editor — success.
+- Run binary regression checks — success.
+
+The later commits in this checkpoint update only development/decoding
+documentation. No local build was run. This CI validates the current
+decoder and regression code, but does not device-confirm RoundRobin,
+Fade field order, Priority labels, or the Play/Stop Beat enum.
