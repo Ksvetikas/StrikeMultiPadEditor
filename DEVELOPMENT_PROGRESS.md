@@ -590,3 +590,25 @@ specific, without by itself proving their numeric IDs:
 No new device backups were needed. The firmware string scan and factory
 preset re-parse used only checked-in resources. No full application build
 or regression test run was performed for this update.
+
+
+## Implementation and CI checkpoint (2026-12-15)
+
+- `StrikeParameterDecoder.cs` now displays Layer ID 09 code 4 as
+  RoundRobin with strong factory-preset evidence. Code 5 is explicitly
+  shown as unmapped; the earlier code-5 RoundRobin hypothesis has been
+  withdrawn. Code 2 remains the only screenshot/device-confirmed Loop
+  mapping for this layer field.
+- Regression checks now cover code 4's 452 assigned layers, 22
+  unassigned template layers, and 226 paired assigned positions.
+- KITI ID 0C confidence text now incorporates the exact firmware
+  Sync Group label and separate Logo/Stop/Play Color labels.
+- GitHub Actions Windows build for latest commit
+  `25f56ee2533cc025f3dd6e7d8779e34c2563b9ea` was still in progress
+  at the time of this checkpoint. An earlier run at commit
+  `65ea17f5366d4cca7d0216ca7f45d81c6e8ba983` built successfully but
+  failed the regression step because the test still expected the old
+  code-4-unmapped interpretation; the tests were subsequently updated.
+  Do not treat that earlier failure as the final result.
+- No local build was run in this session. Await the latest CI result
+  before claiming build/test success.
