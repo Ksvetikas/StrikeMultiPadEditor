@@ -1565,3 +1565,19 @@ Code 4 remains a read-only candidate; the editor writer still permits
 only confirmed code 2 = Loop. The decoder now describes the combined
 factory and user-kit evidence, and regression assertions cover the
 independent paired-position structure.
+
+SD COLLECTION DECODER UPDATE — CI CHECKPOINT (2026-12-15)
+========================================================
+
+Decoder confidence text now includes the 33-distinct-user-KIT cross-check
+for KITI IDs 0x0E/0x17 and Layer IDs 0x1A/0x1B/0x1C. Layer Playback
+Mode code 4's DisplayValue/confidence now cite both factory and user-kit
+paired-layer evidence; code 4 remains read-only and unconfirmed.
+
+Windows Actions run 49503429318 for code/test commit
+2cd175caf4cd75aa1921964a940e092bb467795a completed successfully.
+Both the .NET 10 WPF build and binary regression checks passed. Earlier
+attempts failed only because regression assertions still matched the
+old confidence wording; those assertions were aligned with the revised
+text. No local build was run, and CI does not provide hardware
+confirmation for any candidate enum.
