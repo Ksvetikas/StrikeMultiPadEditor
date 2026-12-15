@@ -606,9 +606,12 @@ or regression test run was performed for this update.
 - GitHub Actions Windows build for latest commit
   `25f56ee2533cc025f3dd6e7d8779e34c2563b9ea` was still in progress
   at the time of this checkpoint. An earlier run at commit
-  `65ea17f5366d4cca7d0216ca7f45d81c6e8ba983` built successfully but
-  failed the regression step because the test still expected the old
-  code-4-unmapped interpretation; the tests were subsequently updated.
-  Do not treat that earlier failure as the final result.
+  `65ea17f5366d4cca7d0216ca7f45d81c6e8ba983` and the subsequent
+  test-update run built successfully but failed the regression step:
+  the suite still asserted the old `pad-level Play Mode` wording after
+  the decoder had been corrected to `KITI-position Play Mode`. The
+  assertion has now been aligned, and the outdated code-4-unmapped
+  expectation has also been replaced with the paired-layer evidence
+  checks. Do not treat those earlier failures as the final result.
 - No local build was run in this session. Await the latest CI result
   before claiming build/test success.
