@@ -1043,3 +1043,16 @@ Corrected the KITI ID 0x13 wording in StrikeParameterDecoder.cs:
 
 This is a terminology/scope correction; no binary offsets, IDs, values,
 or metadata bytes were changed.
+
+
+## Terminology refinement — KITI position versus kit-wide (2026-12-15)
+
+The initial wording correction used "kit-level", which was too broad and
+could imply a single kit-wide setting. KITI ID 0x13 belongs to each KITI
+position's parameter table, so the decoder now calls it "KITI position
+Play Mode". This distinguishes it from layer-table ID 0x09 without
+claiming that the setting is global to the entire kit.
+
+The confirmed observation remains: the Lenny Kravitz kit's pads use Loop,
+and the corresponding KITI ID 0x13 stores 0. Thus KITI position Play Mode
+code 0 = Loop. Codes 1–7 remain unmapped.
