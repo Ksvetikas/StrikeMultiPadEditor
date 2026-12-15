@@ -606,6 +606,7 @@
                                                       Background="#222B37"
                                                       Foreground="White">
                                                 <ComboBoxItem Content="Keep current value (preserved on save)"/>
+                                                <ComboBoxItem Content="Set selected layer to Loop (confirmed code 2)"/>
                                             </ComboBox>
                                         </StackPanel>
 
