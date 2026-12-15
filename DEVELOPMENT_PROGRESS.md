@@ -615,3 +615,23 @@ or regression test run was performed for this update.
   checks. Do not treat those earlier failures as the final result.
 - No local build was run in this session. Await the latest CI result
   before claiming build/test success.
+
+## Decoder investigation checkpoint — Play/Stop Beat, Fade, Priority (2026-12-15)
+
+The existing firmware export and corrected factory-preset parse were re-reviewed against the current decoder and regression assertions. No new numeric enum mapping is justified from the checked-in evidence; the read-only status below is intentional.
+
+- **KITI IDs 0x0E and 0x17 — Play Beat / Stop Beat pair:** firmware contains both exact UI labels and the manual documents beat divisions 1/2, 1/4, 1/8, and 1/16. In the 2,400-record factory parse, ID 0x0E has values 0 (560), 1 (40), and 40 (1,800); ID 0x17 has values 0 (600) and 40 (1,800). The value 40 occurs in both fields at every position in 75 KITH blocks. In the other 25 named kits, ID 0x0E uses only 0/1 and ID 0x17 is 0 throughout. This supports a paired-control interpretation and suggests 40 is a sentinel/default for the 75 templates, but does not identify which ID is Play Beat versus Stop Beat or map 0/1 to beat divisions. Keep both numeric and read-only.
+- **Layer IDs 0x1A and 0x1B — Fade In / Fade Out:** firmware confirms the two UI labels and the factory metadata is 00 64 for both IDs. Across 4,800 layer entries, ID 0x1A has values 0 (4,778) and 10 (22); ID 0x1B has values 0 (4,770), 60 (20), and 100 (10). These nonzero values support two independent 0–100 controls, but the available preset patterns do not establish which ID is Fade In and which is Fade Out. Keep the pair named but order unresolved; do not add writes.
+- **Layer ID 0x1C — Priority:** the firmware label and metadata 00 02 support a three-choice field. Factory values are 0 (4,792) and 2 (8); value 1 is absent. This does not establish Low/Medium/High ordering or even which endpoint is Low/High. Keep numeric and read-only.
+- **KITI ID 0x0F — Stop Mode:** firmware label and metadata 00 05 support the candidate. Factory values are 0 (2,173), 1 (165), 2 (42), and 3 (20); codes 4 and 5 are absent. The six documented menu choices provide a possible menu-order hypothesis only, not a confirmed enum. Keep numeric labels unassigned.
+- **KITI ID 0x0C — Sync Group:** separate firmware strings for Sync Group, Logo Color, Stop Color, and Play Color, plus grouped-position patterns in Latin Loops and Synth Loops, make Sync Group the leading candidate. It remains unconfirmed and its numeric values remain unlabelled/read-only.
+
+### CI verification and current branch head
+
+The Windows workflow run [49499920750](https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/49499920750), for source/test commit `5b672c3090ae09657a6eec1a1bfba7fcfd324c0b`, completed successfully on 2026-12-15. Both substantive steps passed on the Windows runner with .NET 10: **Build WPF editor** and **Run binary regression checks**. The regression step includes the updated KITI-position terminology assertion and the factory paired-layer code-4 RoundRobin checks.
+
+The current feature branch HEAD is `6f729fddb9a6eb7abb063249ae609dd4bc125868`. That commit changes only this progress document, so the successful build/test result applies to the unchanged application and test source at the current HEAD. No local build was run. This CI result does not validate any of the still-candidate mappings above or replace a real-device round trip.
+
+### Next evidence-driven work
+
+Continue with the remaining checked-in firmware and factory/Backup005 resources, but do not manufacture enum meanings from frequency or menu order. For Play/Stop Beat, Fade In/Out, Priority, Stop Mode, and Sync Group, the next decisive evidence would be a controlled one-setting device change with a before/after backup; absent that, retain numeric values and preserve all raw bytes. Do not ask the user for another backup as a prerequisite to unrelated code improvements.
