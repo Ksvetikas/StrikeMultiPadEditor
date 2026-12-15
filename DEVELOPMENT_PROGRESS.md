@@ -477,3 +477,36 @@ The corrected factory parse is 100 KITH blocks at 0x2660-byte strides, each with
 - KITI logical record index is not a proven physical pad/trigger mapping.
 - Keep diagnostic/raw-byte UI out of scope unless needed to support a concrete decoding or editing task.
 - Record negative findings and exact evidence, not just conclusions.
+
+
+## Layer-header auxiliary byte +0x05 — Start Click candidate (2026-12-15)
+
+A new cross-check identified a promising field outside the 22-entry layer
+parameter table. The layer decoder already preserves byte +0x05 separately
+as `AuxiliaryByte05`; it is not part of the sample reference, velocity
+low/high bytes (+0x00..+0x03), or the parameter table beginning at +0x08.
+
+In the Backup005 Lenny Kravitz layer report:
+- Layer A sample `Verse` has auxiliary bytes +0x04..+0x07 = `00 01 00 00`,
+  so byte +0x05 = 1.
+- The user's matching device screenshot for Lenny Kravitz / Verse visibly
+  shows Start Click = ON.
+- Other assigned layers in that same kit report (BigBen, TRAIMO~1, and
+  Bongo Small _02) have byte +0x05 = 0. Unassigned layers also show 0.
+
+This is a plausible direct correlation for layer-header byte +0x05 =
+Start Click state (1 = On, 0 = Off), but it is not yet a confirmed mapping:
+the screenshot gives a positive example only, and the other samples'
+Start Click settings are not independently visible. The byte could also
+correlate with another per-layer property. Keep the byte preserved and
+read-only; do not add a writer or user-facing label yet.
+
+Next validation: obtain a second screenshot or controlled before/after
+backup for the same assigned layer with Start Click toggled Off/On while
+leaving sample assignment and all other settings unchanged. Confirm that
+only byte +0x05 changes, and repeat once. If confirmed, document its
+scope and polarity before adding an editor control.
+
+This finding is based on the exact Backup005 Lenny Kravitz report and the
+user-supplied matching Verse screenshot. It does not change any existing
+parameter-ID mapping or write behavior.
