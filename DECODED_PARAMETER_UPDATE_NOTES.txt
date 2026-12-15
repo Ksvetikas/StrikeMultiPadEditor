@@ -1422,3 +1422,48 @@ support Layer ID 19 value 1=Poly (screenshot-confirmed) and value
 
 No additional device backups were required. No application build or
 regression test run was performed.
+
+CONFIDENCE CORRECTION AND CONFIRMED LOOP WRITER (2026-12-15)
+==========================================================
+
+This addendum supersedes earlier Playback Mode interpretations in this
+file that describe Layer ID 09 code 5 as the RoundRobin candidate or
+describe code 2 as unconfirmed.
+
+Current Layer ID 09 interpretation:
+- Code 2 = Loop, device/screenshot-confirmed for the assigned Verse layer.
+- Code 4 = RoundRobin, strong factory-preset structural candidate:
+  452 assigned code-4 layers form exactly 226 two-layer KITI positions,
+  with both assigned layers set to code 4 in every such position.
+  Another 22 code-4 entries occur in unassigned template layers.
+- Code 0 = OneShot candidate.
+- Code 1 = Alter candidate.
+- Code 5 = unknown; preserve it and do not label it RoundRobin.
+- LoopBeat occurs in firmware strings, but no numeric code is mapped.
+
+The factory evidence is structural corroboration, not direct device
+confirmation. Therefore code 4 remains read-only/non-selectable.
+
+A narrowly scoped writer is now implemented for the one confirmed value:
+the selected layer may be explicitly set to code 2 = Loop. The UI defaults
+to preserving the current value and exposes no other playback code. The
+writer accepts an optional playback-mode argument; when absent, the
+existing playback value is unchanged. When code 2 is requested, it first
+requires exactly one Layer ID 09 slot. Missing or duplicate slots are
+rejected before any edits. Unsupported values are rejected. A successful
+write changes only the ID 09 value byte and preserves the ID, both metadata
+bytes, and all unrelated layer bytes.
+
+Regression coverage checks the confirmed Loop write, missing/duplicate
+slots, unsupported code 4, incomplete layer blocks, and byte preservation.
+The existing atomic layer edit test verifies that omitting the optional
+playback edit preserves the original mode value.
+
+Windows GitHub Actions run 49500750962 for commit
+895f4f299099a1989b5a81e34bdd2daa0e08aac5 completed successfully on
+2026-12-15. Both the .NET 10 WPF build and binary regression checks passed.
+This validates the editor compilation and synthetic tests, not a real
+hardware round trip. The remaining uncertain mappings (Play/Stop Beat,
+Fade In/Out order, Priority, Stop Mode enum, Sync Group values, Start
+Click auxiliary byte) remain numeric/read-only pending controlled
+before/after device evidence.
