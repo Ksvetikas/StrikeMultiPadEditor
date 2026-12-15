@@ -723,3 +723,24 @@ evidence:
 No additional writable parameter mapping was justified by these support
 files. The user KIT cross-check above remains the substantive new
 parameter evidence.
+
+### Additional Playback Mode code-4 cross-check in user KIT files
+
+A follow-up pass over all 33 distinct user KIT binaries parsed the two
+layer tables in every KITI position and classified sample assignments
+using the existing layer-header sample-reference field. The independent
+user-kit result exactly reproduces the factory paired-layer structure:
+
+- 452 assigned code-4 layers.
+- Exactly 226 KITI positions with both assigned layers set to code 4.
+- 22 unassigned code-4 template layers.
+- Zero positions with only one assigned code-4 layer.
+- No code-5 entries in the user KIT collection.
+
+This is strong independent corroboration for the RoundRobin candidate,
+because Alesis documents that RoundRobin automatically applies to both
+layers. It is still not a controlled device-side confirmation, so code 4
+remains read-only and is not offered as a writer option. The decoder's
+confidence text and display label now identify the combined factory +
+user-kit evidence; regression assertions protect the paired-position
+and no-single-layer conditions.
