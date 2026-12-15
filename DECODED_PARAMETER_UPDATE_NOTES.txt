@@ -1026,3 +1026,49 @@ Conclusion: retain KITI ID 0C as "Sync Group / LED Color — unresolved".
 A controlled device edit followed by a fresh backup is needed to identify
 the field. Change only one of these controls, save a backup, and compare
 the KITI ID 0C value; ideally repeat with a different colour or Sync Group.
+
+
+## Decoder correction — KITI Play Mode scope (2026-12-15)
+
+Corrected the KITI ID 0x13 wording in StrikeParameterDecoder.cs:
+- ID 0x13 is the kit-level "Play Mode:" parameter, not a pad-level field.
+- Stored value 0 = Loop is confirmed by the recorded device observation
+  for the Lenny Kravitz kit.
+- Codes 1–7 remain unmapped. Firmware 1.3 exposes an eight-choice list
+  (OneShot, Loop, Phrase, Pitch Down, Pitch Up, Pitch Change 1,
+  Pitch Change 2, Pitch Change 3), but resource-string order does not prove
+  the stored numeric order.
+- This remains distinct from layer-table ID 0x09, which controls each
+  sample layer's Playback Mode.
+
+This is a terminology/scope correction; no binary offsets, IDs, values,
+or metadata bytes were changed.
+
+
+## Terminology refinement — KITI position versus kit-wide (2026-12-15)
+
+The initial wording correction used "kit-level", which was too broad and
+could imply a single kit-wide setting. KITI ID 0x13 belongs to each KITI
+position's parameter table, so the decoder now calls it "KITI position
+Play Mode". This distinguishes it from layer-table ID 0x09 without
+claiming that the setting is global to the entire kit.
+
+The confirmed observation remains: the Lenny Kravitz kit's pads use Loop,
+and the corresponding KITI ID 0x13 stores 0. Thus KITI position Play Mode
+code 0 = Loop. Codes 1–7 remain unmapped.
+
+
+## systempara.stp — initial structural pass (2026-12-15)
+
+The SD-card resource set includes a reversible text export of systempara.stp:
+- Length: 18,816 bytes.
+- Header signature: ASCII "SETH" at offset 0x00.
+- SHA-256: 3D44E75FAD9B3EADB6C92E853032AE8CDE4C62DA16510B844119C4F01F28B41C
+  (verified by the resource manifest).
+- The first-pass byte scan shows a sparse binary structure with many zero
+  regions and recurring clusters of non-zero numeric data in later offsets.
+  Some clusters recur at approximately 0x400-byte intervals.
+
+No field boundaries, parameter IDs, enum meanings, or system-setting names
+are assigned from this pattern yet. Keep systempara.stp separate from the
+KITI and layer parameter tables until its structure is established.

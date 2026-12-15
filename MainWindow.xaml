@@ -411,6 +411,13 @@
                                                    Text="Not decoded"
                                                    Foreground="White"
                                                    Margin="0,2,0,8"/>
+
+                                        <TextBlock Text="Play Mode"
+                                                   Foreground="#8995A5"/>
+                                        <TextBlock x:Name="PadPlayModeText"
+                                                   Text="Not decoded"
+                                                   Foreground="White"
+                                                   Margin="0,2,0,8"/>
                                     </StackPanel>
 
                                     <!-- WAVE A -->
