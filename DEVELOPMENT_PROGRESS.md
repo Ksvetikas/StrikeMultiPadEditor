@@ -697,3 +697,29 @@ and the setup/log resources where their formats can be read safely.
 Do not infer physical pad mapping from KITI array order. Keep uncertain
 fields numeric/read-only and prioritize useful editing improvements only
 where a value and byte layout are already confirmed.
+
+## Remaining SD support-file inspection — 2026-12-15
+
+The same SD resource collection was checked for additional parameter
+evidence:
+
+- `SETUP/systempara.stp` is 18,816 bytes: 18 complete 0x400-byte
+  regions plus a final 0x180-byte tail. Its only printable ASCII token
+  is `SETH`; no readable setting labels or direct field-to-control
+  mapping were found. Keep it separate from KITI/layer parameter tables.
+- `SelfCheck.bin` is a 16,384-byte repeated printable-character test
+  pattern, not an identifiable settings table.
+- `LOG/SysInfo.log` is a 742,767-byte event log. It identifies SD Card
+  Version `V00.00.44` and contains repeated initialization records,
+  25 "Delete all kit files" messages, and 50 error records, including
+  one `KIT_03,Kit loading error!` record and multiple file-search,
+  audio-read, SD-open, and import errors. The repository explicitly
+  omits WAV assets, so audio/file errors cannot be attributed to kit
+  parameter corruption from this log alone. The log contains no direct
+  Start Click, Play Beat, Stop Beat, Fade, or Priority setting labels.
+  Treat it as device/SD operational context, not a source for enum
+  mappings.
+
+No additional writable parameter mapping was justified by these support
+files. The user KIT cross-check above remains the substantive new
+parameter evidence.
