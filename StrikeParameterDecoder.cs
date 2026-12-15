@@ -29,8 +29,8 @@ public sealed class StrikeParameter
                 return $"{Value} (MIDI note output)";
             if (IsKiti && Id == 0x13)
                 return Value == 0
-                    ? "0 (Loop; device-confirmed pad-level Play Mode)"
-                    : $"{Value} (pad-level Play Mode code; mapping unverified)";
+                    ? "0 (Loop; device-confirmed KITI-position Play Mode)"
+                    : $"{Value} (KITI-position Play Mode code; mapping unverified)";
             if (IsKiti && Id == 0x09)
                 return $"{Value} ({StrikeParameterDecoder.GetVelocityCurveName(Value)})";
             if (!IsKiti && Id == 0x09)
@@ -184,7 +184,7 @@ public static class StrikeParameterDecoder
                 0x10 => "Fixed Level (strong candidate; value labels unverified)",
                 0x11 => "Sensitivity (strong candidate)",
                 0x12 => "Threshold (candidate)",
-                0x13 => "Play Mode (code 0 = Loop; device-confirmed)",
+                0x13 => "KITI position Play Mode (code 0 = Loop; device-confirmed)",
                 0x14 => "Control Mode (strong candidate; menu-order code labels inferred)",
                 0x15 => "Sound On/Off (candidate)",
                 0x16 => "Kit FX Level (strong candidate; device-side confirmation pending)",
@@ -224,7 +224,7 @@ public static class StrikeParameterDecoder
                 0x10 => "Fixed Level candidate supported by the exact firmware 1.3 UI label Fixed Level. The corrected factory preset contains 2,400 entries with metadata 00 7F: values 0 (2,350), 60 (1), 80 (24), and 127 (25). This fits an Off/fixed-velocity range, but the ID and value interpretation remain candidates pending device-side comparison.",
                 0x11 => "Sensitivity candidate supported by the firmware 1.3 UI label. The corrected factory preset contains 2,400 entries with metadata 01 20 and values 4, 5, 8, 10, 16, 20, 22, 24, 30, and 32. The distribution is compatible with a sensitivity control, but exact range and ID mapping remain unverified.",
                 0x12 => "Threshold candidate supported by the exact firmware 1.3 UI label Threshold. All 2,400 corrected factory entries store value 4 with metadata 00 20; Backup005 also overwhelmingly stores the documented default 4. The binary ID remains a candidate pending a non-default device comparison.",
-                0x13 => "Pad-level Play Mode confirmed by the exact firmware 1.3 UI label and device confirmation: value 0 = Loop. The corrected factory preset contains 2,400 entries with metadata 00 07: value 0 (2,371) and value 1 (29). Code 1 and codes 2–7 remain unmapped; factory occurrence alone does not establish their labels.",
+                0x13 => "KITI-position Play Mode confirmed by the exact firmware 1.3 UI label and device confirmation: value 0 = Loop. The corrected factory preset contains 2,400 entries with metadata 00 07: value 0 (2,371) and value 1 (29). Code 1 and codes 2–7 remain unmapped; factory occurrence alone does not establish their labels.",
                 0x14 => "Strong Control Mode candidate. The corrected factory preset contains 2,400 entries with metadata 00 0D: values 0 (2,342), 5 (1), 6 (25), 7 (25), 8 (3), and 11 (4). Codes 6 and 7 co-occur in 25 kits at KITI positions 17 and 19, with MIDI notes 57 and 126; these fit the manual menu-order entries Looper Rec and Looper Play/Stop. Values 5, 8, and 11 also fit Panic, Kit FX 1 On/Off, and MST FX On/Off by menu order. Metadata 00 0D does not directly match a simple 0–11 domain for the 12 documented choices if interpreted as an upper bound; its semantics are not established, so this discrepancy remains open. This strongly supports Control Mode and a menu-order interpretation, but is not device-confirmed; retain numeric values until a controlled comparison.",
                 0x15 => "Sound On/Off candidate strengthened by the firmware 1.3 UI label \"Sound:\". Metadata 00 01 gives two states; Backup005 stores only 0, so the ID and polarity are not device-verified",
                 0x17 => "Play Beat / Stop Beat pair candidate supported by the firmware labels and manual four beat divisions (1/2, 1/4, 1/8, 1/16). The corrected factory preset contains 2,400 ID 17 entries (metadata 00 10): value 0 (600) and value 40 (1,800). Value 40 fills all 24 positions in the same 75 KITH blocks where ID 0E also stores 40; in the other 25 named kits, ID 17 is 0 throughout. This supports a paired Play Beat / Stop Beat interpretation, but does not establish which ID is which or map code 0 to a beat division. Keep unmapped and read-only.",
