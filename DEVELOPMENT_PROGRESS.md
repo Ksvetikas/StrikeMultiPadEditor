@@ -437,20 +437,19 @@ The selected KITI record's Pad Response panel now includes Kit FX Level (clearly
 ## Existing edit capability on this branch
 
 - `LayerEditWriter.cs` and the editor flow support staged edits to velocity low/high, sample reference, and layer volume, followed by exporting the modified kit.
-- The Playback Mode selector in `MainWindow.xaml` is currently disabled and only says to keep the current value.
-- `LayerEditWriter.TryApply` currently does not accept a Playback Mode edit. Do not describe Playback Mode as editable yet.
-- Preserve the original value and all unrelated bytes/metadata when adding any writer capability.
+- The Playback Mode selector in `MainWindow.xaml` defaults to preserving the stored value and offers one explicit write choice: Layer ID `0x09` code `2` = Loop.
+- `LayerEditWriter.TryApply` accepts an optional playback-mode edit and permits only code `2`; it requires exactly one Layer ID `0x09` slot.
+- Missing/duplicate slots and every unconfirmed playback code are rejected before any bytes are changed. The writer changes only the parameter value byte and preserves its ID, metadata, and unrelated layer bytes.
 
-## Next implementation task
+## Confirmed Loop edit implementation — complete (2026-12-15)
 
-Implement a narrowly scoped Layer Playback Mode edit:
-1. Add an explicit opt-in UI choice for the one confirmed value only: code `2` = Loop. Keep "preserve current value" as the default.
-2. Extend the writer with an optional playback-mode argument; when absent, leave the ID `0x09` entry byte-for-byte unchanged.
-3. Before writing, require exactly one Layer ID `0x09` entry in the selected layer parameter table. Reject missing or duplicate entries rather than guessing.
-4. Change only the value byte of that exact entry. Preserve its ID and both metadata bytes, plus every unrelated byte in the kit.
-5. Add regression tests for preserve/no-op, confirmed Loop write, missing ID, duplicate ID, invalid offset, and unchanged metadata/unrelated bytes.
-6. Keep codes 0, 1, 4, 5, and all other unverified values non-selectable and preserved. Do not infer their meanings from menu order alone.
-7. Rebuild and run the complete regression suite on Windows/.NET; record exact commit and results here.
+The scoped Layer Playback Mode edit is implemented:
+1. The UI defaults to "Keep current value" and offers only "Set selected layer to Loop (confirmed code 2)".
+2. The writer's optional playback-mode argument is a no-op when absent.
+3. A write requires exactly one Layer ID `0x09` entry; missing or duplicate slots are rejected.
+4. Only that entry's value byte is changed. The ID, both metadata bytes, and all unrelated bytes are preserved.
+5. Regression coverage verifies the confirmed write, missing/duplicate IDs, unsupported code 4, incomplete layer block, and exact byte preservation. The existing atomic-edit test also verifies that omitting the optional playback edit preserves the original mode byte.
+6. Codes 0, 1, 4, 5, and all other unverified values remain non-selectable and preserved.
 
 ## Decoding roadmap after the safe writer
 
@@ -635,3 +634,13 @@ The current feature branch HEAD is `6f729fddb9a6eb7abb063249ae609dd4bc125868`. T
 ### Next evidence-driven work
 
 Continue with the remaining checked-in firmware and factory/Backup005 resources, but do not manufacture enum meanings from frequency or menu order. For Play/Stop Beat, Fade In/Out, Priority, Stop Mode, and Sync Group, the next decisive evidence would be a controlled one-setting device change with a before/after backup; absent that, retain numeric values and preserve all raw bytes. Do not ask the user for another backup as a prerequisite to unrelated code improvements.
+
+
+## Confirmed Loop writer — Windows CI verification (2026-12-15)
+
+GitHub Actions run [49500750962](https://github.com/Ksvetikas/StrikeMultiPadEditor/actions/runs/49500750962), for commit `895f4f299099a1989b5a81e34bdd2daa0e08aac5`, completed with conclusion **success**. Both substantive steps passed on the Windows runner with .NET 10:
+
+- **Build WPF editor** — success.
+- **Run binary regression checks** — success, including the new confirmed Loop write and playback-slot guard test.
+
+The new UI and writer changes are committed on `feature/confirmed-loop-playback-edit`. This validates compilation and the synthetic regression suite; it does not replace a real-device round trip. Only Layer ID `0x09` code `2` is enabled for writing. The code-4 RoundRobin interpretation remains a strong factory-preset candidate, not an editable/confirmed value.
