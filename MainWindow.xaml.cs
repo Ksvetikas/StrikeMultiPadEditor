@@ -387,9 +387,12 @@ public partial class MainWindow : Window
         LayerVolumeTextBox.Text =
             volumeParameter?.Value.ToString() ?? "";
 
-        // Playback Mode codes are not fully decoded. Preserve the stored value.
-        LayerPlaybackCombo.IsEnabled = false;
+        // Only code 2 = Loop is device-confirmed. Keep the existing value by
+        // default and expose the write only when exactly one ID 09 slot exists.
+        bool hasUniquePlaybackMode =
+            layer.LayerParameters.Count(parameter => parameter.Id == 0x09) == 1;
         LayerPlaybackCombo.SelectedIndex = 0;
+        LayerPlaybackCombo.IsEnabled = hasUniquePlaybackMode;
 
         SamplePickerCombo.SelectedItem =
             _catalogueSampleNameLookup.TryGetValue(
@@ -469,7 +472,8 @@ public partial class MainWindow : Window
                 velocityHigh,
                 sampleIndex,
                 layerVolume,
-                out string editError))
+                out string editError,
+                layerPlaybackMode: LayerPlaybackCombo.SelectedIndex == 1 ? 2 : null))
         {
             MessageBox.Show(
                 editError,
