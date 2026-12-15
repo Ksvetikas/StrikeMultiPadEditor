@@ -1056,3 +1056,19 @@ claiming that the setting is global to the entire kit.
 The confirmed observation remains: the Lenny Kravitz kit's pads use Loop,
 and the corresponding KITI ID 0x13 stores 0. Thus KITI position Play Mode
 code 0 = Loop. Codes 1–7 remain unmapped.
+
+
+## systempara.stp — initial structural pass (2026-12-15)
+
+The SD-card resource set includes a reversible text export of systempara.stp:
+- Length: 18,816 bytes.
+- Header signature: ASCII "SETH" at offset 0x00.
+- SHA-256: 3D44E75FAD9B3EADB6C92E853032AE8CDE4C62DA16510B844119C4F01F28B41C
+  (verified by the resource manifest).
+- The first-pass byte scan shows a sparse binary structure with many zero
+  regions and recurring clusters of non-zero numeric data in later offsets.
+  Some clusters recur at approximately 0x400-byte intervals.
+
+No field boundaries, parameter IDs, enum meanings, or system-setting names
+are assigned from this pattern yet. Keep systempara.stp separate from the
+KITI and layer parameter tables until its structure is established.
