@@ -644,3 +644,56 @@ GitHub Actions run [49500750962](https://github.com/Ksvetikas/StrikeMultiPadEdit
 - **Run binary regression checks** — success, including the new confirmed Loop write and playback-slot guard test.
 
 The new UI and writer changes are committed on `feature/confirmed-loop-playback-edit`. This validates compilation and the synthetic regression suite; it does not replace a real-device round trip. Only Layer ID `0x09` code `2` is enabled for writing. The code-4 RoundRobin interpretation remains a strong factory-preset candidate, not an editable/confirmed value.
+
+## SD user KIT collection cross-check — 2026-12-15
+
+The checked-in resource directory
+`resources/alesis strike multipad back up sd(no wav files)/KIT/`
+was scanned in addition to the factory preset and Backup005. It contains
+100 numbered `.kit` slots but only 33 distinct binary files by Git blob
+SHA; the other 67 slots are duplicate copies. Each distinct file is one
+9,824-byte KITH block containing 24 KITI positions and 48 layer blocks.
+The scan therefore covers 792 KITI positions and 1,584 layer headers,
+without inflating counts by repeatedly counting identical slots.
+
+### Independent user-kit evidence
+
+- **Start Click auxiliary byte:** layer-header byte +0x05 is 0 in all
+  1,584 layer blocks across the 33 distinct user KIT files. The factory
+  preset also has 0 in all 4,800 layer headers. Backup005's screenshot-
+  backed Lenny Kravitz Verse layer remains the only inspected +0x05=1
+  example. This strengthens 0=Off as a likely default, but does not add
+  another positive example or justify a writer/UI control. Keep raw and
+  read-only.
+- **KITI IDs 0x0E / 0x17:** across 792 user-kit KITI positions, ID 0x0E
+  has values 0 (560), 1 (40), and 40 (192); ID 0x17 has 0 (600) and
+  40 (192). Every user-kit position with 0x0E=40 also has 0x17=40.
+  Where 40 is absent, ID 0x0E uses only 0/1 and ID 0x17 is 0. This
+  independently reproduces the factory paired-field pattern and supports
+  40 as a special/default sentinel. It still does not identify which ID
+  is Play Beat versus Stop Beat or map 0/1 to beat divisions.
+- **Layer ID 0x1A:** values 0 (1,562) and 10 (22) across 1,584 layers.
+- **Layer ID 0x1B:** values 0 (1,554), 60 (20), and 100 (10).
+  These exact nonzero counts match the 4,800-layer factory preset
+  (ID 0x1A value 10 in 22 layers; ID 0x1B values 60 in 20 and 100 in
+  10). In user kit 027, all 20 layers with ID 0x1A=10 also have
+  ID 0x1B=60. This strongly reinforces the paired 0–100 Fade control
+  interpretation, but still does not resolve which ID is Fade In and
+  which is Fade Out.
+- **Layer ID 0x1C Priority:** values 0 (1,576) and 2 (8) across 1,584
+  layers, reproducing the factory preset's rare value-2 count of eight.
+  The numeric Low/Medium/High ordering remains unknown.
+
+The application decoder's confidence descriptions for IDs 0x0E, 0x17,
+0x1A, 0x1B, and 0x1C have been updated to include this independent SD
+collection cross-check. No candidate enum labels or writes were enabled.
+The 33 distinct files were counted once each; duplicate numbered slots
+were not treated as independent samples. No new device backup was needed.
+
+### Next work
+
+Use the same checked-in collection to examine remaining KITI/layer fields
+and the setup/log resources where their formats can be read safely.
+Do not infer physical pad mapping from KITI array order. Keep uncertain
+fields numeric/read-only and prioritize useful editing improvements only
+where a value and byte layout are already confirmed.
