@@ -510,3 +510,83 @@ scope and polarity before adding an editor control.
 This finding is based on the exact Backup005 Lenny Kravitz report and the
 user-supplied matching Verse screenshot. It does not change any existing
 parameter-ID mapping or write behavior.
+
+
+## Firmware 1.3 string-table and factory Playback Mode cross-check (2026-12-15)
+
+The reversible firmware update export
+`resources/Strike-Multipad-Feature-Update-v1_3-LDST_UPD_TextExport/`
+was scanned for printable strings. The export manifest records a verified
+11,726,944-byte original with SHA-256
+`835F3EE81DD1F3CC37D08FD37F4818AF971845998F6E6AECA2F8C679A2AF546A`.
+The extracted UI vocabulary includes distinct labels for Playback Mode,
+Play Mode, Stop Mode, Start Click, Poly/Mono, Sync Group, Retrigger,
+Logo/Stop/Play Color, Logo/Stop/Play Beat, Fade In, Fade Out, Pan,
+Priority, Sensitivity, Threshold, Fixed Level, Kit Level, and Kit FX Level.
+It also contains option strings including OneShot, Loop, Alter, LoopBeat,
+RRobin, Mono, and Poly. These strings confirm the device UI terminology,
+but string-table order alone is not treated as a binary enum map.
+
+### Stronger Layer ID 09 result: code 4 is the RoundRobin leader
+
+I re-parsed the checked-in
+`resources/alesis strike multipad back up sd(no wav files)/BACKUP/KIT/STRIKE_PRESET_KIT.fac`
+directly (992,288 bytes; 100 KITH blocks; 4,800 layer parameter tables).
+Layer ID 09 / metadata 00 05 distribution is:
+- code 0: 4,204 entries
+- code 2: 122 entries
+- code 4: 474 entries
+- no code 5 entries in this factory file
+
+Crucially, code 4 occurs on 452 assigned layers, and those form exactly
+226 two-layer KITI positions. Every one of those 226 assigned two-layer
+positions has code 4 on both layers. The remaining 22 code-4 entries are
+unassigned template layers. This exact paired-layer pattern is strongly
+consistent with the official RoundRobin behavior that automatically
+sets both layers to RoundRobin. Code 4 is therefore the leading
+RoundRobin mapping, substantially stronger than the previous code-5
+hypothesis based on the single paired example in Backup005.
+
+Backup005 contains two code-5 assigned layers in one paired position,
+but code 5 does not occur in the factory preset. Do not label code 5
+RoundRobin; keep it unmapped pending evidence. Current Layer ID 09
+interpretations: code 2 = Loop (device/screenshot-confirmed); code 4 =
+RoundRobin (strong structural candidate); code 0 = OneShot candidate;
+code 1 = Alter candidate; code 5 = unknown. The firmware string
+`LoopBeat` is present, but no numeric code is assigned to it.
+
+### Layer-header byte +0x05 follow-up
+
+A direct scan of all 4,800 factory layer blocks found byte +0x05 = 0
+in every block (as well as +0x04, +0x06, and +0x07). In Backup005,
+the only nonzero example in the inspected Lenny Kravitz report is the
+assigned Verse layer (+0x05 = 1), matching the screenshot's Start Click
+= ON. Other assigned layers in that kit and the assigned layers in
+CUSTOM DRUMS show 0. This supports a possible default-Off / enabled-On
+Start Click field, but still rests on one screenshot-backed positive
+example. Keep read-only and candidate-labelled; no writer or UI edit
+control is authorized yet.
+
+### Additional firmware label cross-checks
+
+The 1.3 firmware vocabulary makes these existing candidates more
+specific, without by itself proving their numeric IDs:
+- KITI ID 0C: Sync Group is now favored over an LED Color interpretation;
+  the same string table separately exposes Logo Color, Stop Color, and
+  Play Color labels. Keep Sync Group as a strong candidate, not confirmed.
+- KITI ID 0F: exact Stop Mode label supports the existing LED Stop Mode
+  candidate; numeric value labels remain unknown.
+- Layer ID 1A/1B: Fade In and Fade Out labels support the pair; order
+  remains unresolved.
+- Layer ID 1C: Priority label supports the existing candidate; numeric
+  Low/Medium/High mapping remains unknown.
+- Layer ID 02: Pan label supports the existing Layer Pan candidate;
+  KITI ID 02 remains separate and unresolved.
+- Layer ID 19: firmware has Mono and Poly labels. Code 1 = Poly remains
+  screenshot-confirmed; code 0 = Mono is strengthened as the only
+  complementary binary value but is still inferred, not independently
+  screenshot-confirmed.
+
+No new device backups were needed. The firmware string scan and factory
+preset re-parse used only checked-in resources. No full application build
+or regression test run was performed for this update.
