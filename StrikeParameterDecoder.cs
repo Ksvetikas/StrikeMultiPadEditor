@@ -29,8 +29,8 @@ public sealed class StrikeParameter
                 return $"{Value} (MIDI note output)";
             if (IsKiti && Id == 0x13)
                 return Value == 0
-                    ? "0 (Loop; confirmed kit-level Play Mode)"
-                    : $"{Value} (kit-level Play Mode code; mapping unverified)";
+                    ? "0 (Loop; confirmed KITI position Play Mode)"
+                    : $"{Value} (KITI position Play Mode code; mapping unverified)";
             if (IsKiti && Id == 0x09)
                 return Value == 0
                     ? "0 (Normal curve candidate)"
@@ -123,7 +123,7 @@ public static class StrikeParameterDecoder
                 0x10 => "Fixed Level (candidate)",
                 0x11 => "Sensitivity (strong candidate)",
                 0x12 => "Threshold (candidate)",
-                0x13 => "Kit-level Play Mode (value 0 = Loop confirmed)",
+                0x13 => "KITI position Play Mode (value 0 = Loop confirmed)",
                 0x14 => "Control Mode (weak candidate)",
                 0x15 => "Sound On/Off (candidate)",
                 0x16 => "Kit FX Level (candidate)",
@@ -163,7 +163,7 @@ public static class StrikeParameterDecoder
                 0x10 => "Fixed Level candidate strengthened by the exact firmware 1.3 UI label \"Fixed Level:\". 1,575 records store 0 and nine store 90; all nine nonzero records are at position 0 in the nine named non-empty KITC kits, including Lenny Kravitz position 1. The value 90 fits fixed velocity and 0 fits Off; binary ID remains unverified",
                 0x11 => "Strong Sensitivity candidate: values fit the documented 01–32 range and metadata is 01 20 throughout. CUSTOM DRUMS and Lenny Kravitz preserve matching values for several shared MIDI notes (46=24, 43=16, 42=16, 50=16); MIDI note 51 differs (32 vs 16), consistent with a kit-specific override. CUSTOM DRUMS also uses 30/32 at selected positions. This cross-kit pattern is stronger evidence than range alone, though the binary ID is not device-verified",
                 0x12 => "Threshold candidate strengthened by the exact firmware 1.3 UI label \"Threshold:\". 1,582 records store the documented default 4; the only two zero values are CUSTOM DRUMS positions 3 and 4. Binary ID remains unverified",
-                0x13 => "Kit-level Play Mode confirmed by the exact firmware 1.3 UI label and the user's device confirmation: all pads in the Lenny Kravitz kit use Loop, and Backup005 stores KITI ID 13 value 0. Therefore code 0 = Loop is confirmed. Codes 1–7 remain unmapped; firmware resource strings indicate the eight available mode names but do not establish numeric order. This is separate from layer Playback Mode ID 09.",
+                0x13 => "KITI position Play Mode confirmed by the exact firmware 1.3 UI label and the user's device confirmation: all pads in the Lenny Kravitz kit use Loop, and Backup005 stores KITI ID 13 value 0. Therefore code 0 = Loop is confirmed. Codes 1–7 remain unmapped; firmware resource strings indicate the eight available mode names but do not establish numeric order. This is separate from layer Playback Mode ID 09.",
                 0x14 => "All records store 0 with metadata 00 0D. The 14-value domain is close to, but does not exactly match, the documented Control Mode choices; weak candidate only",
                 0x15 => "Sound On/Off candidate strengthened by the firmware 1.3 UI label \"Sound:\". Metadata 00 01 gives two states; Backup005 stores only 0, so the ID and polarity are not device-verified",
                 0x17 => "Play Beat / Stop Beat pair candidate strengthened by firmware 1.3 UI labels. ID 0E and ID 17 both store 40 with metadata 00 10; which ID is Play versus Stop is unknown",
