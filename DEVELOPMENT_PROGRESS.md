@@ -1,6 +1,6 @@
 # Strike MultiPad Editor — Development Progress Log
 
-Last updated: 2026-12-11
+Last updated: 2026-12-15
 
 ## Current working branch
 
@@ -413,3 +413,67 @@ Wave A and Wave B details now each display Poly / Mono from layer parameter ID 1
 ## Pad Output fields added to the editor (2026-12-12)
 
 The selected KITI record's Pad Response panel now includes Kit FX Level (clearly marked candidate, KITI ID 16) and MIDI Note Output (KITI ID 08, documented field), alongside Sensitivity, Curve, Threshold and Fixed Level. They are read-only; no KITI setting write support was added. The UI continues to state that physical pad-to-KITI mapping is unverified.
+
+
+# HANDOFF / NEXT-SESSION CHECKPOINT (2026-12-15)
+
+## Active working baseline
+
+- Continue from branch `feature/confirmed-loop-playback-edit`.
+- Do not silently switch to `main` or the separate `parameter-decoding-corrections` branch.
+- The feature branch contains substantially more implementation and analysis than the earlier decoder-only branch. Compare histories and reconcile deliberately before any merge/cherry-pick; do not overwrite either branch.
+- The earlier pull request #1 (from `parameter-decoding-corrections`) overlaps this branch's Play Mode display work. Do not merge it blindly or duplicate its changes.
+- The feature branch has not been declared build-verified. A prior CI run failed at an older commit because `GetVelocityCurveName` was missing at that commit. Run a fresh Windows/.NET build and regression suite against the current HEAD before claiming build success.
+
+## Confirmed decoder distinctions — do not regress
+
+- KITI parameter ID `0x13`: KITI-position Play Mode; value `0` = Loop is device-confirmed.
+- Layer parameter ID `0x09`: per-sample-layer Playback Mode; value `2` = Loop is device-confirmed.
+- These are separate parameter namespaces and different controls. Never describe KITI ID 13 as a global kit-wide setting, and never conflate its value 0 with Layer ID 09 value 2.
+- Layer ID `0x19`: value `1` = Poly is screenshot-confirmed; value `0` = Mono is inferred by complement, not independently device-confirmed.
+- Layer ID `0x00`: Layer Volume, 0–100.
+- Layer ID `0x02`: Pan is strongly supported by 0–30 values and the manual's L15–Center–R15 scale, but remains read-only pending direct device-side comparison.
+
+## Existing edit capability on this branch
+
+- `LayerEditWriter.cs` and the editor flow support staged edits to velocity low/high, sample reference, and layer volume, followed by exporting the modified kit.
+- The Playback Mode selector in `MainWindow.xaml` is currently disabled and only says to keep the current value.
+- `LayerEditWriter.TryApply` currently does not accept a Playback Mode edit. Do not describe Playback Mode as editable yet.
+- Preserve the original value and all unrelated bytes/metadata when adding any writer capability.
+
+## Next implementation task
+
+Implement a narrowly scoped Layer Playback Mode edit:
+1. Add an explicit opt-in UI choice for the one confirmed value only: code `2` = Loop. Keep "preserve current value" as the default.
+2. Extend the writer with an optional playback-mode argument; when absent, leave the ID `0x09` entry byte-for-byte unchanged.
+3. Before writing, require exactly one Layer ID `0x09` entry in the selected layer parameter table. Reject missing or duplicate entries rather than guessing.
+4. Change only the value byte of that exact entry. Preserve its ID and both metadata bytes, plus every unrelated byte in the kit.
+5. Add regression tests for preserve/no-op, confirmed Loop write, missing ID, duplicate ID, invalid offset, and unchanged metadata/unrelated bytes.
+6. Keep codes 0, 1, 4, 5, and all other unverified values non-selectable and preserved. Do not infer their meanings from menu order alone.
+7. Rebuild and run the complete regression suite on Windows/.NET; record exact commit and results here.
+
+## Decoding roadmap after the safe writer
+
+Prioritize evidence gathering and read-only decoding for:
+- Layer IDs `0x1A` / `0x1B`: determine Fade In vs Fade Out ordering using a controlled device change and before/after backup pair.
+- Layer ID `0x1C`: Priority candidate; establish numeric labels.
+- Layer ID `0x02`: Pan candidate; verify encoding against device settings.
+- KITI ID `0x0C`: distinguish Sync Group from LED Color.
+- KITI ID `0x0F`: decode Stop Mode values.
+- KITI IDs `0x0E` and `0x17`: resolve Play Beat / Stop Beat pairing, order, and special value 40.
+- KITI ID `0x14`: Control Mode is structurally strengthened by factory-preset patterns but remains not device-confirmed; keep numeric/read-only.
+- `systempara.stp`: separate global setup structure with repeated 0x400-byte groups; do not treat as KITI/layer records or name fields without controlled before/after global-setting comparisons.
+
+## Factory preset structural correction to retain
+
+The corrected factory parse is 100 KITH blocks at 0x2660-byte strides, each with 24 KITI records at KITH +0x260 and 0x180-byte strides: 2,400 KITI records total. Each KITI has two 0x60-byte layer blocks at +0x80 and +0xE0, for 4,800 layer parameter tables. KITI parameter tables start at KITI +0x28; layer parameter tables start at layer +0x08. An earlier incorrect alignment/count analysis was explicitly withdrawn in the detailed notes; do not reuse its 535-record count or +0x8B/+0x8F slot assumptions.
+
+## Evidence and safety rules
+
+- Keep the confidence distinction explicit: device-confirmed, strongly supported candidate, weak candidate, inferred, unknown.
+- Firmware strings/menu order and frequency patterns are clues, not sufficient alone to confirm numeric enum values.
+- Match screenshots to backups only when kit/record/layer identity is established.
+- Factory presets are reference material, not the user's current kit state.
+- KITI logical record index is not a proven physical pad/trigger mapping.
+- Keep diagnostic/raw-byte UI out of scope unless needed to support a concrete decoding or editing task.
+- Record negative findings and exact evidence, not just conclusions.
