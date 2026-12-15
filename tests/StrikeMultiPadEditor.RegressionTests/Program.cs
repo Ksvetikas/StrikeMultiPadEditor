@@ -66,7 +66,11 @@ static class RegressionTests
         var loop = new StrikeParameter { Id = 0x09, Value = 2, IsKiti = false };
         var poly = new StrikeParameter { Id = 0x19, Value = 1, IsKiti = false };
         var mono = new StrikeParameter { Id = 0x19, Value = 0, IsKiti = false };
+        var roundRobin = new StrikeParameter { Id = 0x09, Value = 4, IsKiti = false };
+        var unknownPlayback = new StrikeParameter { Id = 0x09, Value = 5, IsKiti = false };
         Assert(loop.DisplayValue.Contains("Loop; confirmed"), "Layer Playback Mode code 2 should display confirmed Loop.");
+        Assert(roundRobin.DisplayValue.Contains("RoundRobin; strong factory-preset evidence"), "Layer Playback Mode code 4 should display the strong RoundRobin candidate.");
+        Assert(unknownPlayback.DisplayValue.Contains("unmapped Playback Mode code"), "Layer Playback Mode code 5 must remain unmapped.");
         Assert(poly.DisplayValue.Contains("Poly; confirmed"), "Layer Poly/Mono value 1 should display confirmed Poly.");
         Assert(StrikeParameterDecoder.GetMeaning(0x19, false).Contains("value 0 = Mono inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
         Assert(mono.DisplayValue.Contains("Mono; complementary value inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
@@ -121,8 +125,10 @@ static class RegressionTests
 
         string playbackConfidence = DecodeParameterForConfidence(0x09, 2, false).Confidence;
         Assert(playbackConfidence.Contains("4,800 layer entries") &&
-               playbackConfidence.Contains("code 2 independently corroborates") &&
-               playbackConfidence.Contains("code 4 remains unmapped"),
+               playbackConfidence.Contains("code 2 is screenshot-confirmed Loop") &&
+               playbackConfidence.Contains("exactly 226 two-layer positions") &&
+               playbackConfidence.Contains("Code 5 appears only in the two paired assigned layers") &&
+               playbackConfidence.Contains("keep it explicitly unmapped"),
             "Factory playback data must corroborate Loop without guessing the other enum codes.");
 
         string syncGroupConfidence = DecodeParameterForConfidence(0x0C, 0, true).Confidence;
@@ -271,6 +277,9 @@ static class RegressionTests
         var layerPlaybackValues = new Dictionary<byte, int>();
         int kitiCount = 0;
         int layerCount = 0;
+        int code4AssignedLayers = 0;
+        int code4UnassignedLayers = 0;
+        int code4PairedAssignedPositions = 0;
         int beatSentinelKits = 0;
         int configuredBeatKits = 0;
         int controlLooperRecPositions = 0;
@@ -339,6 +348,9 @@ static class RegressionTests
 
                 kitiCount++;
 
+                byte[] positionPlaybackModes = new byte[2];
+                bool[] positionLayerAssigned = new bool[2];
+                int layerIndex = 0;
                 foreach (int layerRelativeOffset in new[] { 0x80, 0xE0 })
                 {
                     List<StrikeParameter> layerParameters =
@@ -354,6 +366,18 @@ static class RegressionTests
 
                     CountValue(layerPanValues, pan.Value);
                     CountValue(layerPlaybackValues, playback.Value);
+                    int layerOffset = kitiOffset + layerRelativeOffset;
+                    positionLayerAssigned[layerIndex] =
+                        !(data[layerOffset] == 0xFF && data[layerOffset + 1] == 0xFF);
+                    positionPlaybackModes[layerIndex] = playback.Value;
+                    if (playback.Value == 4)
+                    {
+                        if (positionLayerAssigned[layerIndex])
+                            code4AssignedLayers++;
+                        else
+                            code4UnassignedLayers++;
+                    }
+                    layerIndex++;
                     layerCount++;
                 }
             }
@@ -401,6 +425,10 @@ static class RegressionTests
                layerPlaybackValues.GetValueOrDefault((byte)2) == 122 &&
                layerPlaybackValues.GetValueOrDefault((byte)4) == 474,
             "Factory Layer ID 09 playback distribution changed.");
+        Assert(code4AssignedLayers == 452 &&
+               code4UnassignedLayers == 22 &&
+               code4PairedAssignedPositions == 226,
+            "Factory RoundRobin candidate must remain paired across all assigned code-4 positions.");
     }
 
     private static void RecordBoundedParameterTableDecoding()
