@@ -70,7 +70,7 @@ static class RegressionTests
         var roundRobin = new StrikeParameter { Id = 0x09, Value = 4, IsKiti = false };
         var unknownPlayback = new StrikeParameter { Id = 0x09, Value = 5, IsKiti = false };
         Assert(loop.DisplayValue.Contains("Loop; confirmed"), "Layer Playback Mode code 2 should display confirmed Loop.");
-        Assert(roundRobin.DisplayValue.Contains("RoundRobin; strong factory-preset evidence"), "Layer Playback Mode code 4 should display the strong RoundRobin candidate.");
+        Assert(roundRobin.DisplayValue.Contains("RoundRobin; strong factory and user-kit evidence"), "Layer Playback Mode code 4 should display the strong RoundRobin candidate.");
         Assert(unknownPlayback.DisplayValue.Contains("unmapped Playback Mode code"), "Layer Playback Mode code 5 must remain unmapped.");
         Assert(poly.DisplayValue.Contains("Poly; confirmed"), "Layer Poly/Mono value 1 should display confirmed Poly.");
         Assert(StrikeParameterDecoder.GetMeaning(0x19, false).Contains("value 0 = Mono inferred"), "Layer Poly/Mono value 0 must remain explicitly inferred.");
@@ -128,6 +128,8 @@ static class RegressionTests
         Assert(playbackConfidence.Contains("4,800 layer entries") &&
                playbackConfidence.Contains("code 2 is screenshot-confirmed Loop") &&
                playbackConfidence.Contains("exactly 226 two-layer positions") &&
+               playbackConfidence.Contains("33 distinct user KIT files contain another 452 assigned code-4 layers") &&
+               playbackConfidence.Contains("no single assigned code-4 positions") &&
                playbackConfidence.Contains("Code 5 appears only in the two paired assigned layers") &&
                playbackConfidence.Contains("keep it explicitly unmapped"),
             "Factory playback data must corroborate Loop without guessing the other enum codes.");
