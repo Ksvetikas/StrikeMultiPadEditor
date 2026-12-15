@@ -1354,3 +1354,22 @@ value 0 = Loop is device-confirmed. This field is separate from the
 per-layer Playback Mode at layer ID 0x09, where value 2 = Loop is
 device-confirmed. Do not describe KITI ID 0x13 as a global kit-wide
 setting, and do not conflate the two IDs.
+
+
+LAYER HEADER CROSS-CHECK — AUXILIARY BYTE +0x05 (2026-12-15)
+------------------------------------------------------------
+
+The CandidateLayer decoder preserves a byte at layer-block offset +0x05,
+separate from the first four header bytes and the parameter table at +0x08.
+In the Backup005 Lenny Kravitz report, the assigned Verse layer has
+auxiliary bytes +0x04..+0x07 = 00 01 00 00 (byte +0x05 = 1). The matching
+user screenshot shows Start Click = ON. Other assigned layers in the same
+kit (BigBen, TRAIMO~1, Bongo Small _02) have byte +0x05 = 0, as do
+unassigned layers.
+
+This supports Start Click as a candidate meaning for layer-header byte
++0x05, with 1 = On / 0 = Off as a tentative polarity. It is not confirmed:
+only the Verse screenshot provides a visible setting, and the settings
+for the other sample layers are unknown. Keep the field raw/read-only.
+A controlled same-layer Start Click toggle and fresh-backup diff is
+required before naming or writing it.
