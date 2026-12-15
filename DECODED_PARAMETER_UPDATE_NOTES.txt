@@ -1544,3 +1544,24 @@ LOG/SysInfo.log:
   labels were found in the log.
 Treat this file as device/SD operational context only; it does not
 justify a parameter enum or a change to the kit decoder.
+
+PLAYBACK MODE CODE 4 — INDEPENDENT USER KIT PAIRED-LAYER CROSS-CHECK
+===================================================================
+
+A second parse of the 33 distinct user KIT binaries found the exact same
+paired-layer pattern as the factory preset:
+- 452 assigned Layer ID 09 code-4 layers.
+- Exactly 226 two-layer KITI positions with both assigned layers set to 4.
+- 22 unassigned code-4 template layers.
+- Zero positions with only one assigned code-4 layer.
+- No code-5 entries in the user KIT collection.
+
+Together with the factory preset (also 452 assigned code-4 layers, 226
+paired positions, 22 unassigned templates), this is strong independent
+structural corroboration for code 4 = RoundRobin, consistent with the
+manufacturer's statement that RoundRobin automatically sets both
+layers. This is still not a controlled device-side confirmation.
+Code 4 remains a read-only candidate; the editor writer still permits
+only confirmed code 2 = Loop. The decoder now describes the combined
+factory and user-kit evidence, and regression assertions cover the
+independent paired-position structure.
