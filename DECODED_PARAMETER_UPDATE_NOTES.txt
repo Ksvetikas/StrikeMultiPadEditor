@@ -1517,3 +1517,30 @@ Layer IDs 0x1A, 0x1B, and 0x1C now include this independent collection
 cross-check. No enum mapping or write support was enabled by these
 statistics. The scan was performed on the 33 distinct file contents,
 not by treating duplicate numbered slots as independent samples.
+
+SD SUPPORT-FILE INSPECTION (2026-12-15)
+======================================
+
+SETUP/systempara.stp:
+- 18,816 bytes: 18 full 0x400-byte regions plus a final 0x180-byte tail.
+- The only printable ASCII token found is SETH.
+- No setting labels or reliable direct relationship to KITI/layer
+  parameter IDs was established. Keep this global setup structure
+  separate from kit parameter records.
+
+SelfCheck.bin:
+- 16,384 bytes.
+- Contains a repeated printable-character test pattern, not a decoded
+  settings table. No parameter evidence extracted.
+
+LOG/SysInfo.log:
+- 742,767 bytes; identifies SD Card Version V00.00.44.
+- Contains 25 "Delete all kit files" messages and 50 error records,
+  including one KIT_03 kit-loading error and multiple file-search,
+  audio-read, SD-open, and import errors.
+- The repository resource set omits WAV assets, so audio/file errors
+  cannot be attributed to kit metadata corruption from this log alone.
+- No direct Start Click, Play Beat, Stop Beat, Fade, or Priority setting
+  labels were found in the log.
+Treat this file as device/SD operational context only; it does not
+justify a parameter enum or a change to the kit decoder.
