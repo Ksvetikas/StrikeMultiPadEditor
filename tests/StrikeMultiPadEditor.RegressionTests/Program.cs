@@ -19,6 +19,7 @@ static class RegressionTests
         Run("record-bounded parameter table decoding", RecordBoundedParameterTableDecoding);
         Run("safe parameter value offset resolution", ParameterValueOffsetResolution);
         Run("atomic layer editing and byte preservation", AtomicLayerEditing);
+        Run("confirmed Loop write and playback-slot guards", ConfirmedLoopPlaybackEditing);
         Run("candidate layer header decoding", CandidateLayerHeaderDecoding);
         Run("backup KITC extraction and trailing-byte retention", BackupKitExtraction);
         Run("backup signature validation", BackupSignatureValidation);
@@ -563,6 +564,77 @@ static class RegressionTests
             "An invalid velocity range must be rejected.");
         Assert(data.SequenceEqual(invalidBefore),
             "Invalid velocity input must leave kit data unchanged.");
+    }
+
+    private static void ConfirmedLoopPlaybackEditing()
+    {
+        const int layerOffset = 0x80;
+        byte[] data = new byte[0x180];
+        Array.Fill(data, (byte)0xFF, layerOffset + 0x08, 22 * 4);
+
+        data[layerOffset] = 0x12;
+        data[layerOffset + 1] = 0x34;
+        data[layerOffset + 2] = 12;
+        data[layerOffset + 3] = 111;
+        data[layerOffset + 0x08] = 0x09;
+        data[layerOffset + 0x09] = 0x01;
+        data[layerOffset + 0x0A] = 0xC3;
+        data[layerOffset + 0x0B] = 0xD4;
+
+        byte[] before = (byte[])data.Clone();
+        Assert(LayerEditWriter.TryApply(
+            data, layerOffset, 12, 111, null, null, out string error,
+            layerPlaybackMode: 2),
+            $"The confirmed Loop write should succeed: {error}");
+        Assert(data[layerOffset + 0x09] == 2,
+            "Playback Mode value byte should be changed to confirmed Loop code 2.");
+        Assert(data[layerOffset + 0x08] == 0x09 &&
+               data[layerOffset + 0x0A] == 0xC3 &&
+               data[layerOffset + 0x0B] == 0xD4,
+            "Playback parameter ID and metadata must be preserved.");
+
+        for (int i = 0; i < data.Length; i++)
+            if (i != layerOffset + 0x09)
+                Assert(data[i] == before[i],
+                    $"Loop write changed unrelated byte at 0x{i:X}.");
+
+        // Missing and duplicate Playback Mode IDs must reject the entire edit.
+        byte[] missing = new byte[0x180];
+        Array.Fill(missing, (byte)0xFF, layerOffset + 0x08, 22 * 4);
+        byte[] missingBefore = (byte[])missing.Clone();
+        Assert(!LayerEditWriter.TryApply(
+            missing, layerOffset, 12, 111, null, null, out _,
+            layerPlaybackMode: 2),
+            "A missing Playback Mode slot must be rejected.");
+        Assert(missing.SequenceEqual(missingBefore),
+            "A missing Playback Mode slot must not partially edit the layer.");
+
+        byte[] duplicate = new byte[0x180];
+        Array.Fill(duplicate, (byte)0xFF, layerOffset + 0x08, 22 * 4);
+        duplicate[layerOffset + 0x08] = 0x09;
+        duplicate[layerOffset + 0x09] = 1;
+        duplicate[layerOffset + 0x0C] = 0x09;
+        duplicate[layerOffset + 0x0D] = 1;
+        byte[] duplicateBefore = (byte[])duplicate.Clone();
+        Assert(!LayerEditWriter.TryApply(
+            duplicate, layerOffset, 12, 111, null, null, out _,
+            layerPlaybackMode: 2),
+            "Duplicate Playback Mode slots must be rejected as ambiguous.");
+        Assert(duplicate.SequenceEqual(duplicateBefore),
+            "A duplicate Playback Mode slot must not partially edit the layer.");
+
+        byte[] unsupported = (byte[])before.Clone();
+        Assert(!LayerEditWriter.TryApply(
+            unsupported, layerOffset, 12, 111, null, null, out _,
+            layerPlaybackMode: 4),
+            "Unconfirmed RoundRobin candidate code 4 must not be writable.");
+        Assert(unsupported.SequenceEqual(before),
+            "An unsupported Playback Mode code must not change kit data.");
+
+        Assert(!LayerEditWriter.TryApply(
+            data, data.Length - 0x5F, 12, 111, null, null, out _,
+            layerPlaybackMode: 2),
+            "An incomplete layer block must be rejected.");
     }
 
     private static void CandidateLayerHeaderDecoding()
