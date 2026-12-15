@@ -1467,3 +1467,53 @@ hardware round trip. The remaining uncertain mappings (Play/Stop Beat,
 Fade In/Out order, Priority, Stop Mode enum, Sync Group values, Start
 Click auxiliary byte) remain numeric/read-only pending controlled
 before/after device evidence.
+
+SD USER KIT COLLECTION CROSS-CHECK (2026-12-15)
+================================================
+
+The checked-in directory
+resources/alesis strike multipad back up sd(no wav files)/KIT/
+contains 100 numbered .kit slots but only 33 distinct binary files by
+Git blob SHA. Each distinct file is 9,824 bytes and contains one KITH
+block, 24 KITI positions, and 48 layer blocks. Counts below use each
+distinct binary file once: 792 KITI positions and 1,584 layer blocks.
+The 67 duplicate slots are not counted as independent evidence.
+
+Start Click auxiliary byte:
+- Layer header byte +0x05 is 0 in all 1,584 layer blocks in the 33
+  distinct user KIT files.
+- The factory preset also stores 0 in all 4,800 layer headers.
+- Backup005 Lenny Kravitz Verse remains the only inspected +0x05=1
+  example, matching the Start Click=ON screenshot.
+This supports 0=Off as a likely default, but does not independently
+confirm the positive state. Keep the byte raw/read-only.
+
+KITI IDs 0x0E and 0x17:
+- User KIT ID 0x0E values: 0 (560), 1 (40), 40 (192).
+- User KIT ID 0x17 values: 0 (600), 40 (192).
+- Every user-kit position with ID 0x0E=40 also has ID 0x17=40.
+  Where 40 is absent, ID 0x0E uses only 0/1 and ID 0x17 is 0.
+This independently reproduces the factory paired-field pattern and
+supports value 40 as a special/default sentinel. The field order and
+numeric beat-division mapping remain unknown.
+
+Layer Fade pair:
+- ID 0x1A values: 0 (1,562), 10 (22) across 1,584 user-kit layers.
+- ID 0x1B values: 0 (1,554), 60 (20), 100 (10).
+- These exact nonzero counts match the factory preset's 4,800 layers:
+  ID 0x1A=10 in 22 layers; ID 0x1B=60 in 20 and 100 in 10.
+- In user kit 027, all 20 layers with ID 0x1A=10 also have
+  ID 0x1B=60.
+This strongly reinforces two paired 0–100 Fade controls, but does not
+resolve which ID is Fade In versus Fade Out.
+
+Layer Priority:
+- ID 0x1C values: 0 (1,576), 2 (8) across 1,584 user-kit layers.
+- The rare value-2 count of eight exactly matches the factory preset.
+Numeric Low/Medium/High ordering remains unknown.
+
+The decoder confidence descriptions for KITI IDs 0x0E and 0x17 and
+Layer IDs 0x1A, 0x1B, and 0x1C now include this independent collection
+cross-check. No enum mapping or write support was enabled by these
+statistics. The scan was performed on the 33 distinct file contents,
+not by treating duplicate numbered slots as independent samples.
